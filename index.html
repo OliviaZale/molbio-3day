@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>分子生物学 · 三天通关交互学习版</title>
+<style>
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f4f9;
+  --surface-3: #e6edf6;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-light: #ccfbf1;
+  --primary-soft: rgba(15, 118, 110, 0.1);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --ok: #16a34a;
+  --ok-soft: rgba(22, 163, 74, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --kw-bg: #fef3c7;
+  --kw-text: #92400e;
+  --kw-mask: #334155;
+  --svg-bg: #f8fafc;
+  --svg-card: #ffffff;
+  --svg-stroke: #cbd5e1;
+  --svg-text: #0f172a;
+  --svg-sub: #475569;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-2: #1b2640;
+  --surface-3: #243252;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --border: #26334d;
+  --primary: #2dd4bf;
+  --primary-light: #134e4a;
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.15);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --kw-bg: rgba(251, 191, 36, 0.18);
+  --kw-text: #fde68a;
+  --kw-mask: #475569;
+  --svg-bg: #0f172a;
+  --svg-card: #1e293b;
+  --svg-stroke: #334155;
+  --svg-text: #f1f5f9;
+  --svg-sub: #cbd5e1;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: 130px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+}
+.brand-text h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-text p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  height: 36px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+.icon-btn:active { transform: scale(0.96); }
+
+/* Container */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Sprint Day Tabs & Progress */
+.sprint-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .day-tabs { grid-template-columns: repeat(2, 1fr); }
+}
+.day-tab {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-radius: 12px;
+  padding: 10px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.day-tab .dt-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.day-tab .dt-sub { font-size: 11px; color: var(--text-3); }
+.day-tab.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary) inset;
+}
+.day-tab.active .dt-title { color: var(--primary); }
+
+.progress-wrap {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.progress-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-ok { background: var(--ok); }
+.dot-warn { background: var(--warn); }
+.dot-todo { background: var(--text-3); }
+
+.progress-bar {
+  height: 9px;
+  background: var(--surface-3);
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+}
+.progress-fill-ok {
+  background: linear-gradient(90deg, #0f766e, #16a34a);
+  height: 100%;
+  transition: width 0.35s ease;
+}
+.progress-fill-warn {
+  background: var(--warn);
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+/* Mode Switcher */
+.mode-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (max-width: 640px) {
+  .mode-bar { grid-template-columns: repeat(2, 1fr); }
+}
+.mode-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  border-radius: 12px;
+  padding: 11px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: all 0.16s ease;
+}
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+}
+[data-theme="dark"] .mode-btn.active {
+  color: #062825;
+}
+
+/* Filter Bar */
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 200px;
+  min-width: 160px;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); background: var(--surface); }
+.filter-select {
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+.filter-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding-top: 4px;
+  justify-content: space-between;
+  align-items: center;
+}
+.chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  border-radius: 9px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+.mini-btn.primary {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Question Cards */
+.q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+@media (max-width: 600px) {
+  .q-card { padding: 15px; }
+}
+.q-card.speaking {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-lg);
+}
+.q-card.status-mastered {
+  border-left: 4px solid var(--ok);
+}
+.q-card.status-fuzzy {
+  border-left: 4px solid var(--warn);
+}
+.q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.q-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.badge-id { background: var(--primary-soft); color: var(--primary); }
+.badge-ch { background: var(--surface-2); color: var(--text-2); font-weight: 600; }
+.badge-star { color: #f59e0b; background: var(--warn-soft); }
+.badge-svg { background: var(--accent-soft); color: var(--accent); }
+
+.q-title {
+  margin: 0 0 12px 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+}
+.q-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.status-group {
+  display: inline-flex;
+  background: var(--surface-2);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+.st-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.st-btn.active-todo { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.st-btn.active-fuzzy { background: var(--warn); color: #fff; }
+.st-btn.active-mastered { background: var(--ok); color: #fff; }
+[data-theme="dark"] .st-btn.active-fuzzy,
+[data-theme="dark"] .st-btn.active-mastered { color: #0f172a; }
+
+.card-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 4 Content Layers */
+.layer {
+  margin-top: 12px;
+  border-radius: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+}
+.layer-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.layer-plain {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+}
+.layer-plain .layer-title { color: var(--accent); }
+.layer-plain p { margin: 0; font-size: 14px; color: var(--text); }
+
+.layer-svg {
+  background: var(--svg-bg);
+  border-color: var(--border);
+  overflow-x: auto;
+}
+.layer-svg .layer-title { color: var(--primary); }
+.svg-box {
+  width: 100%;
+  min-width: 280px;
+}
+.svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.layer-skeleton {
+  background: color-mix(in srgb, var(--primary-soft) 50%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 26%, var(--border));
+}
+.layer-skeleton .layer-title { color: var(--primary); }
+.mnemonic-box {
+  background: var(--surface);
+  border: 1px dashed var(--primary);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.skeleton-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+.skeleton-list li { margin-bottom: 5px; }
+
+.layer-answer {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.layer-answer .layer-title { color: var(--text); }
+.answer-body {
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: var(--text);
+}
+.answer-body p { margin: 0 0 8px 0; }
+.answer-body p:last-child { margin-bottom: 0; }
+.answer-body ul, .answer-body ol { margin: 4px 0 8px 0; padding-left: 20px; }
+.answer-body li { margin-bottom: 5px; }
+
+/* Extra comparison box for Q01 */
+.extra-box {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.extra-box-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warn);
+  margin-bottom: 6px;
+}
+
+/* Interactive Keywords */
+.kw {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--kw-bg);
+  color: var(--kw-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+.kw.masked {
+  background: var(--kw-mask);
+  color: transparent !important;
+  text-shadow: none;
+  border-bottom: 2px dashed var(--primary);
+  position: relative;
+}
+.kw.masked:hover { opacity: 0.85; }
+.kw.revealed {
+  background: var(--ok-soft);
+  color: var(--ok);
+  box-shadow: 0 0 0 1px var(--ok) inset;
+}
+
+/* Recall Mode Controls */
+.recall-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.reveal-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reveal-btn:hover { border-color: var(--primary); color: var(--primary); }
+.reveal-btn.done {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.hidden { display: none !important; }
+
+/* Exam Mode */
+.exam-banner {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(37, 99, 235, 0.12));
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.exam-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.exam-score-big {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.exam-checklist {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.exam-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13.5px;
+}
+.exam-check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.exam-check-item.checked {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.exam-notes {
+  width: 100%;
+  min-height: 70px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+}
+
+/* Floating Audio Player Bar */
+.audio-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.audio-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.audio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.audio-now {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-stage {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.audio-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.a-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  height: 36px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.a-btn.play-main {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  padding: 0 15px;
+}
+[data-theme="dark"] .a-btn.play-main { color: #062825; }
+.a-select {
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Modal */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.modal-head h3 { margin: 0; font-size: 17px; }
+.cloud-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 14px;
+}
+.cloud-input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  margin: 6px 0 10px 0;
+  outline: none;
+}
+.cloud-input:focus { border-color: var(--primary); }
+.cloud-status {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+.cloud-status.ok { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.cloud-status.err { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+.sync-textarea {
+  width: 100%;
+  min-height: 68px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  margin: 8px 0 12px 0;
+  word-break: break-all;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 90;
+  background: var(--text);
+  color: var(--bg);
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-3);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">DNA</div>
+      <div class="brand-text">
+        <h1>分子生物学 · 三天通关</h1>
+        <p>31核心 + 6补充 · 10题×10分简答冲刺</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSync" title="GitHub Gist 自动云同步 / 同步码">☁️ 云同步</button>
+      <button class="icon-btn" id="btnTheme" title="深色护眼模式">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 3-Day Sprint Dashboard -->
+  <section class="sprint-panel">
+    <div class="day-tabs" id="dayTabs">
+      <button class="day-tab active" data-day="day1">
+        <span class="dt-title">Day 1 核心主线</span>
+        <span class="dt-sub">Q01–Q18 · 克隆/载体/文库</span>
+      </button>
+      <button class="day-tab" data-day="day2">
+        <span class="dt-title">Day 2 技术应用</span>
+        <span class="dt-sub">Q19–Q31 · PCR/杂交/转基因</span>
+      </button>
+      <button class="day-tab" data-day="day3">
+        <span class="dt-title">Day 3 薄弱+补充</span>
+        <span class="dt-sub">模糊题 + S01–S06 兜底</span>
+      </button>
+      <button class="day-tab" data-day="all">
+        <span class="dt-title">全部题目</span>
+        <span class="dt-sub">37 道题完整题库</span>
+      </button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <strong id="progressLabel">Day 1 进度：0 / 18 已掌握 (0%)</strong>
+        <div class="progress-stats" id="progressStats">
+          <span class="stat-pill"><i class="dot dot-ok"></i>已掌握 <b id="cntMastered">0</b></span>
+          <span class="stat-pill"><i class="dot dot-warn"></i>模糊 <b id="cntFuzzy">0</b></span>
+          <span class="stat-pill"><i class="dot dot-todo"></i>未开始 <b id="cntTodo">0</b></span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill-ok" id="barOk" style="width:0%"></div>
+        <div class="progress-fill-warn" id="barWarn" style="width:0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Learning Modes -->
+  <section class="mode-bar" id="modeBar">
+    <button class="mode-btn active" data-mode="study">📖 精学模式</button>
+    <button class="mode-btn" data-mode="recall">🧠 骨架默背</button>
+    <button class="mode-btn" data-mode="cloze">🎯 关键词遮罩</button>
+    <button class="mode-btn" data-mode="exam">📝 考场模拟(10×10)</button>
+  </section>
+
+  <!-- Search & Filters (hidden in exam mode) -->
+  <section class="filter-bar" id="filterBar">
+    <input type="search" class="search-input" id="searchInput" placeholder="搜索题号、关键词、口诀或概念（如：去磷酸化、蓝白斑、PCR）...">
+    <select class="filter-select" id="chapterSelect">
+      <option value="all">全部章节</option>
+    </select>
+    <select class="filter-select" id="starSelect">
+      <option value="all">全部星级</option>
+      <option value="5">★★★★★ 必考核心</option>
+      <option value="4">★★★★☆ 高频重点</option>
+      <option value="3">★★★☆☆ 及以下补充</option>
+    </select>
+    <div class="filter-actions">
+      <div class="chip-group" id="statusFilterChips">
+        <button class="chip active" data-st="all">全部状态</button>
+        <button class="chip" data-st="todo">未开始</button>
+        <button class="chip" data-st="fuzzy">模糊(需重背)</button>
+        <button class="chip" data-st="mastered">已掌握</button>
+      </div>
+      <div class="chip-group">
+        <button class="mini-btn primary" id="btnPodcastCurrent">🎧 连播当前列表</button>
+        <button class="mini-btn" id="btnPodcastWeak">🔥 连播薄弱题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exam Mode Container -->
+  <section id="examContainer" class="hidden"></section>
+
+  <!-- Question List Container -->
+  <section id="qList" class="q-list"></section>
+</main>
+
+<!-- Floating Audio Bar -->
+<div class="audio-bar" id="audioBar">
+  <div class="audio-inner">
+    <div class="audio-top">
+      <div class="audio-now" id="audioNow">🎧 语音带背就绪 · 点击任意题目「互动带背」或下方「播客连播」</div>
+      <span class="audio-stage" id="audioStage">待机</span>
+    </div>
+    <div class="audio-controls">
+      <div class="audio-btns">
+        <button class="a-btn" id="btnAudioPrev" title="上一题">⏮</button>
+        <button class="a-btn play-main" id="btnAudioPlay">▶ 连播</button>
+        <button class="a-btn" id="btnAudioStop" title="停止">⏹</button>
+        <button class="a-btn" id="btnAudioNext" title="下一题">⏭</button>
+      </div>
+      <div class="audio-btns">
+        <select class="a-select" id="audioModeSelect" title="朗读模式">
+          <option value="interactive">互动带背(停顿4s)</option>
+          <option value="smooth">流畅连播</option>
+        </select>
+        <select class="a-select" id="audioRateSelect" title="语速">
+          <option value="0.8">0.8x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.3">1.3x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sync Modal -->
+<div class="modal-mask hidden" id="syncModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>☁️ GitHub Gist 自动云同步</h3>
+      <button class="mini-btn" id="btnCloseSync">✕ 关闭</button>
+    </div>
+
+    <div class="cloud-box">
+      <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px;">只需填一次 Token，电脑/手机以后全自动同步</div>
+      <div style="font-size:12px;color:var(--text-2);line-height:1.55;margin-bottom:8px;">
+        1. 点击 <a href="https://github.com/settings/tokens/new?scopes=gist&description=MolBio-3Day-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">一键打开 GitHub 生成 Token 页面 ↗</a>（已自动勾选 <code>gist</code> 权限）<br>
+        2. 滑到底部点绿色 <b>Generate token</b>，复制 <code>ghp_...</code> 粘贴到下方即可（数据存在你自己的私有 Gist，换设备只需贴同一个 Token，自动识别同步）。
+      </div>
+
+      <label style="font-size:12px;font-weight:700;color:var(--text);">GitHub Personal Access Token：</label>
+      <input type="password" class="cloud-input" id="ghTokenInput" placeholder="粘贴 ghp_... 或 github_pat_...">
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:10px;cursor:pointer;">
+        <input type="checkbox" id="ghAutoSyncCheck" checked style="width:16px;height:16px;accent-color:var(--primary);">
+        <span><b>开启自动云同步</b>（每次标记「已掌握/模糊」自动上传，打开网页自动拉取）</span>
+      </label>
+
+      <div class="cloud-status" id="cloudStatusBox">未连接云端 · 填入 Token 后点击「一键智能同步」</div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="mini-btn primary" id="btnCloudSmart" style="flex:1;justify-content:center;padding:9px;">☁️ 保存并立即同步</button>
+        <button class="mini-btn" id="btnCloudPush" title="用本机覆盖云端">⬆️ 上传</button>
+        <button class="mini-btn" id="btnCloudPull" title="用云端覆盖本机">⬇️ 拉取</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="mini-btn primary" id="btnCopyMagicLink" style="flex:1;justify-content:center;padding:9px;">🔗 复制手机一键同步链接（点开即绑定）</button>
+      </div>
+    </div>
+
+    <details style="margin-bottom:12px;">
+      <summary style="font-size:12.5px;font-weight:700;color:var(--text-2);cursor:pointer;padding:6px 2px;">📋 离线备用：免网络短同步码（展开）</summary>
+      <div style="padding-top:8px;">
+        <div style="font-size:12px;font-weight:700;color:var(--primary);">当前设备进度同步码：</div>
+        <textarea class="sync-textarea" id="syncExportBox" readonly></textarea>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="mini-btn primary" id="btnCopySync" style="flex:1;justify-content:center;padding:8px;">📋 一键复制同步码</button>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent);">粘贴其他设备的同步码并恢复：</div>
+        <textarea class="sync-textarea" id="syncImportBox" placeholder="在此粘贴 MB1-... 同步码"></textarea>
+        <button class="mini-btn primary" id="btnApplySync" style="width:100%;justify-content:center;padding:8px;">✅ 导入同步码</button>
+      </div>
+    </details>
+
+    <div style="display:flex;gap:8px;justify-content:space-between;padding-top:8px;border-top:1px dashed var(--border);">
+      <button class="mini-btn" id="btnClearCloud" style="color:var(--text-3);">🔌 退出云同步</button>
+      <button class="mini-btn" id="btnResetProgress" style="color:var(--danger);border-color:var(--danger-soft);">🗑 清空本机进度</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SVG_DIAGRAMS = {
+  Q01: `<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr01" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="10" y="10" width="335" height="230" rx="12" fill="var(--svg-card)" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="177" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">❌ 直接导入真核基因组 DNA（失败）</text>
+    <rect x="28" y="50" width="52" height="24" rx="5" fill="#2563eb"/><text x="54" y="66" text-anchor="middle" font-size="11" fill="#fff">外显子1</text>
+    <rect x="82" y="50" width="66" height="24" rx="5" fill="#f59e0b"/><text x="115" y="66" text-anchor="middle" font-size="11" fill="#fff">内含子1</text>
+    <rect x="150" y="50" width="52" height="24" rx="5" fill="#2563eb"/><text x="176" y="66" text-anchor="middle" font-size="11" fill="#fff">外显子2</text>
+    <rect x="204" y="50" width="66" height="24" rx="5" fill="#f59e0b"/><text x="237" y="66" text-anchor="middle" font-size="11" fill="#fff">内含子2</text>
+    <rect x="272" y="50" width="55" height="24" rx="5" fill="#2563eb"/><text x="299" y="66" text-anchor="middle" font-size="11" fill="#fff">外显子3</text>
+    <text x="177" y="96" text-anchor="middle" font-size="12" fill="var(--svg-sub)">进入原核细胞（大肠杆菌）</text>
+    <rect x="30" y="108" width="295" height="54" rx="8" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-dasharray="4 3"/>
+    <text x="177" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">1. 无法识别真核启动子</text>
+    <text x="177" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">2. 缺乏 RNA 剪接系统（切不掉内含子）</text>
+    <text x="177" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">结果：产生错误/截短蛋白或根本不表达</text>
+    <text x="177" y="216" text-anchor="middle" font-size="11" fill="var(--svg-sub)">原核基因组：环状 · 无内含子 · 操纵子 · 极少重复</text>
+
+    <rect x="375" y="10" width="335" height="230" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="542" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">✅ 正确策略：cDNA + 原核表达载体</text>
+    <rect x="398" y="50" width="76" height="24" rx="5" fill="#0f766e"/><text x="436" y="66" text-anchor="middle" font-size="11" fill="#fff">原核启动子</text>
+    <rect x="478" y="50" width="66" height="24" rx="5" fill="#2563eb"/><text x="511" y="66" text-anchor="middle" font-size="11" fill="#fff">外显子1</text>
+    <rect x="546" y="50" width="66" height="24" rx="5" fill="#2563eb"/><text x="579" y="66" text-anchor="middle" font-size="11" fill="#fff">外显子2</text>
+    <rect x="614" y="50" width="74" height="24" rx="5" fill="#2563eb"/><text x="651" y="66" text-anchor="middle" font-size="11" fill="#fff">外显子3</text>
+    <text x="542" y="96" text-anchor="middle" font-size="12" fill="var(--svg-sub)">cDNA 由成熟 mRNA 逆转录而来（已切除内含子）</text>
+    <rect x="395" y="108" width="295" height="54" rx="8" fill="rgba(22,163,74,0.1)" stroke="#16a34a"/>
+    <text x="542" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">1. 原核 RNA 聚合酶识别原核启动子 + SD 序列</text>
+    <text x="542" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">2. 无需剪接，直接转录翻译连续编码区</text>
+    <text x="542" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">结果：成功高效表达真核目的蛋白</text>
+    <text x="542" y="216" text-anchor="middle" font-size="11" fill="var(--svg-sub)">真核基因组：线状染色质 · 有内含子 · 单顺反子 · 大量重复</text>
+  </svg>`,
+
+  Q05: `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr05" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="18" y="22" width="195" height="72" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="115" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">① 获 · 获取目的基因</text>
+    <text x="115" y="72" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">PCR / 化学合成 / 文库筛选</text>
+    <line x1="213" y1="58" x2="255" y2="58" stroke="#0f766e" stroke-width="2" marker-end="url(#arr05)"/>
+
+    <rect x="262" y="22" width="195" height="72" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="359" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb">② 选 · 准备克隆载体</text>
+    <text x="359" y="72" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">质粒/噬菌体 + 同酶切线性化</text>
+    <line x1="457" y1="58" x2="499" y2="58" stroke="#0f766e" stroke-width="2" marker-end="url(#arr05)"/>
+
+    <rect x="506" y="22" width="195" height="72" rx="12" fill="var(--svg-card)" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="603" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c3aed">③ 连 · 体外重组连接</text>
+    <text x="603" y="72" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">T4 DNA 连接酶构建重组 DNA</text>
+    <path d="M603 94 L603 124" stroke="#0f766e" stroke-width="2" marker-end="url(#arr05)"/>
+
+    <rect x="506" y="132" width="195" height="72" rx="12" fill="var(--svg-card)" stroke="#d97706" stroke-width="1.8"/>
+    <text x="603" y="158" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">④ 导 · 导入宿主细胞</text>
+    <text x="603" y="182" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">转化(CaCl2) / 转染 / 转导</text>
+    <line x1="506" y1="168" x2="464" y2="168" stroke="#0f766e" stroke-width="2" marker-end="url(#arr05)"/>
+
+    <rect x="262" y="132" width="195" height="72" rx="12" fill="var(--svg-card)" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="359" y="158" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">⑤ 筛 · 筛选与鉴定</text>
+    <text x="359" y="182" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">抗性/蓝白斑 + 酶切/PCR/测序</text>
+    <line x1="262" y1="168" x2="220" y2="168" stroke="#0f766e" stroke-width="2" marker-end="url(#arr05)"/>
+
+    <rect x="18" y="132" width="195" height="72" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="115" y="158" text-anchor="middle" font-size="13.5" font-weight="700" fill="#16a34a">⑥ 扩 · 扩增保存应用</text>
+    <text x="115" y="182" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">大量扩增 / 冻存 / 诱导表达</text>
+  </svg>`,
+
+  Q09: `<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr09" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="14" y="16" width="205" height="218" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="116" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">1. 碱性磷酸酶 (CIP) 处理载体</text>
+    <line x1="36" y1="82" x2="196" y2="82" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    <line x1="36" y1="98" x2="196" y2="98" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    <text x="34" y="72" font-size="11" font-weight="700" fill="#dc2626">5'-OH (已去P)</text>
+    <text x="148" y="72" font-size="11" fill="var(--svg-sub)">3'-OH</text>
+    <text x="34" y="118" font-size="11" fill="var(--svg-sub)">3'-OH</text>
+    <text x="122" y="118" font-size="11" font-weight="700" fill="#dc2626">5'-OH (已去P)</text>
+    <rect x="28" y="138" width="176" height="74" rx="8" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-dasharray="4 3"/>
+    <text x="116" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">❌ 载体无法自身环化</text>
+    <text x="116" y="182" text-anchor="middle" font-size="11" fill="var(--svg-sub)">连接酶必须同时有</text>
+    <text x="116" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">5'-P + 3'-OH 才能连键</text>
+
+    <line x1="222" y1="125" x2="246" y2="125" stroke="#0f766e" stroke-width="2" marker-end="url(#arr09)"/>
+
+    <rect x="252" y="16" width="225" height="218" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="364" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">2. 加入保留 5'-P 的目的基因</text>
+    <ellipse cx="364" cy="120" rx="76" ry="44" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="150 90"/>
+    <path d="M 314 86 A 76 44 0 0 1 414 86" fill="none" stroke="#16a34a" stroke-width="6"/>
+    <text x="364" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">目的基因 (两端带 5'-P)</text>
+    <circle cx="312" cy="88" r="5" fill="#16a34a"/>
+    <circle cx="416" cy="88" r="5" fill="#16a34a"/>
+    <text x="364" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">形成 2 个磷酸二酯键</text>
+    <text x="364" y="140" text-anchor="middle" font-size="11" fill="#d97706">+ 留有 2 个单链切口 (nick)</text>
+    <text x="364" y="192" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">外源 5'-P 与载体 3'-OH 互补成环</text>
+    <text x="364" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">显著降低空载假阳性背景</text>
+
+    <line x1="480" y1="125" x2="504" y2="125" stroke="#0f766e" stroke-width="2" marker-end="url(#arr09)"/>
+
+    <rect x="510" y="16" width="196" height="218" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="608" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">3. 转化入大肠杆菌修复</text>
+    <circle cx="608" cy="116" r="44" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="4"/>
+    <path d="M 576 86 A 44 44 0 0 1 640 86" fill="none" stroke="#2563eb" stroke-width="5"/>
+    <text x="608" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">完整双链</text>
+    <text x="608" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">重组质粒</text>
+    <text x="608" y="186" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">宿主细胞内 DNA 修复酶</text>
+    <text x="608" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">自动填补封闭 2 个切口</text>
+  </svg>`,
+
+  Q12: `<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="14" width="336" height="232" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="182" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">🔵 空载质粒（阴性克隆 → 蓝斑）</text>
+    <rect x="34" y="54" width="130" height="32" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="99" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">质粒 lacZ' 完整</text>
+    <text x="182" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="var(--svg-text)">+</text>
+    <rect x="200" y="54" width="130" height="32" rx="8" fill="#e0e7ff" stroke="#4f46e5"/>
+    <text x="265" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">宿主染色体 ω 片段</text>
+    <text x="182" y="108" text-anchor="middle" font-size="12" fill="var(--svg-sub)">IPTG 诱导表达 α 片段，发生 α-互补 ↓</text>
+    <rect x="54" y="118" width="256" height="36" rx="9" fill="#2563eb"/>
+    <text x="182" y="141" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">合成有活性的 β-半乳糖苷酶</text>
+    <text x="182" y="176" text-anchor="middle" font-size="12" fill="var(--svg-sub)">水解无色底物 X-gal → 生成蓝色产物 ↓</text>
+    <circle cx="182" cy="212" r="22" fill="#2563eb"/>
+    <text x="182" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">蓝斑</text>
+    <text x="268" y="216" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">(无外源插入)</text>
+
+    <rect x="370" y="14" width="336" height="232" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="538" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">⚪ 重组质粒（阳性克隆 → 挑白斑！）</text>
+    <rect x="386" y="54" width="150" height="32" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="461" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">外源插入 MCS 破坏 lacZ'</text>
+    <text x="550" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="var(--svg-text)">+</text>
+    <rect x="564" y="54" width="126" height="32" rx="8" fill="#e0e7ff" stroke="#4f46e5"/>
+    <text x="627" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">宿主 ω 片段</text>
+    <text x="538" y="108" text-anchor="middle" font-size="12" fill="var(--svg-sub)">插入失活 → 无法合成正常 α 片段 ↓</text>
+    <rect x="410" y="118" width="256" height="36" rx="9" fill="var(--surface-3)" stroke="var(--svg-stroke)"/>
+    <text x="538" y="141" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">❌ 无 β-半乳糖苷酶活性</text>
+    <text x="538" y="176" text-anchor="middle" font-size="12" fill="var(--svg-sub)">无法分解 X-gal → 菌落保持白色 ↓</text>
+    <circle cx="538" cy="212" r="22" fill="#f8fafc" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="538" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">白斑</text>
+    <text x="630" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">✅ 阳性重组子</text>
+  </svg>`,
+
+  Q17: `<svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="12" width="338" height="240" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="183" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">基因组 DNA 文库</text>
+    <text x="183" y="60" text-anchor="middle" font-size="12" fill="var(--svg-text)">1. 起始材料：全部染色体 DNA（无组织差异）</text>
+    <text x="183" y="84" text-anchor="middle" font-size="12" fill="var(--svg-text)">2. 处理方式：限制酶部分酶切（如 Sau3A I）</text>
+    <text x="183" y="108" text-anchor="middle" font-size="12" fill="var(--svg-text)">3. 基因结构：含内含子 + 启动子等全部序列</text>
+    <text x="183" y="132" text-anchor="middle" font-size="12" fill="var(--svg-text)">4. 常用载体：大装载量（λ 噬菌体 / 黏粒 / BAC）</text>
+    <rect x="34" y="150" width="298" height="40" rx="8" fill="rgba(15,118,110,0.1)"/>
+    <text x="183" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">筛选：仅能用【核酸杂交法】（需多轮筛选）</text>
+    <text x="183" y="218" text-anchor="middle" font-size="11.5" fill="#dc2626">❌ 含内含子，原核不能直接表达 → 不可用免疫法</text>
+
+    <rect x="368" y="12" width="338" height="240" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="537" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">cDNA 文库</text>
+    <text x="537" y="60" text-anchor="middle" font-size="12" fill="var(--svg-text)">1. 起始材料：特定组织 mRNA（具组织特异性）</text>
+    <text x="537" y="84" text-anchor="middle" font-size="12" fill="var(--svg-text)">2. 处理方式：逆转录合成一/二链，无需酶切</text>
+    <text x="537" y="108" text-anchor="middle" font-size="12" fill="var(--svg-text)">3. 基因结构：仅含外显子编码区（无内含子）</text>
+    <text x="537" y="132" text-anchor="middle" font-size="12" fill="var(--svg-text)">4. 常用载体：质粒或 λ 噬菌体表达载体</text>
+    <rect x="388" y="150" width="298" height="40" rx="8" fill="rgba(37,99,235,0.1)"/>
+    <text x="537" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">筛选：【核酸杂交法】+【免疫结合法】均可！</text>
+    <text x="537" y="218" text-anchor="middle" font-size="11.5" fill="#16a34a">✅ 无内含子，可在原核表达蛋白被抗体识别</text>
+  </svg>`,
+
+  Q19: `<svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2563eb"/></marker></defs>
+    <rect x="18" y="20" width="195" height="115" rx="12" fill="var(--svg-card)" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="115" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">① 高温变性 (≈94℃)</text>
+    <text x="115" y="74" text-anchor="middle" font-size="12" fill="var(--svg-text)">破坏双链 DNA 氢键</text>
+    <text x="115" y="96" text-anchor="middle" font-size="12" fill="var(--svg-sub)">解链成为两条单链模板</text>
+    <text x="115" y="120" text-anchor="middle" font-size="11" fill="#dc2626">═══  →  ─── + ───</text>
+    <line x1="213" y1="78" x2="255" y2="78" stroke="#2563eb" stroke-width="2" marker-end="url(#arr19)"/>
+
+    <rect x="262" y="20" width="195" height="115" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="359" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">② 低温退火 (50~65℃)</text>
+    <text x="359" y="74" text-anchor="middle" font-size="12" fill="var(--svg-text)">上/下游特异性引物</text>
+    <text x="359" y="96" text-anchor="middle" font-size="12" fill="var(--svg-sub)">按碱基互补结合模板两端</text>
+    <text x="359" y="120" text-anchor="middle" font-size="11" fill="#2563eb">决定扩增高度特异性</text>
+    <line x1="457" y1="78" x2="499" y2="78" stroke="#2563eb" stroke-width="2" marker-end="url(#arr19)"/>
+
+    <rect x="506" y="20" width="195" height="115" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="603" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">③ 适温延伸 (≈72℃)</text>
+    <text x="603" y="74" text-anchor="middle" font-size="12" fill="var(--svg-text)">耐热 Taq 酶 + Mg²⁺ + dNTP</text>
+    <text x="603" y="96" text-anchor="middle" font-size="12" fill="var(--svg-sub)">沿 5'→3' 方向合成新链</text>
+    <text x="603" y="120" text-anchor="middle" font-size="11" fill="#16a34a">1 条变 2 条，2 条变 4 条</text>
+
+    <path d="M 603 135 L 603 176 L 115 176 L 115 142" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr19)"/>
+    <rect x="245" y="160" width="230" height="30" rx="15" fill="#0f766e"/>
+    <text x="360" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">循环 25~35 轮 → 2ⁿ 指数级扩增</text>
+  </svg>`,
+
+  Q21: `<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="14" y="12" width="692" height="102" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="30" y="34" font-size="13" font-weight="700" fill="#0f766e">第一级：初级 PCR（分别扩增两段，内侧引物 5' 端带互补重叠接头）</text>
+    <rect x="44" y="54" width="180" height="22" rx="5" fill="#2563eb"/><text x="134" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">基因 A 片段</text>
+    <rect x="224" y="54" width="78" height="22" rx="5" fill="#f59e0b"/><text x="263" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">重叠区</text>
+    <text x="355" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="var(--svg-text)">+</text>
+    <rect x="408" y="54" width="78" height="22" rx="5" fill="#f59e0b"/><text x="447" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">重叠区</text>
+    <rect x="486" y="54" width="180" height="22" rx="5" fill="#16a34a"/><text x="576" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">基因 B 片段</text>
+    <text x="360" y="100" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">注：若做【定点突变】，只需在两段内侧重叠引物中引入相同突变碱基即可</text>
+
+    <line x1="360" y1="114" x2="360" y2="136" stroke="#0f766e" stroke-width="2" marker-end="url(#arr21)"/>
+
+    <rect x="14" y="142" width="692" height="96" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="30" y="164" font-size="13" font-weight="700" fill="#2563eb">第二级：次级 PCR（混合 → 重叠区互补退火 → 互为引物延伸补齐 → 外侧引物扩增全长）</text>
+    <rect x="85" y="182" width="180" height="24" rx="5" fill="#2563eb"/><text x="175" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">基因 A</text>
+    <rect x="265" y="182" width="110" height="24" rx="5" fill="#f59e0b"/><text x="320" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">无缝重叠拼接区</text>
+    <rect x="375" y="182" width="180" height="24" rx="5" fill="#16a34a"/><text x="465" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">基因 B</text>
+    <text x="630" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">✅ 读码框正确</text>
+    <text x="360" y="226" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">无需内切酶与连接酶 · 两大应用：① 构建无缝融合重组体 ② 构建精准定点突变体</text>
+  </svg>`,
+
+  Q24: `<svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="12" y="18" width="152" height="68" rx="10" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="88" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">1. 核酸制备(制)</text>
+    <text x="88" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">DNA酶切/RNA防降解</text>
+    <line x1="164" y1="52" x2="186" y2="52" stroke="#0f766e" stroke-width="2" marker-end="url(#arr24)"/>
+
+    <rect x="192" y="18" width="152" height="68" rx="10" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="268" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">2. 凝胶电泳(电)</text>
+    <text x="268" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">按分子量分离片段</text>
+    <line x1="344" y1="52" x2="366" y2="52" stroke="#0f766e" stroke-width="2" marker-end="url(#arr24)"/>
+
+    <rect x="372" y="18" width="152" height="68" rx="10" fill="var(--svg-card)" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="448" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">3. 印迹转膜(印)</text>
+    <text x="448" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">转至尼龙/NC膜固定</text>
+    <line x1="524" y1="52" x2="546" y2="52" stroke="#0f766e" stroke-width="2" marker-end="url(#arr24)"/>
+
+    <rect x="552" y="18" width="152" height="68" rx="10" fill="var(--svg-card)" stroke="#d97706" stroke-width="1.6"/>
+    <text x="628" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706">4. 预杂交(预)</text>
+    <text x="628" y="64" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">封闭非特异位点降背景</text>
+    <line x1="628" y1="86" x2="628" y2="112" stroke="#0f766e" stroke-width="2" marker-end="url(#arr24)"/>
+
+    <rect x="500" y="118" width="204" height="72" rx="10" fill="var(--svg-card)" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="602" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">5. 探针杂交(杂)</text>
+    <text x="602" y="166" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">加标记单链探针互补结合</text>
+    <line x1="500" y1="154" x2="472" y2="154" stroke="#0f766e" stroke-width="2" marker-end="url(#arr24)"/>
+
+    <rect x="260" y="118" width="206" height="72" rx="10" fill="var(--svg-card)" stroke="#0284c7" stroke-width="1.6"/>
+    <text x="363" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0284c7">6. 严谨洗膜(洗)</text>
+    <text x="363" y="166" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">洗去未结合及非特异探针</text>
+    <line x1="260" y1="154" x2="232" y2="154" stroke="#0f766e" stroke-width="2" marker-end="url(#arr24)"/>
+
+    <rect x="12" y="118" width="214" height="72" rx="10" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="119" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">7. 信号检测(检)</text>
+    <text x="119" y="166" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">放射自显影 / 化学发光显色</text>
+  </svg>`,
+
+  Q28: `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr28" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="14" y="20" width="160" height="106" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="94" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">1. 构建表达盒</text>
+    <rect x="26" y="58" width="66" height="24" rx="5" fill="#d97706"/><text x="59" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">乳腺启动子</text>
+    <rect x="94" y="58" width="68" height="24" rx="5" fill="#2563eb"/><text x="128" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">药用基因</text>
+    <text x="94" y="106" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">如凝血因子IX / tPA</text>
+    <line x1="174" y1="73" x2="196" y2="73" stroke="#0f766e" stroke-width="2" marker-end="url(#arr28)"/>
+
+    <rect x="202" y="20" width="154" height="106" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="279" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">2. 显微注射</text>
+    <circle cx="279" cy="80" r="22" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8"/>
+    <circle cx="279" cy="80" r="8" fill="#2563eb"/>
+    <text x="279" y="116" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">注入受精卵雄原核</text>
+    <line x1="356" y1="73" x2="378" y2="73" stroke="#0f766e" stroke-width="2" marker-end="url(#arr28)"/>
+
+    <rect x="384" y="20" width="150" height="106" rx="12" fill="var(--svg-card)" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="459" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">3. 借腹怀孕</text>
+    <text x="459" y="76" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">移植代孕母畜子宫</text>
+    <text x="459" y="98" text-anchor="middle" font-size="11" fill="var(--svg-sub)">产出并鉴定转基因</text>
+    <text x="459" y="116" text-anchor="middle" font-size="10.5" fill="#7c3aed">全身细胞均含该基因</text>
+    <line x1="534" y1="73" x2="556" y2="73" stroke="#0f766e" stroke-width="2" marker-end="url(#arr28)"/>
+
+    <rect x="562" y="20" width="144" height="106" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="634" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">4. 乳汁分泌</text>
+    <text x="634" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">🥛 仅乳腺表达</text>
+    <text x="634" y="97" text-anchor="middle" font-size="10.5" fill="var(--svg-sub)">易纯化 + 有糖基化</text>
+    <text x="634" y="115" text-anchor="middle" font-size="10.5" fill="#16a34a">不伤动物全身健康</text>
+
+    <rect x="14" y="144" width="692" height="58" rx="10" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-dasharray="4 3"/>
+    <text x="360" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">核心得分逻辑：全身细胞都带基因，但因连接了【乳腺特异性启动子】→ 仅在泌乳期乳腺细胞开启表达</text>
+    <text x="360" y="191" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">双重好处：① 从乳汁高效低成本提取活性真核蛋白；② 避免全身异常表达致动物畸形或死亡</text>
+  </svg>`,
+
+  Q29: `<svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr29" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="12" y="22" width="160" height="110" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="92" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">1. ES 细胞同源重组</text>
+    <text x="92" y="75" text-anchor="middle" font-size="11" fill="var(--svg-text)">打靶载体导入 ES 细胞</text>
+    <text x="92" y="96" text-anchor="middle" font-size="11" fill="var(--svg-sub)">插入打断靶基因失活</text>
+    <text x="92" y="116" text-anchor="middle" font-size="10.5" fill="#0f766e">筛选阳性 ES 细胞</text>
+    <line x1="172" y1="77" x2="194" y2="77" stroke="#0f766e" stroke-width="2" marker-end="url(#arr29)"/>
+
+    <rect x="200" y="22" width="156" height="110" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="278" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">2. 孕育嵌合小鼠</text>
+    <text x="278" y="75" text-anchor="middle" font-size="11" fill="var(--svg-text)">阳性 ES 注入早期囊胚</text>
+    <text x="278" y="96" text-anchor="middle" font-size="11" fill="var(--svg-sub)">植入代孕母鼠子宫</text>
+    <text x="278" y="116" text-anchor="middle" font-size="10.5" fill="#2563eb">产出嵌合体小鼠</text>
+    <line x1="356" y1="77" x2="378" y2="77" stroke="#0f766e" stroke-width="2" marker-end="url(#arr29)"/>
+
+    <rect x="384" y="22" width="156" height="110" rx="12" fill="var(--svg-card)" stroke="#d97706" stroke-width="1.6"/>
+    <text x="462" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706">3. 筛选杂合子</text>
+    <text x="462" y="75" text-anchor="middle" font-size="11" fill="var(--svg-text)">嵌合鼠 × 野生型小鼠</text>
+    <text x="462" y="96" text-anchor="middle" font-size="11" fill="var(--svg-sub)">筛选生殖系传递后代</text>
+    <text x="462" y="116" text-anchor="middle" font-size="10.5" fill="#d97706">得杂合敲除小鼠 (+/-)</text>
+    <line x1="540" y1="77" x2="562" y2="77" stroke="#0f766e" stroke-width="2" marker-end="url(#arr29)"/>
+
+    <rect x="568" y="22" width="140" height="110" rx="12" fill="var(--svg-card)" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="638" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">4. 纯合敲除鼠</text>
+    <text x="638" y="75" text-anchor="middle" font-size="11" fill="var(--svg-text)">杂合鼠 (+/-) 互交</text>
+    <text x="638" y="96" text-anchor="middle" font-size="11" fill="var(--svg-sub)">筛选纯合子 (-/-)</text>
+    <text x="638" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a">✅ 研究基因功能</text>
+    <text x="360" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-sub)">分子本质：仍是导入外源 DNA，利用【同源重组 / 基因打靶】使靶基因编码区断裂失活</text>
+  </svg>`,
+
+  Q30: `<svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr30" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker></defs>
+    <rect x="14" y="16" width="176" height="82" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="102" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">供体母羊 A（白面）</text>
+    <text x="102" y="64" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">提取成年乳腺上皮细胞</text>
+    <text x="102" y="84" text-anchor="middle" font-size="11" fill="#2563eb">提供【整套体细胞核】</text>
+
+    <rect x="14" y="118" width="176" height="82" rx="12" fill="var(--svg-card)" stroke="#d97706" stroke-width="1.6"/>
+    <text x="102" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706">卵细胞母羊 B（黑面）</text>
+    <text x="102" y="166" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">取成熟卵母细胞 → 去核</text>
+    <text x="102" y="186" text-anchor="middle" font-size="11" fill="#d97706">提供【去核卵细胞质】</text>
+
+    <path d="M 190 57 L 236 95" stroke="#0f766e" stroke-width="2" marker-end="url(#arr30)"/>
+    <path d="M 190 159 L 236 121" stroke="#0f766e" stroke-width="2" marker-end="url(#arr30)"/>
+
+    <rect x="242" y="52" width="166" height="114" rx="12" fill="var(--svg-card)" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="325" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">电融合 · 核移植</text>
+    <text x="325" y="104" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">卵细胞质因子激活</text>
+    <text x="325" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">体细胞核重编程</text>
+    <text x="325" y="146" text-anchor="middle" font-size="11" fill="var(--svg-sub)">恢复发育【全能性】</text>
+
+    <line x1="408" y1="109" x2="434" y2="109" stroke="#0f766e" stroke-width="2" marker-end="url(#arr30)"/>
+
+    <rect x="440" y="52" width="124" height="114" rx="12" fill="var(--svg-card)" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="502" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">代孕母羊 C</text>
+    <text x="502" y="108" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">体外成早期胚胎</text>
+    <text x="502" y="130" text-anchor="middle" font-size="11.5" fill="var(--svg-sub)">移植子宫妊娠</text>
+    <text x="502" y="150" text-anchor="middle" font-size="11" fill="#0f766e">(借腹怀孕)</text>
+
+    <line x1="564" y1="109" x2="588" y2="109" stroke="#0f766e" stroke-width="2" marker-end="url(#arr30)"/>
+
+    <rect x="594" y="52" width="114" height="114" rx="12" fill="rgba(22,163,74,0.1)" stroke="#16a34a" stroke-width="2"/>
+    <text x="651" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">🐑 克隆羊多莉</text>
+    <text x="651" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">遗传性状与</text>
+    <text x="651" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">母羊 A 一致</text>
+    <text x="651" y="150" text-anchor="middle" font-size="10.5" fill="#16a34a">(无性繁殖)</text>
+  </svg>`
+};
+const QUESTIONS = [
+  {
+    id: "Q01", day: "day1", ch: "一、绪论与基因工程基础", stars: 5, tag: "思考题#2 / 音频+笔记重点",
+    title: "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？",
+    plain: "把真核基因想象成一部插播了大量广告（内含子）的电视剧，真核细胞自带“自动跳广告的剪辑师”（RNA 剪接系统）；而大肠杆菌是个急性子，一边抄剧本（转录）一边直接演（翻译），根本没有剪辑师，也看不懂真核的片头指令（启动子）。所以直接塞真核基因组 DNA 会把广告一起演出来，必须先拿到去掉广告的精剪版（cDNA），再换上原核能看懂的片头（原核启动子）才行。",
+    mnemonic: "能表达但不能“直接”表达；真核有内含子，原核无剪接；启动子不认；解决靠 cDNA + 原核启动子",
+    skeleton: [
+      "明确结论：可以表达，但不能直接用真核基因组 DNA 表达",
+      "原因一：真核基因是断裂基因（由外显子与内含子交替组成）",
+      "原因二：原核生物转录与翻译偶联，缺乏 RNA 剪接加工系统",
+      "原因三：原核 RNA 聚合酶无法识别真核启动子等调控元件",
+      "解决办法：使用不含内含子的 cDNA + 含原核启动子/SD 序列的表达载体",
+      "拓展加分：原核与真核基因组 4 大结构差异（环状/线状、无/有内含子、操纵子/单顺反子、重复序列）"
+    ],
+    answer: `真核基因可以在原核细胞中表达，但[[不能直接用真核基因组DNA]]在原核细胞中表达。主要原因如下：
+1. **真核基因含有内含子**：真核基因组中的结构基因多为[[断裂基因]]，由编码区（[[外显子]]）和非编码间隔区（[[内含子]]）交替组成，且高等真核生物内含子数量多、长度远大于外显子。真核细胞转录生成前体 mRNA（hnRNA）后，需经剪接切除内含子才能翻译出正确蛋白。
+2. **原核细胞缺乏 RNA 剪接加工系统**：原核生物基因无内含子，[[转录与翻译偶联]]进行，细胞内没有切除内含子的[[RNA剪接系统]]。若直接导入真核基因组 DNA，内含子序列会被一并翻译或产生提前终止密码子，无法得到正确的蛋白质。
+3. **调控元件不兼容**：原核生物的 RNA 聚合酶无法识别真核基因的[[启动子]]，必须将不含内含子的 [[cDNA]] 重组到含有[[原核启动子]]、[[SD序列]]等调控元件的原核表达载体中，才能在原核细胞中正确表达。`,
+    extra: {
+      title: "📌 顺手掌握：原核基因组 vs 真核基因组的主要结构区别（4条核心对比）",
+      items: [
+        "1. 形态与包装：原核基因组多为单条闭合环状双链 DNA，裸露无组蛋白结合；真核基因组为多条线状双链 DNA，与组蛋白结合形成核小体和染色质/染色体。",
+        "2. 基因连续性：原核基因是连续基因，几乎不含内含子，编码区占比极高；真核基因多为断裂基因，含有大量内含子和广阔的非编码间隔区。",
+        "3. 组织与转录单位：原核常以操纵子（多顺反子）形式存在，多个功能相关基因共用一个启动子；真核多为单顺反子，每个基因拥有独立的启动子与复杂调控元件。",
+        "4. 重复序列：原核基因组几乎全为单拷贝序列，重复序列极少；真核基因组含有大量中度重复序列（如转座子、rRNA 基因）和高度重复序列（如卫星 DNA、端粒）。"
+      ]
+    }
+  },
+  {
+    id: "Q02", day: "day1", ch: "一、绪论与基因工程基础", stars: 4, tag: "思考题#3 / 音频+笔记重点",
+    title: "试述 DNA 分子的结构及其生物学意义。",
+    plain: "把 DNA 想象成一条超级长的“双轨拉链密码本”：一级结构就是拉链齿上刻的 A/T/G/C 密码顺序（存信息）；二级结构是两条反向平行的链靠氢键拉成双螺旋（既结实，拉开后又能各自照着配出一条一模一样的新链，这就是半保留复制）；三级结构是把几米长的拉链拧成超螺旋麻花，才能塞进微小的细胞核里！",
+    mnemonic: "一序二双三超螺，加上三链和四链（端粒）",
+    skeleton: [
+      "化学组成：脱氧核糖 + 磷酸 + A/T/G/C，由 3',5'-磷酸二酯键连接",
+      "一级结构：脱氧核苷酸（碱基）排列顺序 → 蕴藏遗传信息与决定空间构象",
+      "二级结构：Watson-Crick 反向平行双螺旋（A=T、G≡C）→ 稳定且奠定半保留复制与中心法则基础",
+      "三级结构：超螺旋结构 → 压缩体积装入细胞核、储存拓扑能量",
+      "特殊结构（加分）：三链 DNA（Hoogsteen 氢键，阻断转录）与四链 DNA（端粒保护染色体）"
+    ],
+    answer: `DNA 由脱氧核糖核苷酸通过 [[3',5'-磷酸二酯键]]连接而成，其结构层次与生物学意义如下：
+1. **一级结构**：指 DNA 分子中[[脱氧核苷酸（碱基）排列顺序]]。**意义**：① 直接蕴藏生物的遗传信息（提供 64 种三联体遗传密码）；② 决定 DNA 的空间构象及基因表达调控功能。
+2. **二级结构**：为 [[Watson-Crick双螺旋结构]]，由两条[[反向平行]]（5'→3' 与 3'→5'）的脱氧核苷酸链围绕同一中心轴盘绕而成，外侧为磷酸-脱氧核糖骨架，内侧碱基按 [[A=T、G≡C]] 原则以氢键互补配对，[[碱基堆积力]]与氢键共同维持分子高度稳定。**意义**：奠定了遗传信息精确传递的[[半保留复制]]机制及转录遵循的[[中心法则]]基础。
+3. **三级结构**：指 DNA 双螺旋进一步扭曲盘绕形成的[[超螺旋结构]]。**意义**：① 大幅压缩 DNA 体积，使其能容纳于微小细胞核内；② 储存复制、转录等生命过程所需的拓扑能量，稳定保存遗传信息。
+4. **三链与四链 DNA（补充）**：三链 DNA 由第三条链通过 [[Hoogsteen氢键]]与双螺旋结合形成，可作为“分子剪刀”或选择性阻断靶基因转录；四链 DNA（如[[端粒]]重复序列）对真核染色体末端起保护作用。`
+  },
+  {
+    id: "Q03", day: "day1", ch: "一、绪论与基因工程基础", stars: 5, tag: "思考题#7 / 音频+笔记重点",
+    title: "何谓基因工程的四大里程碑和三大技术发明？",
+    plain: "想盖起“基因工程”这座大厦，得先打好四块理论地基（四大里程碑）：先弄清图纸是 DNA（遗传物质明确）→ 看懂图纸长双螺旋（双螺旋理论）→ 破译图纸上的密码字（密码子破译）→ 找到运送图纸的小货车（质粒载体）。地基齐了，再造三样施工神器（三大发明）：剪刀针线（工具酶）+ 打印机和扫描仪（合成与测序）+ 复印机（PCR）！",
+    mnemonic: "四碑“质、螺、密、载”；三发“酶、合测、PCR”",
+    skeleton: [
+      "里程碑1：遗传物质的明确（肺炎球菌转化实验证明 DNA 是遗传物质）",
+      "里程碑2：DNA 双螺旋结构理论（半保留复制与中心法则）",
+      "里程碑3：遗传密码子的破译（64 个三联体密码子全部破译）",
+      "里程碑4：基因转移载体的发现（质粒与噬菌体）",
+      "技术发明1：工具酶的发明（限制性内切酶、DNA 连接酶、聚合酶等）",
+      "技术发明2：基因合成和测序技术（DNA 合成仪与测序仪）",
+      "技术发明3：PCR 技术（体外快速特异性扩增 DNA）"
+    ],
+    answer: `**一、基因工程的四大理论里程碑：**
+1. **[[遗传物质的明确]]（DNA）**：肺炎球菌转化实验（Avery 等）证明了控制生物遗传性状的物质是 DNA 而非蛋白质，且 DNA 可在细胞间转移并传递性状。
+2. **[[DNA双螺旋结构理论]]**：Watson 和 Crick 提出 DNA 双螺旋模型，随后确立了 DNA 半保留复制及“DNA → RNA → 蛋白质”的[[中心法则]]。
+3. **[[遗传密码子的破译]]**：1961~1964 年确立了三联体密码并全部破译 [[64个遗传密码子]]（61 个编码氨基酸，3 个终止密码子），阐明了遗传信息的编码与传递规律。
+4. **[[基因转移载体的发现]]**：发现细菌染色体外能自主复制、可在细胞间转移的环状 DNA——[[质粒]]（及噬菌体），为外源基因导入宿主提供了“运载工具”。
+
+**二、基因工程的三大技术发明：**
+1. **[[工具酶的发明]]**：包括[[限制性核酸内切酶]]（分子剪刀）、[[DNA连接酶]]（分子针线）及 DNA 聚合酶/逆转录酶等，实现了 DNA 的体外精准切割与重组。
+2. **[[基因合成和测序技术]]**：DNA 自动合成仪和 DNA 测序仪的发明，实现了人工合成基因及快速测定核酸一级序列。
+3. **[[PCR技术]]（聚合酶链式反应）**：PCR 扩增仪的发明，实现了体外快速、特异性大量扩增目的 DNA 片段。`
+  },
+  {
+    id: "Q04", day: "day1", ch: "一、绪论与基因工程基础", stars: 4, tag: "思考题#1 / 笔记重点",
+    title: "什么是基因？何谓基因的新概念？其主要功能是什么？",
+    plain: "以前以为基因只是一段“按顺序写死的连续说明书”，后来发现大自然玩得很花：有的基因会到处搬家（移动基因），有的被广告切碎（断裂基因），有的两句话共用了中间几个字（重叠基因），有的已经报废成化石（假基因），还有的像重要通知一样复印了很多份（重复基因）。而且完整基因必须包含开关（调控区）+ 正文（编码区）。",
+    mnemonic: "编码区+调控区；五新“移、断、重、假、复”；三功能“传、编、调”",
+    skeleton: [
+      "基因概念：编码有功能多肽链或 RNA 所必需的全部核酸序列（结构基因 + 非编码调控区）",
+      "新概念1：移动基因（跳跃基因/转位因子，如 IS、Tn）",
+      "新概念2：断裂基因（外显子被内含子分隔）",
+      "新概念3：重叠基因（同一段序列被相邻两基因共用）",
+      "新概念4：假基因（同源但突变失活无功能）",
+      "新概念5：重复序列及重复基因（不/低/中/高度重复）",
+      "三大功能：传递遗传信息、编码蛋白质/功能 RNA、调控生长发育与代谢"
+    ],
+    answer: `1. **基因的概念**：基因是指编码有功能蛋白质多肽链或 RNA 分子所必需的全部核酸（DNA）序列。一个完整的基因不仅包括发挥编码功能的[[结构基因]]（编码区），还包括保证转录正常进行的[[非编码调控序列]]（如上游 5' 端的启动子、内含子及下游 3' 端的终止子等）。
+2. **基因的新概念**（特殊基因形式）：
+   - **[[移动基因]]（跳跃基因/转位因子）**：可在染色体基因组上移动甚至在不同染色体间跃迁的 DNA 序列（如插入序列 IS、转位子 Tn）。
+   - **[[断裂基因]]**：真核生物中编码序列（外显子）被非编码间隔序列（内含子）分隔成不连续区段的基因。
+   - **[[重叠基因]]**：同一段核苷酸序列被相邻两个不同基因共用的现象（多见于病毒、噬菌体）。
+   - **[[假基因]]**：与正常功能基因同源，但因突变失活而丧失表达功能的基因序列片段。
+   - **[[重复序列及重复基因]]**：真核基因组中存在的多拷贝序列，分为不重复、低度、中度和高度重复序列。
+3. **基因的主要功能**：① [[传递遗传信息]]（决定亲代与子代的遗传性状）；② [[编码蛋白质与功能RNA]]（通过转录与翻译控制细胞生理代谢）；③ [[调控生长发育与分化]]。`
+  },
+  {
+    id: "Q05", day: "day1", ch: "二、分子克隆与工具酶", stars: 5, tag: "思考题#19 / 音频+笔记反复强调",
+    title: "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。",
+    plain: "分子克隆就像“把一张珍贵照片（目的基因）装进 U 盘（载体），拷进电脑（大肠杆菌）批量打印”：先拿到照片（获）→ 找个兼容 U 盘并格式化开槽（选）→ 把照片焊进 U 盘（连）→ 插进电脑导入（导）→ 挑出真正拷成功的电脑并核对内容（筛）→ 批量复印保存备用（扩）。",
+    mnemonic: "六步口诀：“获、选、连、导、筛、扩”",
+    skeleton: [
+      "1. 获取目的基因（PCR 扩增、化学合成、基因组/cDNA 文库筛选）",
+      "2. 选择并制备合适载体（质粒/噬菌体，同酶切线性化，必要时去磷酸化）",
+      "3. 体外重组连接（T4 DNA 连接酶构建重组 DNA）",
+      "4. 重组体导入宿主细胞（转化、转染或转导）",
+      "5. 阳性克隆的筛选与鉴定（抗性/蓝白斑初筛 + 酶切/PCR/测序确证）",
+      "6. 扩增、保存及后续应用（大量扩增、冻存、诱导表达与功能研究）"
+    ],
+    answer: `分子克隆（基因工程克隆目的基因）的基本流程可概括为以下 6 个核心步骤：
+1. **[[目的基因的获取]]**：通过 PCR 扩增、化学合成、构建基因组 DNA 文库或 cDNA 文库等方法获得目的基因片段，并用限制性内切酶切割产生合适末端。
+2. **[[载体的选择与准备]]**：根据目的基因大小及实验目的选择合适的克隆/表达载体（如质粒、噬菌体），用相同的[[限制性内切酶]]消化使其线性化（单酶切时可做去磷酸化防自连）。
+3. **[[目的基因与载体的体外重组]]**：利用 [[DNA连接酶]]（如 T4 DNA 连接酶）将目的基因与线性化载体连接，构建成[[重组DNA]]分子。
+4. **[[重组DNA导入宿主细胞]]**：采用[[转化]]（如 CaCl₂ 感受态转化大肠杆菌）、[[转染]]或[[转导]]等方法，将重组 DNA 导入受体细胞中。
+5. **[[阳性克隆的筛选与鉴定]]**：利用载体上的选择标记（如抗生素抗性基因、[[蓝白斑筛选]]）初步筛选转化子，再通过菌落 PCR、限制性酶切电泳、核酸杂交或 [[DNA测序]]进一步鉴定目的基因的存在及方向正确性。
+6. **[[扩增、保存及后续应用]]**：对鉴定正确的阳性克隆进行大量扩增与甘油冻存，用于后续外源蛋白的诱导表达、纯化以及基因结构与功能研究。`
+  },
+  {
+    id: "Q06", day: "day1", ch: "二、分子克隆与工具酶", stars: 5, tag: "思考题#6 / 音频+笔记重点",
+    title: "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？",
+    plain: "它原本是细菌用来剪碎入侵噬菌体 DNA 的“防御剪刀”。基因工程最爱用 II 型酶，因为它只认 4~8 bp 的回文密码（正读倒读一样，比如“上海自来水来自海上”），而且落刀精准。剪完后如果斜着剪（错开切）就会露出单链尾巴（5' 突出或 3' 突出黏性末端，像乐高自带卡扣）；如果直着一刀两断就是齐头平末端。",
+    mnemonic: "识别双链特异序列+切磷酸二酯键；II型最常用(回文+Mg2+)；三末端“5'黏、3'黏、平”",
+    skeleton: [
+      "定义：特异性识别双链 DNA 特定序列并切割磷酸二酯键的酶（产 5'-P 和 3'-OH，分子剪刀）",
+      "分类：I 型、II 型（基因工程最常用：仅需 Mg2+，识别 4~8 bp 回文序列并特异切割）、III 型",
+      "末端类型1：5' 黏性末端（5' 端单链突出，如 EcoR I）",
+      "末端类型2：3' 黏性末端（3' 端单链突出，如 Pst I）",
+      "末端类型3：平末端（对称轴平齐切割，无单链突出，如 Sma I）"
+    ],
+    answer: `1. **定义**：[[限制性核酸内切酶]]是一类主要来源于原核生物（细菌限制-修饰系统）、能够特异性识别双链 DNA 分子中的特定核苷酸序列，并在识别位点或其附近切割双链 DNA [[磷酸二酯键]]（产生 [[5'-磷酸基团]]和 [[3'-羟基]]）的核酸内切酶，被称为基因工程的“[[分子剪刀]]”。
+2. **分类**：按结构、辅助因子及切割特点分为 I 型、II 型和 III 型。其中 [[II型限制性内切酶]]仅需 Mg²⁺、无甲基化修饰活性，能识别 4~8 bp 的[[回文对称序列]]并在识别位点内部或附近特异切割，是分子克隆中最常用的酶。
+3. **切割产生的三种 DNA 末端类型**：
+   - **[[5'黏性末端]]**（5' 突出末端）：交错切割回文序列，产生 5' 端突出的单链互补末端（如 EcoR I）。
+   - **[[3'黏性末端]]**（3' 突出末端）：交错切割回文序列，产生 3' 端突出的单链互补末端（如 Pst I）。
+   - **[[平末端]]**（平头末端）：在识别序列对称轴处平齐切割，两条链末端对齐、无单链突出（如 Sma I）。`
+  },
+  {
+    id: "Q07", day: "day1", ch: "二、分子克隆与工具酶", stars: 5, tag: "思考题#6 / 音频+笔记重点",
+    title: "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？",
+    plain: "DNA 连接酶是“分子焊工”，专门把紧挨着的 5'-磷酸和 3'-羟基焊成 3',5'-磷酸二酯键。但它很挑剔：必须在双链上干活，只能焊紧贴着的细缝（nick），缺了碱基的大窟窿（gap）它补不了。两位焊工里，T4 吃 ATP、全能（黏性/平末端通吃）；大肠杆菌酶吃 NAD+、只焊黏性末端（但胜在严谨、假阳性低）。",
+    mnemonic: "5'-P 与 3'-OH 形成磷酸二酯键；只封 nick 不封 gap；T4 用 ATP 能连平末端，E.coli 用 NAD+ 只连黏性末端",
+    skeleton: [
+      "定义与反应：催化双链 DNA 切口处相邻 5'-P 与 3'-OH 形成 3',5'-磷酸二酯键（耗能，分子针线）",
+      "催化限制：须作用于双螺旋 DNA，只能封闭切口（nick），不能封闭缺口（gap），不能连游离单链",
+      "区别1（能量来源）：T4 DNA 连接酶用 ATP；大肠杆菌 DNA 连接酶用 NAD+",
+      "区别2（底物范围）：T4 既连黏性末端也连平末端（应用最广）；大肠杆菌酶只能连互补黏性末端，不能连平末端（假阳性低）"
+    ],
+    answer: `1. **定义与催化反应**：[[DNA连接酶]]是一类能催化双链 DNA [[切口（nick）]]处相邻的 [[5'-磷酸基团]]与 [[3'-羟基]]之间形成 [[3',5'-磷酸二酯键]]的酶，被称为基因工程的“[[分子针线]]”。该反应需消耗能量，且被连接的链必须是双螺旋 DNA 的一部分（不能连接游离单链，也不能填补缺失碱基的[[缺口（gap）]]）。
+2. **T4 DNA 连接酶与大肠杆菌 DNA 连接酶的区别**：
+   - **能量来源不同**：[[T4 DNA连接酶]]以 [[ATP]] 作为辅助因子（供能）；[[大肠杆菌DNA连接酶]]以 [[NAD+]] 供能。
+   - **底物适用范围不同**：T4 DNA 连接酶既可以连接互补的黏性末端，也可以连接[[平末端]]双链 DNA 及 DNA-RNA 杂合体切口，在 DNA 体外重组中应用最广泛；而大肠杆菌 DNA 连接酶只能连接互补黏性末端，[[不能催化平末端连接]]（优点是对末端要求严格，转化假阳性背景低）。`
+  },
+  {
+    id: "Q08", day: "day1", ch: "二、分子克隆与工具酶", stars: 5, tag: "思考题#23 / 音频+笔记重点",
+    title: "简述分子克隆中平末端 DNA 片段连接的三种改进方法。",
+    plain: "平末端就像两块光滑的木板对顶，没有卡扣（氢键）帮着对齐，一碰就散，所以连接效率极低。想解决就三招：① 硬怼法——换全能的 T4 酶并猛加酶量、底物浓度和 PEG 助溶剂；② 长尾巴法——用 TdT 酶给两端分别接上一串 G 和一串 C（同聚物加尾），人工造卡扣；③ 装转接头法——先焊上一小段带酶切位点的 Linker，再一刀切出标准黏性末端！",
+    mnemonic: "平末端效率低，三招“T4 加量、加同聚尾、装人工接头”",
+    skeleton: [
+      "背景：平末端缺乏碱基互补氢键稳定作用，连接效率远低于黏性末端",
+      "方法1（T4 DNA 连接酶法）：提高酶浓度和底物浓度、低温延长时间，或加 PEG / T4 RNA 连接酶促连",
+      "方法2（同聚物加尾法）：末端脱氧核苷酰转移酶（TdT）在 3'-OH 加互补同聚尾（如 poly(dG)/poly(dC)）转为黏性末端",
+      "方法3（人工接头法 / Linker，最通用）：连接含酶切位点的短双链寡核苷酸 Linker，再用对应内切酶切出黏性末端"
+    ],
+    answer: `平末端 DNA 之间缺乏碱基互补配对的氢键稳定作用，直接连接效率远低于黏性末端。分子克隆中常用的三种改进方法如下：
+1. **[[T4 DNA连接酶法]]**：必须使用 T4 DNA 连接酶，通过优化反应体系——如[[提高连接酶与底物浓度]]、降低反应温度并延长连接时间（或加入[[聚乙二醇（PEG）]]等大分子凝聚剂、T4 RNA 连接酶辅助）来提高平末端连接效率。
+2. **[[同聚物加尾法]]**：利用[[末端脱氧核苷酰转移酶（TdT）]]，在载体 DNA 和目的基因的 3'-OH 端分别加上一段彼此互补的同聚脱氧核苷酸尾（如一端加 [[poly(dG)]]，另一端加 [[poly(dC)]]），使平末端转化为互补的黏性末端，经退火配对后再补平缺口并封闭切口。
+3. **[[人工接头法（Linker）]]（最通用）**：用化学方法合成一段长约 10~12 bp、内部含有限制性内切酶识别位点的双链平末端寡核苷酸（称为 [[Linker]]）。先用高浓度 T4 DNA 连接酶将其连在目的 DNA 平末端上，再用对应的限制性内切酶消化，即可改造成易于高效连接的[[黏性末端]]。`
+  },
+  {
+    id: "Q09", day: "day1", ch: "二、分子克隆与工具酶", stars: 5, tag: "思考题#12 / 音频+笔记重点",
+    title: "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。",
+    plain: "单酶切后的质粒两端互补，就像一条自带磁铁的项链，自己两头碰一起马上就闭合了（自连），根本不理外源基因。怎么拆台？用碱性磷酸酶（CIP）把质粒两头的 5'-磷酸（相当于锁扣的“公头”）全拆掉！这样质粒自己两头都是母头（OH），绝对合不上；只有外源基因自带 5'-P 公头进来，才能扣住质粒的 3'-OH 形成带两个小缺口的环，扔进大肠杆菌后细菌自己会修补完美！",
+    mnemonic: "碱性磷酸酶去载体 5'-P → 载体无法自连 → 外源 5'-P 与载体 3'-OH 连成双缺口环 → 宿主修复",
+    skeleton: [
+      "核心措施：用碱性磷酸酶（AP/CIP）处理线性化载体，去除两端 5'-磷酸基团（5'-P → 5'-OH）",
+      "防自连原理：DNA 连接酶必须同时具备 5'-P 与 3'-OH 才能催化磷酸二酯键，去磷酸化载体无法自连",
+      "重组结果：保留 5'-P 的外源基因与载体 3'-OH 连接，形成含 2 个单链切口（nick）的环状重组 DNA",
+      "宿主修复：转化入大肠杆菌后，由宿主细胞内 DNA 修复酶自动填补封闭两个切口"
+    ],
+    answer: `单酶切载体或平末端载体两端互补，连接时极易发生[[载体自身环化]]（自连），导致大量空载假阳性背景。最经典有效的预防方法是[[载体去磷酸化处理]]（也可提高插入片段与载体的摩尔比，或改用双酶切）：
+1. **操作做法**：连接前，用[[碱性磷酸酶]]（如牛小肠碱性磷酸酶 [[CIP]]）处理已线性化的载体 DNA，水解去除载体两条链末端的 [[5'-磷酸基团]]（5'-P），使其变为 5'-OH；而外源目的基因不作处理，两端仍保留 5'-P。
+2. **防自连原理**：DNA 连接酶只能催化相邻的 [[5'-P与3'-OH]] 形成磷酸二酯键。去磷酸化后的载体两端均缺乏 5'-P，因此在体外无法发生自身环化。
+3. **重组与宿主修复**：当去磷酸化载体与保留 5'-P 的目的基因混合连接时，目的基因的 5'-P 与载体的 3'-OH 形成两个磷酸二酯键，构成含有[[两个单链切口（nick）]]的环状重组 DNA 分子。转化进入大肠杆菌后，[[宿主细胞的DNA修复系统]]会自动将两个切口修复完整，显著降低空载本底。`
+  },
+  {
+    id: "Q10", day: "day1", ch: "三、克隆载体", stars: 5, tag: "思考题#9 / 音频+笔记重点",
+    title: "什么是载体？优良载体应具备哪 6 个共同特征？",
+    plain: "载体就是给外源基因配的“基因快递车”。一辆好快递车必须满足 6 点：自己有发动机能复制（自主复制）；车轻好开好停（易扩增纯化）；有空货厢装货（非必需区）；货厢门接口丰富且唯一（单一酶切位点/MCS）；车身贴了醒目车牌好找车（选择标记）；如果还要在车上直接生产蛋白，还得配齐操作台（表达调控元件）。",
+    mnemonic: "六特征口诀：“自复、易提、非必、单切、标记、调控”",
+    skeleton: [
+      "载体定义：携带外源目的 DNA 进入宿主细胞并自主复制（或表达）的 DNA 运载工具",
+      "1. 能自主复制（具复制起始位点 ori）",
+      "2. 易于扩增、分离和纯化（分子量小、拷贝数高）",
+      "3. 具有非必需区（可插入或置换外源 DNA 不影响复制）",
+      "4. 具有单一限制性酶切位点（多克隆位点 MCS）",
+      "5. 具有选择标记基因（如抗生素抗性基因、lacZ 基因）",
+      "6. 具有表达调控元件（启动子、增强子、终止子、SD 序列等）"
+    ],
+    answer: `**一、载体的定义：**
+[[载体]]（Vector）是指在基因工程中，能够携带外源目的 DNA 进入宿主细胞，并能在宿主细胞内自主复制（或表达）的一类 DNA 运载工具（如质粒、噬菌体、病毒等）。
+
+**二、优良载体的 6 个共同特征：**
+1. **[[能自主复制]]**：含有独立的复制起始位点（[[ori]]），可在宿主细胞内独立于染色体自主复制，使外源基因稳定遗传和扩增。
+2. **[[易于扩增、分离和纯化]]**：通常分子量较小、拷贝数高，便于携带较大外源片段及在体外提取、纯化和操作。
+3. **[[具有非必需区]]**：载体分子中存在对自身复制和存活非必需的区段，可供外源 DNA 插入或置换而不影响载体功能。
+4. **[[具有单一限制性酶切位点]]**：最好含有一段集中了多种单一酶切位点的[[多克隆位点（MCS）]]，便于外源片段定向插入，避免载体被切成多段。
+5. **[[具有选择标记基因]]**：携带如抗生素抗性基因、lacZ 基因等遗传标记，便于在培养基上快速筛选阳性克隆。
+6. **[[具有表达调控元件]]**：用于表达外源蛋白的载体还需具备启动子、增强子、终止子、核糖体结合位点（SD 序列）等调控序列，保证目的基因高效转录和翻译。`
+  },
+  {
+    id: "Q11", day: "day1", ch: "三、克隆载体", stars: 5, tag: "思考题#10 / 音频+笔记重点",
+    title: "什么是质粒？简述质粒的 5 个基本生物学特性。",
+    plain: "质粒是细菌染色体外自带的“独立小 U 盘”（双链闭合环状 DNA）。它有 5 大脾气：① 自己能复制（自主复制）；② 能在细菌间互相传（可转移性）；③ 细菌分裂时会公平分给两个儿子（分配功能）；④ 带着耐药等特殊技能标签（遗传标记）；⑤ “一山不容二虎”，亲缘太近、抢同一套复制机器的两种质粒不能在同一细菌里和平共处（不相容性）。",
+    mnemonic: "五特性口诀：“自复、可转、分配、标记、不相容”",
+    skeleton: [
+      "定义：存在于细菌染色体之外、能自主复制的双链闭合环状 DNA 分子",
+      "1. 自主复制性（含自身 ori 及拷贝数调控，分严紧型和松弛型）",
+      "2. 可转移性（接合性质粒性菌毛转移或动员转移）",
+      "3. 分配功能（细胞分裂时均等稳定分配到子代细胞，传代不丢失）",
+      "4. 携带特殊遗传标记（如 R 质粒抗药性、F 质粒性菌毛，用于筛选）",
+      "5. 质粒的不相容性（亲缘相近的两种质粒不能在同一宿主中稳定共存）"
+    ],
+    answer: `**一、质粒的定义：**
+[[质粒]]（Plasmid）是存在于细菌（及部分真核微生物）染色体之外的、能自主复制的[[双链闭合环状DNA]]分子。
+
+**二、质粒的 5 个基本生物学特性：**
+1. **[[自主复制性]]**：质粒携带自身的复制起始区（ori）及拷贝数调控基因，能够独立于宿主染色体 DNA 进行自主复制（分为[[严紧型]]低拷贝和[[松弛型]]高拷贝）。
+2. **[[可转移性]]**：接合性质粒可通过编码性菌毛在细菌之间直接转移；非接合性质粒可借助接合性质粒的动员或噬菌体媒介在不同细胞间传递。
+3. **[[分配功能]]**：在宿主细胞分裂时，质粒具有确保自身均等、稳定分配到两个子代细胞中的调控机制，从而在传代过程中不易丢失。
+4. **[[携带特殊的遗传标记]]**：天然质粒常赋予宿主特定表型（如 R 质粒的抗药性、F 质粒的性菌毛、Col 质粒的大肠菌素）；人工质粒载体至少携带 1~2 个选择标记基因，用于筛选阳性克隆。
+5. **[[质粒的不相容性]]**：在无选择压力下，两种亲缘关系密切（具有相同复制或分配调控机制）的不同质粒，不能在同一宿主细胞系中稳定共存，传代中一种会被逐渐排斥丢失。`
+  },
+  {
+    id: "Q12", day: "day1", ch: "三、克隆载体", stars: 5, tag: "思考题#11 / 音频+笔记重点",
+    title: "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。",
+    plain: "把 β-半乳糖苷酶想象成一把“能把 X-gal 染成蓝色的魔法剪刀”，被故意拆成了两半：大肠杆菌手里拿下半截（ω），pUC 质粒手里拿上半截（α），而且我们在上半截（α）的基因中间挖了个接口（MCS）。如果没插进外源基因（空载），两半拼成活剪刀（α-互补），菌落变蓝；如果成功插进了外源基因，就把 α 截断破坏了（插入失活），拼不成剪刀，菌落保持白色！所以挑白斑就是中奖！",
+    mnemonic: "α + ω 互补成活酶；IPTG 诱导，X-gal 显色；空载不断变蓝斑，重组插入变白斑",
+    skeleton: [
+      "pUC 质粒结构：含 Amp^r 抗性基因 + lacZ' 基因（编码 β-半乳糖苷酶 N 端 α 片段，内含 MCS）",
+      "α-互补机制：宿主仅编码无活性 C 端 ω 片段；质粒 α 片段与宿主 ω 片段结合互补，恢复 β-半乳糖苷酶活性",
+      "培养基成分：氨苄青霉素（筛除未转化菌）+ IPTG（诱导剂）+ X-gal（无色生色底物）",
+      "蓝斑（阴性/空载）：lacZ' 完整 → α-互补成活酶 → 水解 X-gal 呈蓝色",
+      "白斑（阳性/重组）：外源基因插入 MCS 破坏 lacZ'（插入失活）→ 无酶活性 → 呈白色，挑取白斑"
+    ],
+    answer: `[[蓝白斑筛选]]是利用 pUC 系列质粒的 [[lacZ基因插入失活]]和 [[α-互补]]原理，通过肉眼直接区分空载克隆与重组克隆的高效筛选方法：
+1. **载体与宿主的 α-互补系统**：pUC 系列质粒（如 pUC18/19）携带氨苄青霉素抗性基因和一段 [[lacZ'基因]]，后者编码 β-半乳糖苷酶的 N 端 [[α片段]]，且多克隆位点（MCS）位于该编码区内。配套大肠杆菌宿主染色体上只编码无活性的 C 端 [[ω片段]]。当两者同时存在时，α 片段与 ω 片段发生 [[α-互补]]，组合成有催化活性的完整[[β-半乳糖苷酶]]。
+2. **蓝白斑筛选过程**：将转化后的细菌涂布在含有[[氨苄青霉素]]（筛除未转化菌）、诱导剂 [[IPTG]] 和生色底物 [[X-gal]] 的固体培养基上：
+   - **[[蓝斑]]（阴性/空载克隆）**：转入未插入外源基因的空载质粒时，lacZ' 完整，经 IPTG 诱导产生 α 片段并与宿主 ω 片段互补形成活性酶，水解无色 X-gal 生成深蓝色产物，菌落呈蓝色。
+   - **[[白斑]]（阳性/重组克隆）**：外源目的基因插入 MCS 破坏 lacZ' 读码框（[[插入失活]]），无法表达正常 α 片段，无酶活性、不能分解 X-gal，菌落呈白色。
+3. **筛选结论**：在氨苄青霉素平板上直接挑取[[白色菌落]]，即可初步获得阳性重组克隆。`
+  },
+  {
+    id: "Q13", day: "day1", ch: "三、克隆载体", stars: 4, tag: "音频+笔记重点",
+    title: "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？",
+    plain: "普通质粒是个小轿车，装不下真核的大块头基因；λ 噬菌体像大货车，但一进细菌就把细菌撑破裂解了。科学家把 λ 噬菌体的“打包拉链”（cos 位点）缝到质粒上，造出了混血神车——黏性质粒：出门前能被噬菌体外壳打包成假病毒，高效感染钻进细菌，而且因为自身极小，肚子能塞下 30~45 kb 超大基因；进了细菌后又不裂解宿主，老老实实像质粒一样繁殖和抗性筛选！",
+    mnemonic: "质粒 + λ 噬菌体 cos 位点；两大特点：体外包装高效感染 + 30~45 kb 超大装载量",
+    skeleton: [
+      "定义/构造：将 λ 噬菌体的 cos 位点序列插入经典质粒（如 pBR322）改造而成的杂合载体",
+      "特点1（体外包装与高效转导）：含 cos 位点，可体外包装成假噬菌体颗粒，通过感染高效导入大肠杆菌",
+      "特点2（装载容量大）：自身仅 4~6 kb，可克隆 30~45 kb 大片段外源 DNA，适合建真核基因组文库",
+      "特点3（质粒式复制与筛选）：无噬菌体裂解基因，进入宿主后环化像质粒一样自主复制，不裂解菌体，可用抗性筛选"
+    ],
+    answer: `1. **概念与构造**：[[黏性质粒]]（Cosmid，又称柯斯质粒）是一类人工构建的杂合克隆载体，它将 [[λ噬菌体的cos位点]]（黏性末端位点）片段连接到经典质粒（如 pBR322，含 ori、抗性标记及克隆位点）上构建而成，兼具质粒和噬菌体载体的双重优点。
+2. **核心特点**：
+   - **[[可体外包装、导入效率高]]**：因含有 cos 位点，重组后的黏性质粒可在体外被 λ 噬菌体包装蛋白包装成噬菌体颗粒，通过高效的“感染（转导）”方式进入大肠杆菌。
+   - **[[外源DNA装载容量大]]**：黏性质粒自身分子量很小（约 4~6 kb），而 λ 外壳包装需 37~52 kb DNA，因此可装载 [[30~45 kb]] 的大片段外源 DNA，非常适合克隆真核大基因和构建真核基因组 DNA 文库。
+   - **[[进入宿主后按质粒方式复制]]**：导入大肠杆菌后通过 cos 位点环化，因不含噬菌体裂解基因，不会裂解细菌，而是像普通质粒一样稳定自主复制，并可通过抗生素抗性基因方便筛选。`
+  },
+  {
+    id: "Q14", day: "day1", ch: "三、克隆载体", stars: 4, tag: "思考题#26 / 音频+笔记重点",
+    title: "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）",
+    plain: "“转”字辈三兄弟按载体分家特别好记：裸质粒直接进细菌叫【转化】；裸噬菌体/病毒 DNA（或者外源 DNA 进真核动物细胞）叫【转染】；套上了噬菌体/病毒蛋白外壳、靠“感染”扎针注进去的叫【转导】。具体手段看细胞：细菌用氯化钙热激或电击；动物细胞用脂质体/显微注射；植物细胞有厚细胞壁，得用基因枪轰进去！",
+    mnemonic: "三大概念“质粒转化、噬菌体转染/转导”；常用法：CaCl2、电穿孔、脂质体、显微注射/基因枪",
+    skeleton: [
+      "转化（Transformation）：裸露重组质粒 DNA 直接导入感受态细菌（如大肠杆菌）",
+      "转染（Transfection）：未包装的裸露噬菌体/病毒 DNA（或重组 DNA）导入宿主细胞（细菌或真核细胞）",
+      "转导（Transduction）：经体外包装的重组噬菌体/病毒颗粒通过感染途径高效注入宿主细胞",
+      "原核常用方法：CaCl2 化学感受态转化法、电穿孔法",
+      "真核/植物常用方法：脂质体转染、磷酸钙共沉淀、显微注射（受精卵）、基因枪法/农杆菌介导"
+    ],
+    answer: `**一、按载体类型划分的三种基本导入方式：**
+1. **[[转化（Transformation）]]**：主要对应[[质粒载体]]，指将裸露的重组质粒 DNA 直接导入经处理处于“[[感受态]]”的受体细菌（如大肠杆菌）中的过程。
+2. **[[转染（Transfection）]]**：对应裸露的[[噬菌体/病毒载体DNA]]（或真核细胞导入外源 DNA），指将未包装的纯化噬菌体 DNA 或真核表达质粒通过化学或物理方法直接导入宿主细胞的过程。
+3. **[[转导（Transduction）]]**：对应包装后的[[噬菌体/病毒颗粒]]，指将重组噬菌体 DNA 或黏性质粒在体外包装成完整颗粒后，利用噬菌体侵染机制将外源 DNA 高效注入宿主细胞的过程。
+
+**二、常用的具体导入技术：**
+- **原核细胞**：[[CaCl₂化学转化法]]（冰浴感受态+热激吸收 DNA）、[[电穿孔法]]（高压脉冲瞬间打孔，效率极高）。
+- **真核动物细胞**：[[脂质体转染法]]、磷酸钙共沉淀法、电穿孔法、[[显微注射法]]（常用于受精卵制备转基因动物）及病毒载体感染法。
+- **植物细胞**：农杆菌介导法、[[基因枪法]]（微弹轰击）。`
+  },
+  {
+    id: "Q15", day: "day1", ch: "四、目的基因的分离和克隆", stars: 5, tag: "思考题#15 / 音频+笔记重点",
+    title: "简述获取目的基因的四种常见方法。",
+    plain: "想拿到一段目的基因，就像想得到某本书里的一章内容：① 如果全文背得一字不差（序列已知），直接用机器打字出来（化学合成）；② 如果知道这一章的开头和结尾两句话，直接用复印机精准扫描扩印（PCR，最常用）；③ 如果啥都不知道，就把整个图书馆拆了按书架存起来慢慢找（基因组文库）；④ 或者只收集当前读者正在看的精选摘要本（cDNA 文库）里找！",
+    mnemonic: "四法速记：“化、P、基、c”（化学合成、PCR、基因组文库、cDNA文库）",
+    skeleton: [
+      "1. 化学合成法（序列已知或人工设计，DNA 自动合成仪逐个连接）",
+      "2. PCR 扩增法（已知两端序列，设计特异性上下游引物扩增，最常用快捷）",
+      "3. 建立基因组 DNA 文库筛选（提取全部染色体 DNA 建库筛选，含内含子和调控区）",
+      "4. 建立 cDNA 文库筛选（提取特定组织 mRNA 逆转录建库筛选，无内含子、可用于原核表达）"
+    ],
+    answer: `在分子克隆中，获取目的基因主要有以下四种常见方法：
+1. **[[化学合成法]]**：在已知目的基因核苷酸序列（或人工全新设计改造基因）的前提下，利用 DNA 自动合成仪，通过有机化学反应逐个连接核苷酸合成单链寡核苷酸片段，再退火连接组装成完整的双链目的基因。
+2. **[[PCR法]]（聚合酶链式反应）**：已知待扩增目的基因两端序列时，人工合成一对特异性上、下游引物，以基因组 DNA、cDNA 或已有质粒为模板，在体外快速、特异性大量扩增目的基因片段（实验室最常用、最快捷）。
+3. **[[建立基因组DNA文库]]**：提取生物体全部染色体 DNA，经部分酶切后与载体（如 λ 噬菌体、黏性质粒）重组并导入宿主细胞保存，形成包含该物种全部基因组序列的克隆集合，再通过核酸探针杂交筛选出目的基因（保留内含子和调控序列）。
+4. **[[建立cDNA文库]]**：从特定组织或细胞中提取 mRNA，利用逆转录酶合成互补双链 cDNA 并克隆到载体中构建文库，再通过核酸杂交或免疫结合法筛选出目的基因（仅含编码区、无内含子，可直接用于原核表达）。`
+  },
+  {
+    id: "Q16", day: "day1", ch: "四、目的基因的分离和克隆", stars: 5, tag: "思考题#5 / 音频+笔记重点",
+    title: "试述基因组 DNA 文库的构建步骤。",
+    plain: "建基因组文库就是“把整套百科全书切成大小均匀、且首尾有重叠的小册子，装进大卡车保存”。为什么一定要【部分酶切】？如果彻底切碎，一个完整基因可能被一刀切两半；部分酶切（控制时间/酶量）才能保证切出大小合适且有重叠的完整片段！因为全基因组太大，必须选大卡车（λ 噬菌体/黏粒/BAC），最后几十万个克隆里捞针，必须多轮杂交筛选！",
+    mnemonic: "六步口诀：“提、切、选、连、导、筛”（强调：部分酶切 + 大装载载体 + 多轮杂交筛选）",
+    skeleton: [
+      "1. 基因组 DNA 的制备（温和提取高分子量完整 DNA，避免机械断裂）",
+      "2. 切割与分级分离（用 4 碱基识别酶如 Sau3A I 部分酶切，回收大小均一且有重叠区的片段）",
+      "3. 载体与受体选择（选装载量大的载体：λ 噬菌体、黏性质粒、BAC/YAC 及对应宿主）",
+      "4. 载体与 DNA 片段的体外连接（黏性末端连接或加装人工接头）",
+      "5. 转化或体外包装侵染宿主细胞（扩增保存混合克隆群体即基因组文库）",
+      "6. 目的基因的多轮筛选（克隆数极多，需用标记核酸探针进行多轮原位杂交筛选）"
+    ],
+    answer: `[[基因组DNA文库]]是指将某物种全部染色体 DNA 切割成片段并克隆到载体中，保存于宿主细胞内的重组克隆集合体。其基本构建步骤如下：
+1. **[[基因组DNA的制备]]**：温和裂解细胞并分离纯化高分子量基因组 DNA，操作中尽量避免过度机械剪切，以保证基因完整性。
+2. **[[基因组DNA的切割与分级分离]]**：采用识别 4 碱基序列的限制性内切酶（如 [[Sau3A I]]）进行[[部分酶切]]（或超声波随机打断），使产生的 DNA 片段既有部分重叠区又大小可控；随后通过电泳或蔗糖梯度离心回收特定大小范围的片段。
+3. **[[载体与受体的选择]]**：为减少文库所需克隆总数，通常选择装载量较大的载体，如 [[λ噬菌体]]、[[黏性质粒（Cosmid）]]，大型基因组可选用 BAC 或 YAC；受体细胞选择大肠杆菌或酵母菌。
+4. **[[载体与DNA片段的体外连接]]**：用 DNA 连接酶将回收的基因组 DNA 片段与线性化载体连接（黏性末端连接或加人工接头连接）。
+5. **[[转化或侵染宿主细胞]]**：将重组 DNA 通过感受态转化或体外包装后侵染宿主菌，扩增并保存全部重组克隆，即构成基因组 DNA 文库。
+6. **[[多轮筛选目的基因]]**：大型基因组文库包含数十万至上百万个克隆，需铺板后用特异标记的核酸探针进行[[多轮原位杂交筛选]]，最终纯化获得含目的基因的阳性克隆。`
+  },
+  {
+    id: "Q17", day: "day1", ch: "四、目的基因的分离和克隆", stars: 5, tag: "思考题#4 / 音频+笔记重点",
+    title: "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。",
+    plain: "cDNA 文库只收“正在表达的成熟 mRNA”，所以第一步先靠真核 mRNA 尾巴上的 poly(A)，用 oligo(dT) 把它钓出来，逆转录出第一链 cDNA。接着把单链变双链（第二链合成，最经典是置换合成法：RNase H 把 RNA 啃出缺口当引物，DNA 聚合酶 I 边拆 RNA 边铺 DNA 新链）。因为 cDNA 本身已经是一条条独立完整的编码序列，所以无需酶切，直接加接头连入载体！",
+    mnemonic: "构建 4 步（提mRNA→一链→二链→加接头连载）+ 二链 3 法（置换/自身引导/引导）+ 4 大差异",
+    skeleton: [
+      "构建1：提取总 RNA，利用 oligo(dT) 纤维素亲和层析纯化带 poly(A) 尾的 mRNA",
+      "构建2：以 oligo(dT) 为引物，逆转录酶催化合成第一链 cDNA（形成 mRNA-cDNA 杂合链）",
+      "构建3：合成第二链 cDNA（置换合成法：RNase H + DNA Pol I；或自身引导法：发夹环+Klenow+S1；或引导合成法：TdT加dC尾）",
+      "构建4：双链 cDNA 无需酶切，加人工接头（Linker）或同聚尾连入载体并转化宿主",
+      "差异1（材料与工艺）：mRNA 逆转录无需酶切 vs 染色体 DNA 需部分酶切",
+      "差异2（结构与特异性）：无内含子/调控区、具组织和发育特异性 vs 含全部遗传信息、无组织差异",
+      "差异3（表达与筛选）：可在原核直接表达，杂交法+免疫法均可 vs 只能用核酸杂交法"
+    ],
+    answer: `**一、cDNA 文库的构建过程：**
+1. **[[提取并纯化mRNA]]**：选取目的基因高表达组织提取总 RNA，利用真核 mRNA 3' 端 [[poly(A)尾]]特性，通过 [[oligo(dT)亲和层析]]纯化 mRNA。
+2. **[[第一链cDNA的合成]]**：以纯化 mRNA 为模板，以 [[oligo(dT)]]（或随机引物）为引物，在[[逆转录酶]]（AMV/MMLV）和 dNTP 作用下合成互补第一链 cDNA，形成 mRNA-cDNA 杂合双链。
+3. **[[第二链cDNA的合成]]**（三种经典方法，重点掌握前两种）：
+   - **[[置换合成法]]（最常用）**：用 [[RNase H]] 在杂合链的 RNA 链上产生多个缺口形成 RNA 短引物，再用 [[DNA聚合酶I]] 边降解 RNA 边合成第二链 cDNA，最后连接酶封闭切口。
+   - **[[自身引导法]]**：碱水解去 mRNA，利用第一链 3' 端发夹结构作自身引物，[[Klenow酶]]延伸合成第二链，再用 [[S1核酸酶]]切开发夹环（缺点：5' 端易缺失碱基）。
+   - **[[引导合成法]]**：用 TdT 在第一链 3' 端加 poly(dC) 尾，碱解去 mRNA 后，用 oligo(dG) 作引物合成第二链（保留完整 5' 端）。
+4. **[[双链cDNA与载体连接及转化]]**：双链 cDNA 无需限制酶切，经加装[[人工接头（Linker）]]或同聚物加尾后连入载体并转化大肠杆菌即成。
+
+**二、cDNA 文库与基因组 DNA 文库的核心差异：**
+- **起始材料与工艺**：cDNA 文库来自 mRNA 逆转录、[[无需酶切]]；基因组文库来自染色体 DNA、需[[部分酶切]]。
+- **基因结构与信息量**：cDNA 文库[[不含内含子和启动子]]，克隆数少，但具[[组织和发育时期特异性]]；基因组文库含生物体全部遗传信息，无组织差异。
+- **表达与筛选**：cDNA 可在原核直接表达蛋白，[[核酸杂交法与免疫结合法均适用]]；基因组文库含内含子不能在原核表达蛋白，通常[[只能用核酸杂交法]]。`
+  },
+  {
+    id: "Q18", day: "day1", ch: "四、目的基因的分离和克隆", stars: 5, tag: "思考题#32 / 音频+笔记重点",
+    title: "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。",
+    plain: "找基因只有两条路：看“基因序列”（核酸杂交法）或者看“翻译出来的蛋白质”（免疫结合法）。核酸杂交法像用条形码扫描器，不管你是基因组 DNA 还是 cDNA 都能扫；但免疫结合法需要细菌先把蛋白质造出来才能用抗体抓。基因组 DNA 带着内含子，大肠杆菌压根造不出正确蛋白，所以基因组文库绝不能用免疫结合法，只能靠核酸杂交多轮苦筛！",
+    mnemonic: "两库都能核酸杂交，唯有 cDNA 能免疫结合；基因组文库强调多轮筛选",
+    skeleton: [
+      "方法1（核酸杂交法，两库通用）：菌落/噬菌斑转膜裂解变性 → 标记核酸探针互补杂交 → 显影定位阳性克隆",
+      "特点：基因组文库克隆数极其庞大，需密集铺板 → 杂交 → 挖取 → 稀释再铺板的多轮筛选",
+      "方法2（免疫结合法，仅 cDNA 表达文库）：转膜诱导表达蛋白 → 特异抗体（抗原-抗体结合）+ 酶标二抗显色检测",
+      "本质差异原因：cDNA 无内含子可在原核直接表达蛋白；基因组 DNA 含内含子且原核缺乏剪接系统，无法表达正确蛋白，故不能用免疫法"
+    ],
+    answer: `从基因文库中筛选目的基因主要有[[核酸杂交法]]和[[免疫结合法]]两大经典方法，二者在两类文库中的适用性存在重要差异：
+1. **[[核酸杂交法]]（基因组文库与 cDNA 文库均适用）**：
+   - **原理与步骤**：将培养皿上的菌落或噬菌斑原位转印到硝酸纤维素膜或尼龙膜上，经碱裂解破壁、DNA 变性成单链并固定在膜上；加入放射性或非放射性标记的特异[[核酸探针]]进行互补杂交，洗膜显影后阳性信号斑点即对应原平板上的目的克隆。
+   - **特点**：基因组文库克隆数极其庞大（可达上百万），需通过“密集铺板 → 杂交 → 挖取 → 稀释再铺板”的[[多轮筛选]]才能获得纯化的单一阳性克隆。
+2. **[[免疫结合法]]（主要适用于 cDNA 表达文库）**：
+   - **原理与步骤**：当目的基因克隆在表达载体中时，转膜诱导表达蛋白质，裂解菌体释放蛋白后，利用针对目标蛋白的特异性[[抗体]]进行[[抗原-抗体特异性结合]]，再通过酶标二抗显色或荧光检测定位阳性克隆。
+3. **两类文库筛选方法的本质差异**：
+   - **cDNA 文库**不含内含子，能在大肠杆菌中直接转录翻译出正确蛋白质，故[[核酸杂交法与免疫结合法均适用]]。
+   - **基因组 DNA 文库**含有大量内含子，原核宿主缺乏 RNA 剪接系统，不能直接表达正确蛋白，故[[不能用免疫结合法，只能采用核酸杂交法]]多轮筛选。`
+  },
+];
+QUESTIONS.push(
+  {
+    id: "Q19", day: "day2", ch: "五、PCR（聚合酶链式反应）", stars: 5, tag: "思考题#16 / 音频+笔记重点",
+    title: "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。",
+    plain: "PCR 就是“试管里的 DNA 超级复印机”，完全靠温度变魔术：先 94℃ 高温把双链烤开变单链（变性）→ 再降到 55℃ 左右让一对引物像书签一样卡在目标片段两头（退火）→ 再升到 72℃ 让不怕烫的 Taq 酶顺着书签把新链抄完（延伸）。一轮下来 1 份变 2 份，循环 30 轮就是 2 的 30 次方（10 亿份）！",
+    mnemonic: "体外酶促扩增；3 步曲“变性(94℃)-退火(50~65℃)-延伸(72℃)”；4 特点“敏、特、简、广”",
+    skeleton: [
+      "定义：聚合酶链式反应，体外通过温度循环酶促特异性扩增 DNA 片段的技术",
+      "原理与体系：模拟体内半保留复制 + 热变性/复性；体系含模板、上下游引物、dNTP、耐热 Taq 酶、Mg2+",
+      "步骤1（高温变性，约 94℃）：破坏氢键，双链 DNA 解链成两条单链",
+      "步骤2（低温退火/复性，约 50~65℃）：上/下游引物与单链模板两端碱基互补配对",
+      "步骤3（适温延伸，约 72℃）：Taq DNA 聚合酶以 dNTP 为原料沿 5'→3' 合成新链，循环 25~35 轮呈 2^n 扩增",
+      "四大特点：高度敏感性、高度特异性、操作简便快速、适用样品广泛"
+    ],
+    answer: `1. **定义**：[[PCR]]（聚合酶链式反应）是一种在体外通过温度循环控制，利用[[耐热DNA聚合酶]]快速、特异性扩增特定 DNA 片段的技术。
+2. **基本原理**：依据细胞内 DNA [[半保留复制]]机理及 DNA 在不同温度下双链与单链可逆转变的特性，在反应体系中加入[[模板DNA]]、一对特异性[[上/下游引物]]、4 种 [[dNTP]]、耐热 DNA 聚合酶（如 [[Taq酶]]）及含 Mg²⁺ 缓冲液，通过周期性控温使目的 DNA 呈指数级（[[2ⁿ]]）扩增。
+3. **基本步骤（“三步曲”循环 25~35 次）**：
+   - **① [[高温变性]]（约 94℃）**：加热破坏双链 DNA 间氢键，使其解链成为两条单链模板。
+   - **② [[低温退火/复性]]（约 50~65℃，视引物 Tm 而定）**：降温使上、下游引物通过碱基互补配对分别结合到单链模板对应两端。
+   - **③ [[适温延伸]]（约 72℃，Taq 酶最适温度）**：在 Mg²⁺ 存在下，Taq 酶以 dNTP 为原料，从引物 3'-OH 端沿 [[5'→3']] 方向合成新互补链，每轮产物均作为下轮模板。
+4. **四大特点**：① [[高度敏感性]]（pg 级扩增至 μg 级）；② [[高度特异性]]（取决于引物互补）；③ [[操作简便、快速]]；④ [[适用样品广泛]]。`
+  },
+  {
+    id: "Q20", day: "day2", ch: "五、PCR（聚合酶链式反应）", stars: 4, tag: "思考题#17 / 音频重点",
+    title: "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。",
+    plain: "常规 PCR 复印机只认 DNA 纸张，不认 RNA 纸张。想扩增 RNA（比如查新冠/HIV 病毒，或者测某个基因在细胞里表达了多少 mRNA），怎么办？加一道“翻译工序”：先用逆转录酶把 RNA 抄成互补的 cDNA，再把 cDNA 塞进常规 PCR 机里疯狂复印！因为 RNA 极易被环境里的 RNase 吃掉，所以最关键的要求就是保证 RNA 模板完整、无污染。",
+    mnemonic: "先逆转录 RNA→cDNA，再常规 PCR 扩增；关键是 RNA 完整无污染",
+    skeleton: [
+      "定义：将 RNA 逆转录反应与常规 PCR 扩增相结合的技术（Reverse Transcription PCR）",
+      "步骤1（逆转录合成 cDNA）：提取总 RNA/mRNA，用 oligo(dT)/随机/特异引物 + 逆转录酶合成第一链 cDNA",
+      "步骤2（PCR 扩增）：以 cDNA 为模板，加特异引物、dNTP 和 Taq 酶进行常规 PCR 指数扩增",
+      "关键要求：RNA 模板必须完整（严防 RNase 降解），且无基因组 DNA 和蛋白质污染",
+      "主要应用：检测低丰度 mRNA 表达、克隆表达基因、RNA 病毒（HIV/HCV/新冠）临床核酸检测"
+    ],
+    answer: `1. **定义**：[[逆转录PCR]]（RT-PCR）是指先利用[[逆转录酶]]将 RNA 反转录为互补 DNA（[[cDNA]]），再以 cDNA 为模板进行常规 PCR 扩增的技术，常用于低丰度 mRNA 检测和目的基因 cDNA 克隆。
+2. **基本原理**：
+   - **第一步（RNA 逆转录合成 cDNA）**：提取组织或细胞总 RNA（或纯化 mRNA），以 oligo(dT)、随机引物或基因特异下游引物引导，在[[逆转录酶]]和 dNTP 作用下合成互补的第一链 cDNA。
+   - **第二步（常规 PCR 扩增）**：以合成的 cDNA 为模板，加入基因特异性上/下游引物、dNTP 和耐热 Taq 酶，经“变性—退火—延伸”多轮循环，将微量转录本迅速扩增放大。
+3. **关键要求与应用**：最关键步骤是 RNA 逆转录，要求 [[RNA模板必须完整]]（严防 [[RNase]] 降解）且无基因组 DNA 或蛋白污染。广泛用于基因表达分析、发育阶段基因克隆及 [[RNA病毒]]（如 HIV-1、HCV、新冠病毒）临床核酸诊断。`
+  },
+  {
+    id: "Q21", day: "day2", ch: "五、PCR（聚合酶链式反应）", stars: 5, tag: "思考题#18 / 音频+笔记重点",
+    title: "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。",
+    plain: "想把两段毫无关系的 DNA（A 和 B）无缝接在一起，又不想用内切酶和连接酶？用“燕尾榫”思路！第一轮分别扩 A 和 B 时，故意给内侧引物的 5' 端加上一小截“对方的尾巴”（重叠区）；第二轮把两段产物混在一起，两条尾巴自动互补粘住，互为引物把对方补齐成一条完整的 A+B 全长，再用外侧引物狂扩！如果把那截重叠尾巴里改错一两个碱基，顺手就做成了精准定点突变！",
+    mnemonic: "两级 PCR + 引物 5' 端带重叠接头；初级扩两段重叠产物 → 次级混合退火互为引物延伸拼接；两大应用：建重组体 + 建突变体",
+    skeleton: [
+      "核心思路：巧妙设计带互补重叠序列的引物，无需酶切连接，进行两级 PCR 反应",
+      "应用一（构建重组体-初级 PCR）：内侧引物 3' 端与自身模板互补，5' 端带与另一基因互补的重叠接头，分别扩出两段带重叠区的初级产物",
+      "应用一（构建重组体-次级 PCR）：混合两初级产物，变性退火后通过重叠区互补粘连，互为引物在 Taq 酶作用下延伸补齐，再加外侧引物扩增出无缝拼接全长（读码框正确）",
+      "应用二（构建突变体/定点突变）：原理完全相同，只需在两段内侧重叠引物中人为引入相同的碱基替换、插入或缺失，两级 PCR 即得定点突变体"
+    ],
+    answer: `[[重组PCR]]（又称[[重叠延伸PCR]]）是一种无需限制性内切酶和连接酶、通过巧妙设计引物进行[[两级PCR反应]]，实现 DNA 片段无缝拼接或定点突变的技术。两大应用原理完全一致：
+1. **应用一：[[构建重组体]]（拼接两个不相邻 DNA 片段）**
+   - **[[初级PCR]]**：针对待拼接的两个基因（A 和 B）分别进行 PCR。关键在于两个内侧引物：3' 端与各自模板互补，[[5'端添加与另一基因末端互补的重叠接头序列]]。扩增得到两段带互补重叠区的初级产物。
+   - **[[次级PCR]]**：除去多余引物后混合两种初级产物。经变性复性，两产物通过[[重叠互补区]]发生链间粘连形成异双链；游离 3' 端[[互为引物]]在 Taq 酶作用下延伸补齐成 A+B 全长模板，再加外侧引物扩增，得到保持正确[[密码子读码框]]的融合重组基因。
+2. **应用二：[[构建突变体]]（基因定点突变）**
+   - 原理与构建重组体完全相同：在拟突变位点设计一对彼此重叠的内侧突变引物，在引物中人为引入[[碱基替换、插入或缺失]]；先分两段进行初级 PCR 获得均携带该突变且有重叠区的左右两半，再混合行次级 PCR 拼接扩增，即得含定点突变的全长目的基因。`
+  },
+  {
+    id: "Q22", day: "day2", ch: "五、PCR（聚合酶链式反应）", stars: 4, tag: "思考题#33 / 音频+笔记重点",
+    title: "举例说明 PCR 技术在医学或科研中的具体应用。",
+    plain: "只要是需要“从微量样本里精准揪出特定基因信号”的场景，全都是 PCR 的主场！考场最稳拿满分的策略是：重点展开 1~2 个你最熟悉的硬核临床例子（比如新冠/HIV 的窗口期 RT-PCR 核酸检测 + PCR-RFLP 查遗传病突变），再顺手点出法医 SRY 性别鉴定、白血病微小残留病灶监测和科研克隆，逻辑丰满稳拿 10 分！",
+    mnemonic: "重点详写 1~2 个例子（病毒窗口期检测 + 遗传病 PCR-RFLP），简列法医/肿瘤/科研",
+    skeleton: [
+      "1. 致病微生物与病毒早期诊断（如新冠/HIV-1/HCV 的 RT-PCR 检测，窗口期即可检出）",
+      "2. 遗传病基因突变诊断（PCR-RFLP 检测镰刀状红细胞贫血、地中海贫血、苯丙酮尿症等）",
+      "3. 法医学鉴定（Y 染色体 SRY 基因性别鉴定、STR 亲子鉴定与刑侦）",
+      "4. 肿瘤早期诊断与微小残留病灶（MRD）监测（检测 10^4~10^5 正常细胞中极微量白血病残留细胞）",
+      "5. 科研分子克隆（扩增目的基因、菌落 PCR 鉴定阳性克隆、定点突变）"
+    ],
+    answer: `PCR 技术具有高度敏感性、特异性和快捷性，在临床医学与科研中应用广泛：
+1. **[[临床病毒感染的早期快速诊断]]（以 HIV-1 或新冠病毒为例）**：
+   - **过程**：提取患者血液或咽拭子病毒 RNA，针对保守区设计特异引物，通过 [[RT-PCR]] 先逆转录为 cDNA，再经 30~40 轮指数扩增（临床常结合荧光定量实时监测）。
+   - **优势**：灵敏度远超血清抗体检测，可在抗体尚未产生的“[[窗口期]]”直接检出微量病毒核酸，实现早发现、早隔离与早治疗。
+2. **[[遗传病基因突变诊断]]（[[PCR-RFLP]]）**：若遗传病（如镰刀状红细胞贫血、苯丙酮尿症）致病点突变恰好产生或消除了某限制酶切位点，先 PCR 扩增该区段，再用对应内切酶消化电泳，依条带差异即可快速诊断。
+3. **其他典型应用**：法医学中扩增 Y 染色体 [[SRY基因]]进行性别鉴定（男性出现特异 299 bp 条带）；血液肿瘤缓解后用 PCR 监测[[微小残留病灶（MRD）]]（可在 10⁴~10⁵ 正常细胞中检出 1~5 个残留白血病细胞）；科研中用于克隆目的基因及菌落 PCR 鉴定。`
+  },
+  {
+    id: "Q23", day: "day2", ch: "六、核酸分子杂交", stars: 5, tag: "思考题#21、#25 / 音频+笔记重点",
+    title: "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？",
+    plain: "核酸分子杂交就是“给未知核酸相亲配对”：拿一条带荧光/同位素小灯泡的已知单链（探针），去茫茫核酸海里找跟自己碱基互补的那一半，配对成功亮灯就找到了！如果在试管液体里找叫液相杂交；固定在固体上找叫固相杂交。固相杂交分两支：直接去细胞切片“家里”找叫【原位杂交】；先抽出来贴在膜上找叫【膜上印迹杂交】，一共有 5 种经典类型必须一口气背全！",
+    mnemonic: "杂交 = 同源单链退火成异质双链；原位 = 细胞/组织切片内定位；分类：液相 + 固相（原位 + 膜上印迹 5 种：S、N、斑点、反向斑点、菌落/噬菌斑）",
+    skeleton: [
+      "核酸分子杂交定义：具一定同源序列、来源不同的两条单链核酸按碱基互补原则退火形成异质双链的过程",
+      "原位杂交定义：不提取核酸，直接用标记探针与细胞涂片或组织切片内靶核酸杂交，实现原位精确定位与定性/定量分析",
+      "分类大框架：按支持物分为液相杂交和固相杂交（最常用）；固相分细胞原位杂交 + 膜上印迹杂交",
+      "膜上印迹杂交 5 种类型：① Southern 杂交（测 DNA）；② Northern 杂交（测 RNA）；③ 斑点杂交；④ 反向斑点杂交；⑤ 菌落/噬菌斑杂交"
+    ],
+    answer: `1. **[[核酸分子杂交]]**：是指具有一定同源序列、来源不同的两条单链核酸分子（DNA-DNA、DNA-RNA 或 RNA-RNA），在适宜温度和离子强度下，按[[碱基互补配对原则]]退火形成[[异质双链]]（异源双螺旋）的过程。通常使用带同位素或非放射性标记的已知片段作为[[探针]]，对待测特异 DNA 或 RNA 进行定性、定量检测。
+2. **[[原位杂交]]（细胞原位杂交）**：是指不提取纯化核酸，直接用标记的已知核酸探针与[[细胞涂片或组织切片]]中的靶 DNA 或 RNA 杂交，在细胞和组织原位实现特定核酸序列的[[精确定位]]及定性/定量分析的技术。
+3. **核酸分子杂交的主要类型**：
+   - 按支持物分为[[液相杂交]]和[[固相杂交]]（最常用）。固相杂交又分为细胞原位杂交和[[膜上印迹杂交]]。
+   - **膜上印迹杂交的 5 种主要类型**：
+     1. [[Southern印迹杂交]]：检测特异 DNA 片段（最经典）。
+     2. [[Northern印迹杂交]]：检测特异 RNA（mRNA 大小与丰度）。
+     3. [[斑点杂交（Dot blot）]]：直接将变性样品点在膜上与探针杂交，简便快速。
+     4. [[反向斑点杂交（Reverse dot blot）]]：将多种探针固定在膜上，与标记待测样品杂交，一次可测多个靶序列。
+     5. [[菌落杂交/噬菌斑杂交]]：将平板菌落或噬菌斑转膜裂解后与探针杂交，用于基因文库筛选。`
+  },
+  {
+    id: "Q24", day: "day2", ch: "六、核酸分子杂交", stars: 5, tag: "思考题#29、#34 / 音频+笔记重点",
+    title: "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。",
+    plain: "Southern 是发明人姓“南方”，专门测 DNA；后来科学家幽默地把测 RNA 的叫“北方”（Northern）。两兄弟后面的流程几乎一模一样，唯一大坑在变性：DNA 双链结实耐碱，用 NaOH 碱液就能变性；但 RNA 是单链且极怕碱（遇碱直接水解碎掉！），所以 Northern 绝对不能用碱变性，得用甲醛等变性电泳！7 个步骤记住单字口诀“制、电、印、预、杂、洗、检”绝不会漏！",
+    mnemonic: "S 测 DNA，N 测 RNA；RNA 遇碱水解不能碱变性；7 步口诀：“制、电、印、预、杂、洗、检”",
+    skeleton: [
+      "Southern vs Northern 区别1（靶核酸）：Southern 测特异 DNA；Northern 测特异 RNA（mRNA 大小与表达量）",
+      "Southern vs Northern 区别2（处理与变性）：Southern 需酶切并用碱液 NaOH 变性；Northern 无需酶切，且 RNA 遇碱易水解不能碱变性（用甲醛/DMSO 变性电泳）",
+      "相同点：均基于碱基互补配对，转膜后的预杂交、杂交、洗膜、检测步骤基本一致",
+      "7 步流程：(1) 核酸的制备 → (2) 电泳 → (3) 印迹（转膜固定） → (4) 预杂交 → (5) 杂交 → (6) 洗膜 → (7) 检测"
+    ],
+    answer: `**一、Southern 杂交与 Northern 杂交的异同：**
+- **概念与靶核酸**：[[Southern印迹杂交]]检测待测样本中的特异 [[DNA]] 片段；[[Northern印迹杂交]]检测特异 [[RNA]]（如 mRNA 表达量及转录本大小）。
+- **操作差异**：Southern 一般先用限制酶切割 DNA，电泳后用[[碱液（NaOH）变性]]解链；Northern 的 RNA 本身是单链无需酶切，且因[[RNA遇碱易水解]]，[[不能采用碱变性法]]，需在[[甲醛或DMSO]]等变性条件下进行变性凝胶电泳。除样本制备与变性外，两者原理与后续流程基本相同。
+
+**二、膜上印迹杂交（滤膜杂交）的 7 个基本步骤：**
+1. **[[核酸的制备]]**：提取纯化待测 DNA（酶切）或总 RNA/mRNA，并作相应变性处理。
+2. **[[电泳]]**：经琼脂糖凝胶电泳按分子量大小分离核酸片段。
+3. **[[印迹（转膜与固定）]]**：用虹吸、真空或电转法将凝胶中核酸原位转至硝酸纤维素膜或尼龙膜上，干烤或紫外交联固定。
+4. **[[预杂交]]**：用不含探针的预杂交液（含 BSA/脱脂奶粉等封闭剂）孵育，[[封闭非特异性结合位点]]以降低背景。
+5. **[[杂交]]**：加入变性的标记特异探针，适宜温度和盐浓度下保温使探针与互补靶序列退火结合。
+6. **[[洗膜]]**：用不同严谨性洗膜液多次漂洗，洗去未结合及非特异性结合探针。
+7. **[[检测]]**：同位素标记采用 [[X光片放射自显影]]；非放射性标记（如地高辛 Dig、生物素）用酶标抗体/亲和素进行[[显色或化学发光检测]]。`
+  },
+  {
+    id: "Q25", day: "day2", ch: "七、基因突变", stars: 4, tag: "思考题#22、#36 / 音频+笔记重点",
+    title: "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？",
+    plain: "把 DNA 当成一份超长手抄稿：抄错几个字导致意思变了，就是【基因突变】；科学家故意在试管里改字研究效果，就是【基因突变技术】。按怎么错的分三档：自然界自己偶发抄错、概率极低（十亿分之一）叫【自发突变】；人为拿紫外线/化学药水乱轰一通、出错率暴涨千倍叫【诱发突变】；而用分子工具指哪改哪、精准改字，就是诱发突变里的最高级形态——【定向突变】！",
+    mnemonic: "概念群对比：突变(碱基改) · 技术(体外改) · 自发(自然低频 10^-9) · 诱发(人为高频千倍) · 定向(离体精准定点)",
+    skeleton: [
+      "1. 基因突变：基因组 DNA 碱基对组成或排列顺序改变，引起遗传性变异的现象",
+      "2. 基因突变技术：人为用酶学和化学方法在体外将突变序列导入克隆基因，重组回生物体研究/改造功能",
+      "3. 自发突变：自然条件下未经人为干预偶发（如复制错误），随机性强、频率极低（10^-9~10^-10）",
+      "4. 诱发突变：人为用物理（紫外/X射线）、化学诱变剂或生物手段处理产生，频率比自发高千倍以上",
+      "5. 定向突变：诱发突变的高级形式，在离体条件下按预先设计使基因特定位点精准发生预期突变"
+    ],
+    answer: `1. **[[基因突变]]**：是指基因组 DNA 分子在结构上发生[[碱基对组成或排列顺序的改变]]，进而可能引起个体表型改变、导致生物体发生遗传性变异的现象（生殖细胞突变可遗传后代，体细胞突变可致癌变等）。
+2. **[[基因突变技术]]**：是指人为利用酶学和化学方法切割或合成 DNA，将特定突变碱基或序列导入克隆化基因中，再经重组导入生物体以研究或改造其生物学功能的技术。
+3. **[[自发突变]]**：指生物体在自然界未经人为干预，由于 DNA 复制偶发错误或自然环境因素产生的突变，特点是随机性强、[[突变频率极低]]（约 [[10⁻⁹~10⁻¹⁰]]）。
+4. **[[诱发突变]]**：指在人为条件下使用物理（紫外线、X 射线）、化学诱变剂或分子生物学手段处理产生的突变，其突变频率比自发突变[[高出千倍以上]]。
+5. **[[定向突变]]**：属于[[诱发突变]]的高级形式，是指在离体条件下按照人为预先设计，使目的基因的[[特定位点]]精准发生指定的碱基替换、插入或缺失，与盲目随机的自发突变有本质区别。`
+  },
+  {
+    id: "Q26", day: "day2", ch: "七、基因突变", stars: 5, tag: "思考题#22 / 音频+笔记重点",
+    title: "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。",
+    plain: "把三联体密码子当成三个字组成的“做菜指令”：①【同义突变】：把“马铃薯”改成了“土豆”，字变了但菜一样（因为密码子有简并性），所以蛋白质完全不变！②【错义突变】：把“放糖”改成了“放盐”，氨基酸换了种类，菜味道变了甚至有毒（比如镰刀状红细胞贫血）！③【无义突变】：直接改成“停火！”（终止密码子 UAA/UAG/UGA），厨师做到一半直接关火，端出一盘半生不熟的截短废蛋白！",
+    mnemonic: "密码子都变了——同义“氨基酸不变”、错义“氨基酸变了”、无义“变成终止码，肽链提前断”",
+    skeleton: [
+      "1. 同义突变：碱基替换致密码子改变，但因遗传密码简并性，翻译出的氨基酸不变 → 不产生突变表型效应",
+      "2. 错义突变：碱基替换使原密码子变成编码另一种氨基酸的密码子 → 氨基酸序列改变，可致蛋白活性降低、失活或致病（如镰刀形红细胞贫血）",
+      "3. 无义突变：碱基改变使编码氨基酸的密码子突变为终止密码子（UAA/UAG/UGA）→ 翻译提前终止，产生截短不完整多肽链，常致蛋白完全失活"
+    ],
+    answer: `从碱基替代对三联体遗传密码及蛋白质产物的影响来看，基因点突变主要分为三类：
+1. **[[同义突变]]（Synonymous mutation）**：指 DNA 碱基替换后，虽然 mRNA 上的三联体密码子发生改变，但由于遗传密码具有[[简并性]]，最终翻译出来的[[氨基酸种类没有改变]]（如 UAC→UAU 均编码酪氨酸）。一般不改变蛋白质结构和功能，不产生突变表型效应。
+2. **[[错义突变]]（Missense mutation）**：指碱基替换使编码某种氨基酸的密码子变为编码[[另一种不同氨基酸]]的密码子（如镰刀形红细胞贫血中谷氨酸密码子 GAA 突变为缬氨酸密码子 GUA），导致多肽链氨基酸序列改变，多数会导致蛋白质活性降低、功能丧失甚至致病或致死。
+3. **[[无义突变]]（Nonsense mutation）**：指碱基改变使原本编码氨基酸的密码子直接突变为[[终止密码子（UAA、UAG、UGA）]]，导致核糖体翻译[[提前终止]]，产生一条[[截短的不完整多肽链]]，往往造成蛋白质产物完全丧失生物活性。`
+  },
+  {
+    id: "Q27", day: "day2", ch: "七、基因突变", stars: 4, tag: "思考题#36、#37 / 音频重点",
+    title: "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。",
+    plain: "以前想研究基因哪一段有用，得靠运气等自然突变；有了“DNA 定位诱变技术”，科学家就像拿了分子修图笔，想改基因的第几个碱基就直接改！实验室现在最常用的两招：① PCR 定点突变（把改错的碱基直接写进 PCR 引物里，靠重组 PCR 或全质粒扩增一步到位）；② 经典寡核苷酸介导法（拿带突变的短引物去 M13 单链模板上延伸，或者直接切掉一小段换成人工合成的突变双链——盒式诱变）。",
+    mnemonic: "定位诱变 = 体外按设计定点改碱基；两大点突变技术：PCR 定点突变法（最常用）+ 寡核苷酸介导法（引物诱变/盒式诱变）",
+    skeleton: [
+      "定位诱变概念：按设计要求在体外对克隆基因的特定区域或特定碱基位点进行精确诱导突变（含区域随机诱变和点突变），用于研究结构-功能关系和蛋白改造",
+      "点突变技术1（PCR 定点突变，最常用）：利用引物允许少量错配的特性，将突变碱基直接设计在引物中，通过重组 PCR（重叠延伸）或全质粒 PCR 扩增导入指定位置",
+      "点突变技术2（寡核苷酸引物诱变）：含突变碱基的寡核苷酸引物与 M13 单链模板退火延伸合成突变链并转染筛选",
+      "点突变技术3（盒式诱变）：人工合成含预期突变的双链 DNA 片段，利用两侧酶切位点直接替换野生型基因对应区段"
+    ],
+    answer: `1. **[[DNA定位诱变技术]]的概念**：是指按照人为设计的要求，在体外利用分子生物学手段，对克隆化基因的[[特定区域或特定碱基位点]]进行精准诱导突变的技术（包括区域随机诱变和点突变），广泛用于基因结构-功能关系分析及蛋白质工程改造。
+2. **常用的点突变技术及基本原理**：
+   - **① [[PCR定点突变技术]]（最常用）**：利用引物 5' 端或中间允许与模板少量碱基错配的特性，将设计好的点突变（替换、插入或缺失）直接设计在 [[PCR引物]]中；通过[[重组PCR]]（重叠延伸 PCR）或反向全质粒扩增，使产物在预定位置精准携带突变，再转化筛选测序确认。
+   - **② [[寡核苷酸介导的定点突变技术]]**：
+     - *[[寡核苷酸引物诱变法]]*：合成含突变碱基的寡核苷酸引物，与克隆在 [[M13单链噬菌体]]上的野生型单链模板退火配对，经 DNA 聚合酶和连接酶合成互补突变链并转染大肠杆菌筛选。
+     - *[[盒式诱变法]]*：直接化学合成携带预期突变的双链 DNA 片段，利用目的基因上相邻两个限制性酶切位点，切下野生型区段并直接替换为该突变片段。`
+  },
+  {
+    id: "Q28", day: "day2", ch: "八、转基因、动物克隆与伦理", stars: 5, tag: "思考题#30 / 音频+笔记重点",
+    title: "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。",
+    plain: "把牛羊变成一座“活体制药厂”（乳腺生物反应器），设计太精妙了：用极细玻璃针把人药用基因扎进受精卵雄原核，找代孕母畜生下来。虽然小牛全身每个细胞都带着这个药用基因，但科学家在基因前面装了一把“仅限乳腺开启的指纹锁”（乳腺特异性启动子）！所以这基因在心脏、大脑里全休眠，只在泌乳期乳腺里开启并随牛奶分泌出来——既能轻松挤奶提纯带真核糖基化的好药，又不害牛生病！",
+    mnemonic: "个体水平稳定整合可遗传；经典法“显微注射”；乳腺生物反应器 = 全身有基因 + 乳腺特异启动子 → 仅乳汁分泌（双重好处）",
+    skeleton: [
+      "转基因动物概念：在个体水平将外源基因导入受精卵/胚胎细胞并稳定整合入基因组，经借腹怀孕发育为能表达且可稳定遗传给后代的动物",
+      "经典制备方法（显微注射法）：取原核期受精卵 → 玻璃微针将外源 DNA 注入雄原核 → 移植代孕母畜子宫（借腹怀孕）→ 产出并 PCR/Southern 鉴定",
+      "核心应用（乳腺生物反应器/动物药厂）：背景优势（兼具真核糖基化修饰 + 低成本高产量）",
+      "乳腺反应器核心设计：药用基因（如凝血因子 IX、tPA）上游连接乳腺特异性启动子（如 β-乳球蛋白/酪蛋白启动子），使外源蛋白仅在泌乳期乳腺表达并分泌到乳汁",
+      "双重好处：① 便于从乳汁持续高效提取纯化活性药用蛋白；② 避免全身无序表达引起动物畸形、致病或死亡"
+    ],
+    answer: `1. **[[转基因动物]]的概念**：是指在动物个体水平，将外源目的基因导入动物受精卵（或囊胚/ES 细胞）并使其[[稳定整合到宿主基因组]]中，经[[借腹怀孕]]移植到代孕母体子宫发育，最终获得全身细胞携带外源基因、能够表达目的性状并[[可稳定遗传给后代]]的动物个体。
+2. **经典制备方法——[[显微注射法]]**：获取原核期受精卵，在显微镜下用玻璃微针将外源目的基因直接注射入受精卵的[[雄原核（前核）]]中使其整合入染色体；将存活受精卵移植到同期发情的代孕母畜子宫内发育，产仔后经 PCR 或 Southern 杂交鉴定。
+3. **经典应用实例——“[[动物药厂]]”（[[乳腺生物反应器]]）**：
+   - **背景优势**：比原核表达具备真核[[翻译后修饰（如糖基化）]]，比哺乳动物细胞培养成本低、产量大，可大量生产人凝血因子 IX、tPA 溶栓蛋白等。
+   - **核心设计原理**：将外源药用蛋白基因连接在[[乳腺特异性表达启动子]]（如 β-乳球蛋白或酪蛋白启动子）下游再导入受精卵。尽管动物全身细胞均含该基因，但受特异启动子调控，该基因[[仅在泌乳期乳腺细胞中激活表达并分泌至乳汁]]。
+   - **双重好处**：① 极大方便从乳汁中直接提取纯化高浓度活性蛋白；② 避免外源蛋白在全身无序表达导致动物发育畸形、致病或死亡。`
+  },
+  {
+    id: "Q29", day: "day2", ch: "八、转基因、动物克隆与伦理", stars: 5, tag: "思考题#20 / 音频+笔记重点",
+    title: "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。",
+    plain: "想弄清楚汽车里某个未知零件是干嘛的？最直接的办法就是把它拆掉看车会出啥毛病！基因敲除就是拆基因：本质上还是往细胞里转一段外源 DNA，利用“同源重组（基因打靶）”让外源片段精准插进目标基因中间把它拦腰截断使其报废。因为小鼠基因和人类 99% 同源，先改小鼠胚胎干细胞（ES 细胞）→ 注入囊胚生嵌合鼠 → 交配得杂合鼠 → 互交得纯合敲除鼠，对比正常鼠就能揭秘致癌或疾病基因的功能！",
+    mnemonic: "本质仍是转外源基因；核心原理“同源重组/基因打靶”打断目标基因失活；4 步：ES重组→嵌合鼠→杂合子→纯合敲除鼠",
+    skeleton: [
+      "概念与原理：向生物体引入突变位点，利用同源重组（基因打靶）使外源片段精准插入/替换并打断目标基因，导致其功能选择性失活",
+      "步骤1：打靶载体导入小鼠胚胎干细胞（ES 细胞），经同源重组筛选阳性 ES 细胞",
+      "步骤2：阳性 ES 细胞显微注射入早期囊胚，借腹怀孕孕育出嵌合小鼠",
+      "步骤3：嵌合小鼠与野生型交配，筛选生殖系传递的杂合子小鼠（+/-）",
+      "步骤4：杂合子小鼠互交，筛选获得纯合基因敲除小鼠（-/-）",
+      "应用实例：① 研究未知基因功能与人类疾病/肿瘤模型（敲除同源基因对比表型）；② 疾病治疗探索（组织自杀技术控制肥胖、不育疟蚊防疟疾）"
+    ],
+    answer: `1. **概念与基本原理**：[[基因敲除]]（Gene Knockout）是指向正常生物体引入特定突变基因位点，选择性使某一目标基因功能失活的技术。其分子原理本质仍是导入外源 DNA，利用[[同源重组（基因打靶）]]机制，使带筛选标记的外源片段精准替换或插入染色体目标基因内部，打断其编码区使其无法正常转录翻译。
+2. **基因敲除小鼠的经典建立 4 步骤**：
+   - ① 将含靶基因突变位点的打靶载体导入小鼠[[胚胎干细胞（ES细胞）]]，经同源重组筛选阳性 ES 细胞；
+   - ② 将阳性 ES 细胞显微注射入早期囊胚，借腹怀孕孕育出[[嵌合小鼠]]；
+   - ③ 嵌合小鼠与野生型小鼠交配，筛选生殖细胞整合了敲除位点的[[杂合子小鼠]]；
+   - ④ 杂合子小鼠相互交配，在后代中筛选获得[[纯合性基因敲除小鼠]]。
+3. **典型应用实例**：
+   - **[[研究未知基因功能与人类疾病机制]]**：小鼠基因组与人类约 99% 同源且繁殖快，敲除疑似与肿瘤或代谢病相关的未知基因 A 后，对比野生型小鼠在发育、成瘤或药物干预下的表型差异，即可直接推断其功能与致病机制。
+   - *拓展*：利用特异启动子调控毒素基因在脂肪细胞表达控制肥胖（“组织自杀技术”），或构建不育转基因疟蚊阻断疟疾传播。`
+  },
+  {
+    id: "Q30", day: "day2", ch: "八、转基因、动物克隆与伦理", stars: 5, tag: "思考题#28 / 音频+笔记重点",
+    title: "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。",
+    plain: "注意区分：转基因只塞进去 1 个外源基因，而动物克隆是把成年体细胞的“整套基因组硬盘”原封不动搬过去！克隆羊多莉用了三只羊：A 羊献出成年乳腺细胞核（决定多莉长啥样）；B 羊献出掏空核的卵细胞（关键！卵细胞质里有神秘重编程因子，能把已经定型的成年细胞核“一键恢复出厂设置”，重获发育全能性）；C 羊当借腹怀孕的代孕妈妈。多莉一出生，彻底打破了哺乳动物只能有性生殖的百年铁律！",
+    mnemonic: "体细胞核移植的无性繁殖；成年体细胞核 + 去核卵细胞融合 → 卵质激活恢复全能性 → 借腹怀孕；意义：打破有性生殖观念、医学器官移植、濒危物种保护",
+    skeleton: [
+      "定义：通过细胞核移植实现的无性繁殖技术，导入整套体细胞基因组，培育与供体遗传性状完全相同的新个体",
+      "多莉原理1（供体与受体）：取成年母羊乳腺体细胞（核供体）+ 取另一母羊成熟卵细胞并去除细胞核",
+      "多莉原理2（核移植与重编程）：电融合重构，利用卵细胞细胞质中的因子激活已分化体细胞核，使其恢复发育全能性",
+      "多莉原理3（胚胎移植）：体外培养成早期胚胎，植入第三只代孕母羊子宫借腹怀孕产下多莉",
+      "意义1（理论突破）：首次实现哺乳动物成年体细胞克隆，证明高度分化的体细胞核仍具发育全能性，打破有性生殖观念",
+      "意义2（医学与生态）：推动治疗性克隆（无排斥器官移植）及挽救大熊猫等濒危物种、扩繁优良畜种"
+    ],
+    answer: `1. **概念**：[[动物克隆技术]]是一种利用[[细胞核移植]]实现的[[无性繁殖]]技术。不同于仅导入个别基因的转基因技术，它将动物整套体细胞基因组导入去核卵细胞，发育成与细胞核供体遗传性状完全相同的新个体。
+2. **克隆羊“多莉”的基本原理（[[体细胞核移植]]）**：
+   - **准备核供体与去核卵细胞**：取成年母羊高度分化的[[乳腺上皮细胞]]经饥饿培养处于静止期；另取一只母羊成熟卵母细胞，显微操作吸除其细胞核（[[去核卵细胞]]）。
+   - **核移植与重编程激活**：电融合将体细胞与去核卵细胞融合。[[卵细胞的细胞质]]对已分化体细胞核进行重编程与激活，使其重新恢复发育[[全能性]]。
+   - **胚胎培养与借腹怀孕**：激活的重构卵在体外短期培养成早期胚胎，植入第三只代孕母羊子宫妊娠发育，产出与核供体遗传背景完全一致的“多莉”。
+3. **重大意义**：
+   - **[[科学理论突破]]**：1997 年“多莉”首次成功实现[[哺乳动物成年体细胞克隆]]，证明高度分化的哺乳动物体细胞核仍保留发育成完整个体的全能性，打破了传统有性生殖观念。
+   - **[[医学与生产价值]]**：为[[治疗性克隆]]（培育与患者基因匹配、无免疫排斥的组织器官用于移植）奠定基础；并可用于[[拯救濒危物种]]及优良畜种快速扩繁。`
+  },
+  {
+    id: "Q31", day: "day2", ch: "八、转基因、动物克隆与伦理", stars: 4, tag: "思考题#24、#27 / 音频+笔记重点",
+    title: "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。",
+    plain: "这种开放大题最怕答成“我觉得不好/我觉得很好”的一句话！拿满分的万能秘诀是“四维辩证框架”：① 先客观肯定技术潜力；② 立刻亮出伦理道德与法律红线（记住核心金句：技术上可实现 ≠ 伦理上可实施！尤其是生殖系编辑和克隆人）；③ 剖析潜在安全风险（脱靶/畸形/生态）与社会公平隐患；④ 给出理性监管态度（体细胞治疗/治疗性克隆有序支持，转基因严格评估+强制标识保障知情权）。",
+    mnemonic: "万能高分四维框架：“技术潜力 + 伦理法律底线 + 安全与社会公平风险 + 科学监管与理性态度”",
+    skeleton: [
+      "核心原则：涉及人类时必须深入讨论伦理与法律红线（技术上可实现 ≠ 伦理上可实施）",
+      "基因编辑婴儿：肯定医疗潜力但存在脱靶/嵌合体风险 → 生殖系编辑可遗传改变人类基因库、违背伦理与法律红线 → 警惕基因增强致社会不公 → 支持体细胞治疗、严禁编辑婴儿",
+      "克隆人与治疗性克隆：明确区分生殖性克隆 vs 治疗性克隆 → 坚决反对生殖性克隆人（伦理尊严、家庭关系、低成功率高畸形）→ 严格监管下支持治疗性克隆（解决器官移植供体短缺与排斥）",
+      "转基因食品：肯定抗虫高产与粮食安全价值 → 经法定严格评估无确凿致害证据，但需关注潜在过敏原与生态基因漂移 → 严格安全评估监管 + 强制标识保障消费者知情权与选择权"
+    ],
+    answer: `**（一）对“基因编辑婴儿”的看法：**
+1. **技术潜力与风险**：CRISPR 基因编辑在防治单基因遗传病具巨大潜力，但目前仍存在[[脱靶效应]]、嵌合体及未知长期风险，用于人类胚胎极不安全。
+2. **[[伦理与法律红线]]**：生殖系基因编辑的改变会[[不可逆地遗传给后代]]，可能改变人类基因库，违背知情同意原则与生命尊严，国际和我国法律均严格禁止。
+3. **社会公平与理性态度**：滥用于非医疗“基因增强”将加剧社会不公；应坚持“伦理先行”，在监管下鼓励[[体细胞基因治疗]]，坚决禁止生殖系基因编辑婴儿。
+
+**（二）对“克隆人”及“治疗性克隆”的看法：**
+1. **明确区分**：[[生殖性克隆]]旨在制造完整克隆人个体；[[治疗性克隆]]旨在培育匹配组织器官用于临床移植。
+2. **坚决反对克隆人**：克隆人严重违背伦理道德、破坏家庭亲缘关系，且技术成功率低、畸形早衰风险高，全球及我国坚决禁止。
+3. **有序支持治疗性克隆**：我国立场为“[[反对生殖性克隆人，但不反对治疗性克隆]]”，在严格伦理审查和法律控制下有序开展医用器官克隆研究。
+
+**（三）对“转基因食品”的看法：**
+1. **积极意义**：抗虫、抗病、抗旱、高产，利于保障粮食安全与减少农药使用。
+2. **安全性与监管**：法定审批上市产品均经严格毒理与致敏性评估，但需持续监测潜在过敏原与生态[[基因漂移]]；应加强全流程安全监管并落实[[强制标识制度]]，保障消费者[[知情权与自由选择权]]。`
+  },
+  {
+    id: "S01", day: "day3", ch: "九、补充考点区（防冷门）", stars: 3, tag: "思考题#8 / 补充",
+    title: "基因工程常用的载体有哪些种类？",
+    plain: "给载体分类记住“两把尺子”：按出身结构分 4 档（从小到大：质粒 < 噬菌体 < 病毒 < 细菌/酵母人工染色体 BAC/YAC）；按干活用途分 3 种（只管扩增存货的叫克隆载体、要造蛋白的叫表达载体、能在原核和真核两头跑的叫穿梭载体）。",
+    mnemonic: "按结构 4 类“质、噬、病、人工染色体”；按功能 3 类“克隆、表达、穿梭”",
+    skeleton: [
+      "按结构来源1：质粒载体（双链环状 DNA，操作简便，装载量 <10 kb，如 pBR322、pUC18）",
+      "按结构来源2：噬菌体载体（λ 噬菌体 9~22 kb、M13、黏性质粒 30~45 kb，感染效率高）",
+      "按结构来源3：病毒载体（SV40、腺病毒、慢病毒、杆状病毒，用于高效导入真核细胞）",
+      "按结构来源4：人工染色体载体（BAC 可达 300 kb、YAC 可达 1000 kb，用于大基因组文库）",
+      "按功能用途3类：克隆载体（扩增保存 DNA）、表达载体（含调控元件表达蛋白）、穿梭载体（含两套 ori，原核真核通用）"
+    ],
+    answer: `1. **按载体来源与结构分类**：
+   - **[[质粒载体]]**：细菌染色体外双链环状 DNA，操作简便、拷贝数高，装载量一般 <10 kb（如 pBR322、pUC18）。
+   - **[[噬菌体载体]]**：感染细菌的病毒改造而来（如 λ 噬菌体 9~22 kb、M13 噬菌体、黏性质粒 30~45 kb），感染效率高、装载量较大。
+   - **[[病毒载体]]**：由动植物病毒改造（如 SV40、腺病毒、慢病毒、杆状病毒），用于将外源基因高效导入真核细胞表达。
+   - **[[人工染色体载体]]**：如细菌人工染色体（[[BAC]]，可达 300 kb）和酵母人工染色体（[[YAC]]，可达 1000 kb），用于大基因组文库构建与测序。
+2. **按功能用途分类**：① [[克隆载体]]（扩增保存目的 DNA）；② [[表达载体]]（含启动子/终止子等调控元件，表达目的蛋白）；③ [[穿梭载体]]（含两套复制起点，既可在大肠杆菌扩增又可在酵母/哺乳动物细胞表达）。`
+  },
+  {
+    id: "S02", day: "day3", ch: "九、补充考点区（防冷门）", stars: 3, tag: "思考题#11 / 补充",
+    title: "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？",
+    plain: "鉴定克隆成没成功分两步“初筛+复检”：第一步看表面长相（表型初筛：加抗生素看死不死、看蓝白斑挑白斑）；第二步验明正身（分子确证：抽质粒电泳看大小、酶切看切出来的条带对不对、做菌落 PCR、探针杂交，最后送去 DNA 测序——这是验证碱基和读码框一字不差的终极金标准！）。",
+    mnemonic: "两大类：表型初筛（抗性/插入失活/蓝白斑）+ 分子确证（酶切/PCR/杂交/测序金标准）",
+    skeleton: [
+      "1. 遗传标志表型初筛：抗生素抗性筛选、抗性基因插入失活筛选、pUC 蓝白斑筛选、营养缺陷型互补筛选",
+      "2. 限制性酶切电泳鉴定：提取质粒双酶切电泳，观察是否切出预期大小的目的基因条带",
+      "3. 菌落 PCR 鉴定：用目的基因特异引物扩增，出现预期大小条带即为阳性",
+      "4. 核酸杂交法：菌落原位杂交、斑点杂交或 Southern blot 探针检测",
+      "5. DNA 测序（最终金标准）：直接测序确证插入方向、碱基序列与密码子读码框完全无误"
+    ],
+    answer: `鉴定重组体是否含目的基因及序列正确性，通常结合以下两类方法：
+1. **利用遗传标记进行[[表型初筛]]**：① [[抗生素抗性筛选]]（淘汰未转化菌）；② [[插入失活筛选]]（如 pBR322 双抗性插入失活，或 pUC 质粒 [[lacZ蓝白斑筛选]]挑取白斑）；③ 营养缺陷型互补筛选。
+2. **根据重组子分子结构进行[[确证鉴定]]**：
+   - **[[限制性酶切鉴定]]**：提取质粒用插入位点两侧内切酶消化并电泳，切出与目的基因相符条带初步证实插入成功。
+   - **[[菌落PCR鉴定]]**：用目的基因特异引物或载体通用引物行菌落 PCR，扩增出预期大小条带即为阳性。
+   - **[[核酸杂交法]]**：利用菌落原位杂交、斑点杂交或 Southern blot 特异探针检测。
+   - **[[DNA测序]]（最终金标准）**：直接测序确证目的基因的插入方向、碱基序列及密码子读码框完全无误。`
+  },
+  {
+    id: "S03", day: "day3", ch: "九、补充考点区（防冷门）", stars: 3, tag: "思考题#13 / 补充",
+    title: "如何实现目的基因的定向克隆？",
+    plain: "单酶切就像把插头做成对称的两脚扁插，正插反插都能进，插反了基因就废了！想强制只能按唯一正确方向插进去，就做成“防呆接口”——用两种不同的限制酶同时切载体和目的基因（双酶切），让左口和右口长成完全不同的黏性末端。这样既彻底防住了载体自己闭合，又逼着目的基因只能按唯一正确的 5'→3' 方向卡进去！",
+    mnemonic: "核心：双酶切产生两种不同的非互补黏性末端 → 既防载体自连，又保证唯一 5'→3' 正确方向",
+    skeleton: [
+      "核心方法：双酶切定向连接法（强制克隆）",
+      "步骤1（选酶）：在载体 MCS 中选两种识别序列不同、且目的基因内部无切点的限制性内切酶（如 EcoR I + BamH I）",
+      "步骤2（同步双酶切）：同时消化载体和目的基因，使两端各产生两个互不互补的不同黏性末端",
+      "步骤3（定向连接优势）：载体两端不互补无法自连，目的基因只能按唯一匹配的 5'→3' 正确方向插入，保证表达读码框正确"
+    ],
+    answer: `[[定向克隆]]（强制克隆）的核心方法是[[双酶切定向连接法]]，具体原理与步骤如下：
+1. **选择双酶切位点**：在载体多克隆位点（MCS）中选取[[两种不同的限制性内切酶]]（如 EcoR I 和 BamH I），且目的基因内部不含这两个酶切位点。
+2. **同步双酶切**：用这两种酶分别对载体和目的基因（可通过 PCR 引物 5' 端引入对应酶切位点）进行双酶切，使两端各产生[[两个互不互补的不同黏性末端]]。
+3. **定向连接与验证**：用 T4 DNA 连接酶连接时，载体因两端不互补而[[彻底防止自身环化]]，目的基因也只能按[[唯一匹配的5'→3'正确方向]]插入载体，随后转化筛选并经酶切、PCR 或测序验证即可。`
+  },
+  {
+    id: "S04", day: "day3", ch: "九、补充考点区（防冷门）", stars: 3, tag: "思考题#14 / 补充",
+    title: "分子克隆技术中常用的表达系统有哪几种？其特点如何？",
+    plain: "表达系统就是帮我们造蛋白的“代工厂”，各有长短：① 原核工厂（大肠杆菌）：便宜、出货快、产量高，但工艺粗糙（没糖基化修饰，还容易结块成包涵体）；② 真核工厂（酵母/昆虫/哺乳动物细胞）：精装高端厂，能完美糖基化折叠出天然活性人源蛋白，但贵、周期长、产量低；③ 噬菌体系统（λgt11/T7）：自带强力马达，适合快速高表达或建表达文库/噬菌体展示。",
+    mnemonic: "三大系统：原核（快廉高产无修饰）、真核（贵慢低产有糖基化）、噬菌体（强启动子/展示与文库）",
+    skeleton: [
+      "1. 原核表达系统（大肠杆菌）：背景清、简便繁殖快、成本低产量高；缺点是无真核翻译后修饰（糖基化等）、易形成包涵体、不能直接表达含内含子基因",
+      "2. 真核表达系统（酵母、昆虫、哺乳动物细胞）：能正确折叠与糖基化/磷酸化等翻译后修饰，产物具天然活性；缺点是周期长、复杂成本高、产量较低",
+      "3. 噬菌体表达系统（λgt11、T7）：高效侵染与强启动子快速高表达，常用于 cDNA 表达文库筛选和噬菌体展示"
+    ],
+    answer: `1. **[[原核生物表达系统]]（以大肠杆菌为主）**：
+   - *特点*：遗传背景清楚、操作简便、繁殖快、成本低、表达量高；缺点是[[缺乏真核翻译后加工修饰]]（如糖基化、正确二硫键折叠），易形成无活性[[包涵体]]，且不能直接表达含内含子的真核基因组 DNA。
+2. **[[真核生物表达系统]]（酵母、昆虫细胞、哺乳动物细胞）**：
+   - *特点*：能进行正确蛋白折叠及[[糖基化、磷酸化等翻译后修饰]]，重组蛋白具天然生物活性（哺乳动物细胞最接近人类生理环境）；缺点是培养周期长、操作复杂、成本高、表达量较低。
+3. **[[噬菌体表达系统]]（如 λgt11、T7 噬菌体系统）**：
+   - *特点*：利用高效侵染及强启动子（如 T7 启动子）快速大量表达外源蛋白，常用于构建 cDNA 表达文库筛选或[[噬菌体展示技术]]研究蛋白相互作用。`
+  },
+  {
+    id: "S05", day: "day3", ch: "九、补充考点区（防冷门）", stars: 2, tag: "思考题#31 / 补充",
+    title: "列举三种常用的噬菌体载体，并简述其特点。",
+    plain: "记住噬菌体三剑客的拿手绝活：λ 噬菌体肚子大（9~22 kb）专门建基因文库；M13 噬菌体是单链环状且不裂解细菌，专门用来批量生产单链 DNA 模板（测序、做探针、定点诱变）；T7 噬菌体自带超强 T7 启动子，专门用来猛烈表达外源蛋白和做噬菌体展示！",
+    mnemonic: "三剑客：λ（双链大装载建文库）、M13（单链不裂解做模板）、T7（强启动子高表达）",
+    skeleton: [
+      "1. λ 噬菌体载体：双链线状 DNA，分插入型和替换型，装载量较大（9~22 kb），可体外包装高效转导，广泛用于建基因文库",
+      "2. M13 噬菌体载体：丝状单链环状 DNA，感染不裂解宿主菌，带 lacZ 支持蓝白斑筛选，专用于制备单链 DNA 模板（测序/探针/诱变）",
+      "3. T7 噬菌体载体：裂解性噬菌体，具极强 T7 RNA 聚合酶特异启动子，用于外源基因高效表达及噬菌体展示"
+    ],
+    answer: `1. **[[λ噬菌体载体]]**：双链线状 DNA 噬菌体，分插入型（λgt10/11）和替换型；宿主范围广、可体外包装高效转导，外源 DNA [[装载量较大（9~22 kb）]]，广泛用于构建基因组 DNA 文库和 cDNA 文库。
+2. **[[M13噬菌体载体]]**：丝状[[单链环状DNA]]噬菌体，感染细菌后不裂解宿主而是持续分泌含单链 DNA 的噬菌体颗粒，带 lacZ 支持蓝白斑筛选；特别适用于制备[[单链DNA模板]]，用于 DNA 测序、探针制备及寡核苷酸定点诱变。
+3. **[[T7噬菌体载体]]**：裂解性噬菌体，拥有极强的 [[T7启动子]]，转录效率极高，常用于外源基因的高效表达及[[噬菌体展示技术]]。`
+  },
+  {
+    id: "S06", day: "day3", ch: "九、补充考点区（防冷门）", stars: 2, tag: "思考题#35 / 补充",
+    title: "举例说明分子克隆技术在某一领域（如医学）的应用。",
+    plain: "分子克隆在医学上最震撼的两大成就：① 让稀缺救命药变成白菜价（以前从猪牛胰腺提取胰岛素又贵又容易过敏，现在把人胰岛素 cDNA 克隆进大肠杆菌或酵母发酵罐，批量造出跟人体一模一样的重组人胰岛素、干扰素、乙肝疫苗）；② 从基因源头治绝症（基因治疗：把正常基因装进安全病毒载体送进患者体内修补缺陷基因，如血友病、囊性纤维化与肿瘤治疗）。",
+    mnemonic: "医学三大应用：重组蛋白药物（胰岛素/疫苗）+ 基因治疗（遗传病/肿瘤）+ 分子诊断",
+    skeleton: [
+      "1. 生产基因工程重组蛋白药物（如重组人胰岛素、干扰素、生长激素、乙肝基因工程疫苗：低成本高纯度无免疫原性）",
+      "2. 遗传病与肿瘤的基因治疗（将正常功能基因如 CFTR、凝血因子基因克隆至安全病毒载体导入患者细胞补偿缺陷）",
+      "3. 临床分子诊断（制备特异核酸探针与基因芯片用于病原体与遗传病精准诊断）"
+    ],
+    answer: `分子克隆技术在现代医学领域具有里程碑式的应用价值，典型实例如下：
+1. **[[生产基因工程重组蛋白药物]]（如重组人胰岛素）**：将编码人胰岛素的 cDNA 克隆至表达载体，转入大肠杆菌或酵母细胞大规模发酵纯化，低成本批量生产与人体天然结构一致、无免疫原性且无动物源污染的医用胰岛素（同理生产重组干扰素、生长激素、[[乙肝基因工程疫苗]]等）。
+2. **[[遗传病与肿瘤的基因治疗]]**：将正常野生型功能基因（如囊性纤维化的正常 CFTR 基因、血友病凝血因子基因）克隆到安全病毒载体中，导入患者靶细胞以取代或补偿缺陷基因功能，从根源治疗疑难遗传病与恶性肿瘤。
+3. **[[临床分子诊断]]**：利用克隆获得的特异基因片段制备核酸探针或基因芯片，实现传染病病原体、遗传病及肿瘤标志物的精准快速诊断。`
+  }
+);
+
+// ===================== State & Storage =====================
+const STORAGE_KEY = "molbio_3day_sprint_v1";
+const state = {
+  day: "day1",
+  mode: "study",
+  search: "",
+  chapter: "all",
+  star: "all",
+  statusFilter: "all",
+  theme: "light",
+  statuses: {}, // { Q01: 'todo' | 'fuzzy' | 'mastered' }
+  updatedAt: 0,
+  cloud: { token: "", gistId: "", autoSync: true, lastSyncAt: 0 },
+  recallStage: {}, // { Q01: 0|1|2|3 }
+  examPaper: null, // array of { id, checks: boolean[], showKey: boolean, note: string }
+  examSubmitted: false
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.statuses && typeof saved.statuses === "object") state.statuses = saved.statuses;
+      if (saved.theme === "dark" || saved.theme === "light") state.theme = saved.theme;
+      if (saved.day) state.day = saved.day;
+      if (saved.updatedAt) state.updatedAt = Number(saved.updatedAt) || 0;
+      if (saved.cloud && typeof saved.cloud === "object") {
+        state.cloud = Object.assign({ token: "", gistId: "", autoSync: true, lastSyncAt: 0 }, saved.cloud);
+      }
+    }
+  } catch (e) {}
+  QUESTIONS.forEach(q => {
+    if (!state.statuses[q.id]) state.statuses[q.id] = "todo";
+  });
+  applyTheme();
+}
+
+function saveState(touchProgress = false) {
+  if (touchProgress) state.updatedAt = Date.now();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      statuses: state.statuses,
+      theme: state.theme,
+      day: state.day,
+      updatedAt: state.updatedAt,
+      cloud: state.cloud
+    }));
+  } catch (e) {}
+  if (touchProgress && state.cloud.token && state.cloud.autoSync) {
+    scheduleAutoCloudPush();
+  }
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const btn = document.getElementById("btnTheme");
+  if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+// ===================== Helpers =====================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function formatRichText(text, maskKeywords) {
+  const lines = text.split("\n");
+  return lines.map(line => {
+    let html = escapeHtml(line);
+    html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+    html = html.replace(/\[\[(.+?)\]\]/g, (_, kw) => {
+      const cls = maskKeywords ? "kw masked" : "kw";
+      return `<span class="${cls}" data-kw="1" title="点击切换遮罩/揭晓">${kw}</span>`;
+    });
+    if (/^\s*-\s+/.test(line)) {
+      return `<div style="padding-left:14px;margin:3px 0;">• ${html.replace(/^\s*-\s+/, "")}</div>`;
+    }
+    return `<p>${html}</p>`;
+  }).join("");
+}
+
+function getDayQuestions(day) {
+  if (day === "day1") return QUESTIONS.filter(q => q.day === "day1");
+  if (day === "day2") return QUESTIONS.filter(q => q.day === "day2");
+  if (day === "day3") {
+    const weakCore = QUESTIONS.filter(q => q.day !== "day3" && state.statuses[q.id] === "fuzzy");
+    const supp = QUESTIONS.filter(q => q.day === "day3");
+    return [...weakCore, ...supp];
+  }
+  return QUESTIONS.slice();
+}
+
+function getFilteredQuestions() {
+  const base = getDayQuestions(state.day);
+  const kw = state.search.trim().toLowerCase();
+  return base.filter(q => {
+    if (state.chapter !== "all" && q.ch !== state.chapter) return false;
+    if (state.star !== "all") {
+      const s = Number(state.star);
+      if (s === 3 && q.stars > 3) return false;
+      if (s > 3 && q.stars !== s) return false;
+    }
+    if (state.statusFilter !== "all" && state.statuses[q.id] !== state.statusFilter) return false;
+    if (kw) {
+      const hay = (q.id + " " + q.title + " " + q.plain + " " + q.mnemonic + " " + q.skeleton.join(" ") + " " + q.answer).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function starString(n) {
+  return "★".repeat(n) + "☆".repeat(5 - n);
+}
+
+// ===================== Progress & Header =====================
+function updateProgress() {
+  const list = getDayQuestions(state.day);
+  const total = list.length || 1;
+  let m = 0, f = 0, t = 0;
+  list.forEach(q => {
+    const st = state.statuses[q.id] || "todo";
+    if (st === "mastered") m++;
+    else if (st === "fuzzy") f++;
+    else t++;
+  });
+  const pct = Math.round((m / total) * 100);
+  const dayNames = { day1: "Day 1 核心主线", day2: "Day 2 技术应用", day3: "Day 3 薄弱+补充", all: "全部 37 题" };
+  document.getElementById("progressLabel").textContent = `${dayNames[state.day]} 进度：${m} / ${list.length} 已掌握 (${pct}%)`;
+  document.getElementById("cntMastered").textContent = m;
+  document.getElementById("cntFuzzy").textContent = f;
+  document.getElementById("cntTodo").textContent = t;
+  document.getElementById("barOk").style.width = `${(m / total) * 100}%`;
+  document.getElementById("barWarn").style.width = `${(f / total) * 100}%`;
+}
+
+function initChapterOptions() {
+  const sel = document.getElementById("chapterSelect");
+  const chapters = [...new Set(QUESTIONS.map(q => q.ch))];
+  chapters.forEach(ch => {
+    const opt = document.createElement("option");
+    opt.value = ch;
+    opt.textContent = ch;
+    sel.appendChild(opt);
+  });
+}
+
+// ===================== Render Normal Modes =====================
+function renderQuestionCard(q) {
+  const st = state.statuses[q.id] || "todo";
+  const hasSvg = Boolean(SVG_DIAGRAMS[q.id]);
+  const isSpeaking = ttsState.active && ttsState.currentId === q.id;
+  const stage = state.recallStage[q.id] || 0;
+
+  let bodyHtml = "";
+
+  if (state.mode === "study") {
+    bodyHtml += `
+      <div class="layer layer-plain">
+        <div class="layer-title"><span>💡 一分钟大白话讲懂（原理直觉）</span></div>
+        <p>${escapeHtml(q.plain)}</p>
+      </div>`;
+    if (hasSvg) {
+      bodyHtml += `
+        <div class="layer layer-svg">
+          <div class="layer-title"><span>🧬 可视化机制图解</span></div>
+          <div class="svg-box">${SVG_DIAGRAMS[q.id]}</div>
+        </div>`;
+    }
+    bodyHtml += `
+      <div class="layer layer-skeleton">
+        <div class="layer-title"><span>🦴 考场得分骨架（小标题 + 速记口诀）</span></div>
+        <div class="mnemonic-box">口诀：${escapeHtml(q.mnemonic)}</div>
+        <ol class="skeleton-list">${q.skeleton.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+      </div>
+      <div class="layer layer-answer">
+        <div class="layer-title">
+          <span>📝 考场标准简明答案（点击黄色术语可临时遮罩自测）</span>
+        </div>
+        <div class="answer-body">${formatRichText(q.answer, false)}</div>
+        ${q.extra ? `
+          <div class="extra-box">
+            <div class="extra-box-title">${escapeHtml(q.extra.title)}</div>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;">${q.extra.items.map(i => `<li style="margin-bottom:4px;">${escapeHtml(i)}</li>`).join("")}</ul>
+          </div>` : ""}
+      </div>`;
+  } else if (state.mode === "recall") {
+    bodyHtml += `
+      <div class="recall-controls">
+        <button class="reveal-btn ${stage >= 1 ? "done" : ""}" data-recall-id="${q.id}" data-step="1">💡 ${stage >= 1 ? "已显口诀" : "1. 揭晓口诀提示"}</button>
+        <button class="reveal-btn ${stage >= 2 ? "done" : ""}" data-recall-id="${q.id}" data-step="2">🦴 ${stage >= 2 ? "已显骨架" : "2. 揭晓得分小标题"}</button>
+        <button class="reveal-btn ${stage >= 3 ? "done" : ""}" data-recall-id="${q.id}" data-step="3">📝 ${stage >= 3 ? "已显全解" : "3. 揭晓完整答案与图解"}</button>
+        ${stage > 0 ? `<button class="mini-btn" data-recall-id="${q.id}" data-step="0">↺ 重置</button>` : ""}
+      </div>`;
+    if (stage >= 1) {
+      bodyHtml += `<div class="layer layer-skeleton"><div class="mnemonic-box" style="margin-bottom:${stage >= 2 ? "10px" : "0"}">口诀：${escapeHtml(q.mnemonic)}</div>`;
+      if (stage >= 2) {
+        bodyHtml += `<ol class="skeleton-list">${q.skeleton.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
+      }
+      bodyHtml += `</div>`;
+    }
+    if (stage >= 3) {
+      if (hasSvg) {
+        bodyHtml += `<div class="layer layer-svg"><div class="layer-title"><span>🧬 可视化机制图解</span></div><div class="svg-box">${SVG_DIAGRAMS[q.id]}</div></div>`;
+      }
+      bodyHtml += `
+        <div class="layer layer-plain"><div class="layer-title"><span>💡 一分钟大白话讲懂</span></div><p>${escapeHtml(q.plain)}</p></div>
+        <div class="layer layer-answer">
+          <div class="layer-title"><span>📝 考场标准简明答案</span></div>
+          <div class="answer-body">${formatRichText(q.answer, false)}</div>
+          ${q.extra ? `<div class="extra-box"><div class="extra-box-title">${escapeHtml(q.extra.title)}</div><ul style="margin:0;padding-left:18px;font-size:13.5px;">${q.extra.items.map(i => `<li style="margin-bottom:4px;">${escapeHtml(i)}</li>`).join("")}</ul></div>` : ""}
+        </div>`;
+    }
+  } else if (state.mode === "cloze") {
+    bodyHtml += `
+      <div class="layer layer-answer">
+        <div class="layer-title">
+          <span>🎯 关键词遮罩自测（点击深色色块逐个揭晓）</span>
+          <span style="display:flex;gap:6px;">
+            <button class="mini-btn" data-cloze-all="reveal">👁 全部揭晓</button>
+            <button class="mini-btn" data-cloze-all="mask">🙈 全部遮罩</button>
+          </span>
+        </div>
+        <div class="mnemonic-box" style="margin-bottom:10px;">口诀提示：${escapeHtml(q.mnemonic)}</div>
+        <div class="answer-body">${formatRichText(q.answer, true)}</div>
+        ${q.extra ? `<div class="extra-box"><div class="extra-box-title">${escapeHtml(q.extra.title)}</div><ul style="margin:0;padding-left:18px;font-size:13.5px;">${q.extra.items.map(i => `<li style="margin-bottom:4px;">${escapeHtml(i)}</li>`).join("")}</ul></div>` : ""}
+      </div>`;
+  }
+
+  return `
+    <article class="q-card status-${st} ${isSpeaking ? "speaking" : ""}" id="card-${q.id}" data-qid="${q.id}">
+      <div class="q-head">
+        <div class="q-badges">
+          <span class="badge badge-id">${q.id}</span>
+          <span class="badge badge-star">${starString(q.stars)}</span>
+          <span class="badge badge-ch">${escapeHtml(q.ch)}</span>
+          ${hasSvg ? `<span class="badge badge-svg">🧬 含机制图</span>` : ""}
+        </div>
+      </div>
+      <h2 class="q-title">${escapeHtml(q.title)}</h2>
+      <div class="q-toolbar">
+        <div class="status-group" role="group" aria-label="掌握状态">
+          <button class="st-btn ${st === "todo" ? "active-todo" : ""}" data-set-st="todo" data-qid="${q.id}">未开始</button>
+          <button class="st-btn ${st === "fuzzy" ? "active-fuzzy" : ""}" data-set-st="fuzzy" data-qid="${q.id}">模糊</button>
+          <button class="st-btn ${st === "mastered" ? "active-mastered" : ""}" data-set-st="mastered" data-qid="${q.id}">已掌握</button>
+        </div>
+        <div class="card-tools">
+          <button class="mini-btn primary" data-speak-one="${q.id}">🔊 互动带背</button>
+        </div>
+      </div>
+      ${bodyHtml}
+    </article>`;
+}
+
+// ===================== Exam Mode (10 x 10 = 100) =====================
+function generateExamPaper() {
+  const quotas = [
+    { ch: "一、绪论与基因工程基础", count: 1 },
+    { ch: "二、分子克隆与工具酶", count: 2 },
+    { ch: "三、克隆载体", count: 1 },
+    { ch: "四、目的基因的分离和克隆", count: 2 },
+    { ch: "五、PCR（聚合酶链式反应）", count: 1 },
+    { ch: "六、核酸分子杂交", count: 1 },
+    { ch: "七、基因突变", count: 1 },
+    { ch: "八、转基因、动物克隆与伦理", count: 1 }
+  ];
+  const picked = [];
+  quotas.forEach(qta => {
+    const pool = QUESTIONS.filter(q => q.ch === qta.ch);
+    // Weighted shuffle favoring 5-star items
+    const weighted = pool.map(item => ({
+      item,
+      weight: Math.random() + (item.stars === 5 ? 0.35 : 0)
+    })).sort((a, b) => b.weight - a.weight);
+    weighted.slice(0, qta.count).forEach(w => picked.push(w.item));
+  });
+  state.examPaper = picked.map(q => ({
+    id: q.id,
+    checks: new Array(q.skeleton.length).fill(false),
+    showKey: false,
+    note: ""
+  }));
+  state.examSubmitted = false;
+}
+
+function calcExamItemScore(item) {
+  const total = item.checks.length || 1;
+  const checked = item.checks.filter(Boolean).length;
+  return Math.round((checked / total) * 10);
+}
+
+function renderExamMode() {
+  if (!state.examPaper) generateExamPaper();
+  const container = document.getElementById("examContainer");
+  const totalScore = state.examPaper.reduce((sum, item) => sum + calcExamItemScore(item), 0);
+  const weakCount = state.examPaper.filter(item => calcExamItemScore(item) < 10).length;
+
+  let html = `
+    <div class="exam-banner">
+      <div class="exam-header-row">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--primary);">📝 期末全真模拟卷（按章节权重抽取 10 题 × 10 分）</div>
+          <div style="font-size:12.5px;color:var(--text-2);margin-top:4px;">先在脑海或草稿框写出小标题，再点开「核对得分点清单」逐条勾选自评。未满分的题提交后将自动加入 Day 3 薄弱题列表！</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="exam-score-big">${totalScore} <span style="font-size:14px;font-weight:600;color:var(--text-3);">/ 100 分</span></div>
+          <div style="font-size:12px;color:var(--text-3);">未满分题数：${weakCount} 题</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="mini-btn primary" id="btnSubmitExam" style="padding:8px 14px;">✅ 提交批改并收录薄弱题</button>
+        <button class="mini-btn" id="btnRedrawExam" style="padding:8px 14px;">🎲 重新按权重抽卷</button>
+      </div>
+      ${state.examSubmitted ? `<div style="margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--primary);font-size:13px;">
+        🎉 批改完成！本次自评总分 <b>${totalScore} 分</b>。已将未满 10 分的 <b>${weakCount} 道题</b> 自动标记为「模糊（需重背）」，满分题标记为「已掌握」。可切到 <b>Day 3</b> 集中攻克！
+      </div>` : ""}
+    </div>
+    <div class="q-list">`;
+
+  state.examPaper.forEach((item, idx) => {
+    const q = QUESTIONS.find(x => x.id === item.id);
+    const sc = calcExamItemScore(item);
+    html += `
+      <article class="q-card">
+        <div class="q-head">
+          <div class="q-badges">
+            <span class="badge badge-id">第 ${idx + 1} 题 · ${q.id}</span>
+            <span class="badge badge-ch">${escapeHtml(q.ch)}</span>
+          </div>
+          <span class="badge" style="background:${sc === 10 ? "var(--ok-soft)" : "var(--warn-soft)"};color:${sc === 10 ? "var(--ok)" : "var(--warn)"};">本题得分：${sc} / 10</span>
+        </div>
+        <h2 class="q-title">${escapeHtml(q.title)}</h2>
+        <textarea class="exam-notes" data-exam-note="${idx}" placeholder="（可选）在此默写关键小标题或打草稿，然后展开下方清单自评...">${escapeHtml(item.note)}</textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="reveal-btn ${item.showKey ? "done" : ""}" data-exam-toggle="${idx}">${item.showKey ? "🔽 收起评分清单与答案" : "📋 展开评分小标题清单 & 自评打分"}</button>
+        </div>
+        ${item.showKey ? `
+          <div class="layer layer-skeleton" style="margin-top:12px;">
+            <div class="layer-title"><span>☑️ 逐条勾选你答出来的得分点（自动计分）</span></div>
+            <div class="mnemonic-box">速记口诀：${escapeHtml(q.mnemonic)}</div>
+            <div class="exam-checklist">
+              ${q.skeleton.map((pt, pIdx) => `
+                <label class="exam-check-item ${item.checks[pIdx] ? "checked" : ""}">
+                  <input type="checkbox" data-exam-idx="${idx}" data-pt-idx="${pIdx}" ${item.checks[pIdx] ? "checked" : ""}>
+                  <span>${escapeHtml(pt)}</span>
+                </label>`).join("")}
+            </div>
+          </div>
+          <div class="layer layer-answer">
+            <div class="layer-title"><span>📝 参考简明答案</span></div>
+            <div class="answer-body">${formatRichText(q.answer, false)}</div>
+          </div>` : ""}
+      </article>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+// ===================== Main Render =====================
+function render() {
+  updateProgress();
+  document.querySelectorAll("#dayTabs .day-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.day === state.day);
+  });
+  document.querySelectorAll("#modeBar .mode-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === state.mode);
+  });
+
+  const isExam = state.mode === "exam";
+  document.getElementById("filterBar").classList.toggle("hidden", isExam);
+  document.getElementById("qList").classList.toggle("hidden", isExam);
+  document.getElementById("examContainer").classList.toggle("hidden", !isExam);
+
+  if (isExam) {
+    renderExamMode();
+    return;
+  }
+
+  const list = getFilteredQuestions();
+  const container = document.getElementById("qList");
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state">
+      <div style="font-size:28px;margin-bottom:8px;">🔍</div>
+      <div>当前筛选条件下暂无题目</div>
+      <div style="font-size:12.5px;margin-top:6px;">提示：Day 3 会自动汇总所有标记为「模糊」的题目 + S01~S06 补充题</div>
+    </div>`;
+    return;
+  }
+  container.innerHTML = list.map(renderQuestionCard).join("");
+}
+
+// ===================== Web Speech API Voice Engine =====================
+const ttsState = {
+  active: false,
+  paused: false,
+  queue: [], // array of question IDs
+  index: 0,
+  currentId: null,
+  runId: 0,
+  timer: null
+};
+
+function sanitizeForSpeech(str) {
+  return String(str)
+    .replace(/\[\[|\]\]|\*\*/g, "")
+    .replace(/5'→3'/g, "5撇到3撇")
+    .replace(/3'→5'/g, "3撇到5撇")
+    .replace(/5'-P/g, "5撇磷酸基团")
+    .replace(/3'-OH/g, "3撇羟基")
+    .replace(/5'-OH/g, "5撇羟基")
+    .replace(/CaCl₂|CaCl2/g, "氯化钙")
+    .replace(/Mg²⁺|Mg2\+/g, "镁离子")
+    .replace(/NAD\+/g, "N A D 正离子")
+    .replace(/2ⁿ|2\^n/g, "2的n次方")
+    .replace(/10⁻⁹~10⁻¹⁰/g, "10的负9次方到负10次方")
+    .replace(/10⁴~10⁵/g, "1万到10万")
+    .replace(/A=T、G≡C/g, "A配T，G配C")
+    .replace(/→/g, "，接着")
+    .replace(/[#*_`]/g, "")
+    .replace(/\n+/g, "。");
+}
+
+function updateAudioUI(nowText, stageText) {
+  document.getElementById("audioNow").textContent = nowText;
+  document.getElementById("audioStage").textContent = stageText;
+  const playBtn = document.getElementById("btnAudioPlay");
+  if (!ttsState.active) {
+    playBtn.textContent = "▶ 连播";
+  } else if (ttsState.paused) {
+    playBtn.textContent = "▶ 继续";
+  } else {
+    playBtn.textContent = "⏸ 暂停";
+  }
+}
+
+function highlightSpeakingCard(qid) {
+  document.querySelectorAll(".q-card.speaking").forEach(el => el.classList.remove("speaking"));
+  if (!qid) return;
+  const card = document.getElementById("card-" + qid);
+  if (card) {
+    card.classList.add("speaking");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function stopTTS() {
+  ttsState.runId++;
+  ttsState.active = false;
+  ttsState.paused = false;
+  ttsState.currentId = null;
+  clearInterval(ttsState.timer);
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  highlightSpeakingCard(null);
+  updateAudioUI("🎧 语音带背已停止 · 随时点击任意题「互动带背」或「连播」", "待机");
+}
+
+function speakChunk(text, runId) {
+  return new Promise(resolve => {
+    if (runId !== ttsState.runId) return resolve(false);
+    if (!("speechSynthesis" in window)) {
+      showToast("当前浏览器不支持原生语音朗读，请改用 Chrome / Safari / Edge");
+      return resolve(false);
+    }
+    const utter = new SpeechSynthesisUtterance(sanitizeForSpeech(text));
+    utter.lang = "zh-CN";
+    utter.rate = Number(document.getElementById("audioRateSelect").value) || 1.0;
+    const voices = window.speechSynthesis.getVoices();
+    const zhVoice = voices.find(v => /zh|cmn/i.test(v.lang));
+    if (zhVoice) utter.voice = zhVoice;
+    utter.onend = () => resolve(runId === ttsState.runId);
+    utter.onerror = () => resolve(false);
+    window.speechSynthesis.speak(utter);
+  });
+}
+
+function waitCountdown(seconds, runId, q) {
+  return new Promise(resolve => {
+    let left = seconds;
+    updateAudioUI(`🎧 ${q.id} · 请在脑海中回忆得分小标题...`, `回忆 ${left}s`);
+    clearInterval(ttsState.timer);
+    ttsState.timer = setInterval(() => {
+      if (runId !== ttsState.runId) {
+        clearInterval(ttsState.timer);
+        return resolve(false);
+      }
+      if (ttsState.paused) return;
+      left--;
+      if (left <= 0) {
+        clearInterval(ttsState.timer);
+        resolve(true);
+      } else {
+        updateAudioUI(`🎧 ${q.id} · 请在脑海中回忆得分小标题...`, `回忆 ${left}s`);
+      }
+    }, 1000);
+  });
+}
+
+async function runTTSLoop(runId) {
+  const interactive = document.getElementById("audioModeSelect").value === "interactive";
+  while (ttsState.index < ttsState.queue.length && runId === ttsState.runId) {
+    const qid = ttsState.queue[ttsState.index];
+    const q = QUESTIONS.find(x => x.id === qid);
+    if (!q) { ttsState.index++; continue; }
+
+    ttsState.currentId = qid;
+    highlightSpeakingCard(qid);
+
+    // 1. 朗读题目
+    updateAudioUI(`🎧 [${ttsState.index + 1}/${ttsState.queue.length}] ${q.id} ${q.title}`, "读题中");
+    let ok = await speakChunk(`第${q.id}题。${q.title}`, runId);
+    if (!ok) return;
+
+    // 2. 互动带背停顿 4 秒供回忆
+    if (interactive) {
+      ok = await waitCountdown(4, runId, q);
+      if (!ok) return;
+    }
+
+    // 3. 朗读口诀与核心得分骨架
+    updateAudioUI(`🎧 [${ttsState.index + 1}/${ttsState.queue.length}] ${q.id} 速记口诀与骨架`, "读骨架");
+    ok = await speakChunk(`速记口诀：${q.mnemonic}。核心得分点：${q.skeleton.join("。")}`, runId);
+    if (!ok) return;
+
+    // 4. 朗读简明参考答案
+    updateAudioUI(`🎧 [${ttsState.index + 1}/${ttsState.queue.length}] ${q.id} 考场标准简明答案`, "读答案");
+    ok = await speakChunk(`考场简明答案：${q.answer}`, runId);
+    if (!ok) return;
+
+    ttsState.index++;
+  }
+
+  if (runId === ttsState.runId) {
+    stopTTS();
+    showToast("🎉 本轮语音带背已全部播完！");
+  }
+}
+
+function startTTSQueue(ids, startIndex = 0) {
+  if (!("speechSynthesis" in window)) {
+    showToast("当前浏览器不支持 Web Speech API，请用系统自带浏览器打开");
+    return;
+  }
+  if (!ids.length) {
+    showToast("当前播放列表为空");
+    return;
+  }
+  stopTTS();
+  ttsState.active = true;
+  ttsState.paused = false;
+  ttsState.queue = ids.slice();
+  ttsState.index = startIndex;
+  const runId = ++ttsState.runId;
+  runTTSLoop(runId);
+}
+
+// ===================== GitHub Gist Auto Cloud Sync =====================
+const GIST_FILENAME = "molbio_3day_progress.json";
+let _autoPushTimer = null;
+
+function setTopSyncBadge(text) {
+  const btn = document.getElementById("btnSync");
+  if (btn) btn.textContent = text;
+}
+
+function setCloudStatusBox(msg, type = "") {
+  const box = document.getElementById("cloudStatusBox");
+  if (!box) return;
+  box.textContent = msg;
+  box.className = "cloud-status" + (type ? " " + type : "");
+}
+
+function formatTimeShort(ts) {
+  if (!ts) return "从未";
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, "0");
+  return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function hasAnyLocalProgress() {
+  return QUESTIONS.some(q => state.statuses[q.id] && state.statuses[q.id] !== "todo");
+}
+
+async function ghFetch(url, options = {}) {
+  const token = (state.cloud.token || "").trim();
+  if (!token) throw new Error("请先填写 GitHub Token");
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  if (!res.ok) {
+    let detail = "";
+    try { const j = await res.json(); detail = j.message || ""; } catch (e) {}
+    if (res.status === 401) throw new Error("Token 无效或已过期，请检查是否复制完整");
+    if (res.status === 403) throw new Error("权限不足，请确认勾选了 gist 权限");
+    if (res.status === 404) throw new Error("Gist 不存在或无权访问");
+    throw new Error(`GitHub 请求失败 (${res.status}) ${detail}`);
+  }
+  return res.json();
+}
+
+async function findExistingGist() {
+  if (state.cloud.gistId) {
+    try {
+      const g = await ghFetch(`https://api.github.com/gists/${state.cloud.gistId}`);
+      if (g && g.files && g.files[GIST_FILENAME]) return g;
+    } catch (e) {
+      state.cloud.gistId = "";
+    }
+  }
+  const list = await ghFetch("https://api.github.com/gists?per_page=100");
+  const found = list.find(g => g.files && g.files[GIST_FILENAME]);
+  if (found) {
+    state.cloud.gistId = found.id;
+    return await ghFetch(`https://api.github.com/gists/${found.id}`);
+  }
+  return null;
+}
+
+async function createProgressGist() {
+  const payload = {
+    description: "分子生物学三天通关 - 学习进度自动同步（私有）",
+    public: false,
+    files: {
+      [GIST_FILENAME]: {
+        content: JSON.stringify({ updatedAt: state.updatedAt || Date.now(), statuses: state.statuses }, null, 2)
+      }
+    }
+  };
+  const created = await ghFetch("https://api.github.com/gists", {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+  state.cloud.gistId = created.id;
+  state.cloud.lastSyncAt = Date.now();
+  saveState(false);
+  return created;
+}
+
+async function cloudPush(silent = false) {
+  if (!state.cloud.token) return;
+  setTopSyncBadge("☁️ 同步中...");
+  setCloudStatusBox("正在上传本机进度到 GitHub Gist...", "");
+  try {
+    const existing = await findExistingGist();
+    if (!existing) {
+      await createProgressGist();
+    } else {
+      const now = state.updatedAt || Date.now();
+      state.updatedAt = now;
+      await ghFetch(`https://api.github.com/gists/${state.cloud.gistId}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          files: {
+            [GIST_FILENAME]: {
+              content: JSON.stringify({ updatedAt: now, statuses: state.statuses }, null, 2)
+            }
+          }
+        })
+      });
+      state.cloud.lastSyncAt = Date.now();
+      saveState(false);
+    }
+    setTopSyncBadge("☁️ 已同步");
+    setCloudStatusBox(`✅ 已上传至私有 Gist · 上次同步：${formatTimeShort(state.cloud.lastSyncAt)}`, "ok");
+    if (!silent) showToast("☁️ 进度已上传至 GitHub 云端");
+  } catch (err) {
+    setTopSyncBadge("☁️ 同步失败");
+    setCloudStatusBox("❌ " + err.message, "err");
+    if (!silent) showToast("❌ 上传失败：" + err.message);
+  }
+}
+
+async function cloudPull(silent = false) {
+  if (!state.cloud.token) return;
+  setTopSyncBadge("☁️ 拉取中...");
+  setCloudStatusBox("正在从 GitHub Gist 拉取进度...", "");
+  try {
+    const g = await findExistingGist();
+    if (!g) {
+      setTopSyncBadge("☁️ 云同步");
+      setCloudStatusBox("云端尚无存档，可点击「保存并一键同步」自动创建", "");
+      if (!silent) showToast("云端尚无存档");
+      return;
+    }
+    const content = g.files[GIST_FILENAME].content;
+    const data = JSON.parse(content);
+    if (data && data.statuses) {
+      QUESTIONS.forEach(q => {
+        state.statuses[q.id] = data.statuses[q.id] || "todo";
+      });
+      state.updatedAt = Number(data.updatedAt) || Date.now();
+      state.cloud.lastSyncAt = Date.now();
+      saveState(false);
+      render();
+    }
+    setTopSyncBadge("☁️ 已同步");
+    setCloudStatusBox(`✅ 已从云端恢复 · 上次同步：${formatTimeShort(state.cloud.lastSyncAt)}`, "ok");
+    if (!silent) showToast("☁️ 已从 GitHub 云端拉取最新进度");
+  } catch (err) {
+    setTopSyncBadge("☁️ 同步失败");
+    setCloudStatusBox("❌ " + err.message, "err");
+    if (!silent) showToast("❌ 拉取失败：" + err.message);
+  }
+}
+
+async function cloudSmartSync(silent = false) {
+  if (!state.cloud.token) return;
+  setTopSyncBadge("☁️ 同步中...");
+  setCloudStatusBox("正在连接 GitHub Gist 并比对云端进度...", "");
+  try {
+    const g = await findExistingGist();
+    if (!g) {
+      await createProgressGist();
+      setTopSyncBadge("☁️ 已同步");
+      setCloudStatusBox(`✅ 已自动创建私有 Gist 并上传 · ${formatTimeShort(state.cloud.lastSyncAt)}`, "ok");
+      if (!silent) showToast("🎉 云端存档已创建，换设备贴同一 Token 即可自动同步！");
+      return;
+    }
+    const data = JSON.parse(g.files[GIST_FILENAME].content || "{}");
+    const cloudTs = Number(data.updatedAt) || 0;
+    const localTs = Number(state.updatedAt) || 0;
+
+    if (data.statuses && (!hasAnyLocalProgress() || cloudTs > localTs)) {
+      QUESTIONS.forEach(q => {
+        state.statuses[q.id] = data.statuses[q.id] || "todo";
+      });
+      state.updatedAt = cloudTs || Date.now();
+      state.cloud.lastSyncAt = Date.now();
+      saveState(false);
+      render();
+      setTopSyncBadge("☁️ 已同步");
+      setCloudStatusBox(`✅ 已自动拉取云端较新进度 · ${formatTimeShort(state.cloud.lastSyncAt)}`, "ok");
+      if (!silent) showToast("☁️ 已自动同步云端最新进度！");
+    } else if (localTs > cloudTs) {
+      await cloudPush(silent);
+    } else {
+      state.cloud.lastSyncAt = Date.now();
+      saveState(false);
+      setTopSyncBadge("☁️ 已同步");
+      setCloudStatusBox(`✅ 本机与云端已是最新一致 · ${formatTimeShort(state.cloud.lastSyncAt)}`, "ok");
+      if (!silent) showToast("☁️ 本机与云端已是最新一致");
+    }
+  } catch (err) {
+    setTopSyncBadge("☁️ 同步失败");
+    setCloudStatusBox("❌ " + err.message, "err");
+    if (!silent) showToast("❌ 云同步失败：" + err.message);
+  }
+}
+
+function scheduleAutoCloudPush() {
+  clearTimeout(_autoPushTimer);
+  setTopSyncBadge("☁️ 待同步...");
+  _autoPushTimer = setTimeout(() => {
+    cloudPush(true);
+  }, 1200);
+}
+
+// ===================== Cross-Device Progress Sync Code =====================
+const ST_TO_NUM = { todo: 0, fuzzy: 1, mastered: 2 };
+const NUM_TO_ST = ["todo", "fuzzy", "mastered"];
+
+function encodeSyncCode() {
+  // Pack 37 trits into 4 chunks of up to 10 trits (3^10 = 59049 < 36^4)
+  const trits = QUESTIONS.map(q => ST_TO_NUM[state.statuses[q.id] || "todo"] || 0);
+  const chunks = [];
+  let sum = 0;
+  for (let i = 0; i < trits.length; i += 10) {
+    let val = 0;
+    for (let j = 0; j < 10 && i + j < trits.length; j++) {
+      val = val * 3 + trits[i + j];
+      sum += trits[i + j] * (i + j + 1);
+    }
+    chunks.push(val.toString(36).padStart(4, "0"));
+  }
+  const chk = (sum % 36).toString(36);
+  return `MB1-${chunks.join("-")}-${chk}`.toUpperCase();
+}
+
+function decodeSyncCode(code) {
+  const clean = String(code || "").trim().toUpperCase();
+  const parts = clean.split("-");
+  if (parts.length !== 6 || parts[0] !== "MB1") return null;
+  const chunkStrs = parts.slice(1, 5);
+  const chk = parts[5];
+  const trits = [];
+  for (let c = 0; c < chunkStrs.length; c++) {
+    let val = parseInt(chunkStrs[c], 36);
+    if (isNaN(val) || val < 0) return null;
+    const len = Math.min(10, QUESTIONS.length - c * 10);
+    const local = new Array(len).fill(0);
+    for (let j = len - 1; j >= 0; j--) {
+      local[j] = val % 3;
+      val = Math.floor(val / 3);
+    }
+    if (val !== 0) return null;
+    trits.push(...local);
+  }
+  let sum = 0;
+  trits.forEach((t, idx) => sum += t * (idx + 1));
+  if ((sum % 36).toString(36).toUpperCase() !== chk) return null;
+  const res = {};
+  QUESTIONS.forEach((q, idx) => { res[q.id] = NUM_TO_ST[trits[idx]] || "todo"; });
+  return res;
+}
+
+// ===================== Event Binding =====================
+function bindEvents() {
+  // Day tabs
+  document.getElementById("dayTabs").addEventListener("click", e => {
+    const btn = e.target.closest(".day-tab");
+    if (!btn) return;
+    state.day = btn.dataset.day;
+    if (state.mode === "exam") state.mode = "study";
+    saveState();
+    render();
+  });
+
+  // Mode bar
+  document.getElementById("modeBar").addEventListener("click", e => {
+    const btn = e.target.closest(".mode-btn");
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    render();
+  });
+
+  // Search & filters
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.search = e.target.value;
+    render();
+  });
+  document.getElementById("chapterSelect").addEventListener("change", e => {
+    state.chapter = e.target.value;
+    render();
+  });
+  document.getElementById("starSelect").addEventListener("change", e => {
+    state.star = e.target.value;
+    render();
+  });
+  document.getElementById("statusFilterChips").addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    state.statusFilter = chip.dataset.st;
+    document.querySelectorAll("#statusFilterChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+    render();
+  });
+
+  // Podcast launch buttons
+  document.getElementById("btnPodcastCurrent").addEventListener("click", () => {
+    const ids = getFilteredQuestions().map(q => q.id);
+    if (!ids.length) return showToast("当前列表没有题目可连播");
+    startTTSQueue(ids, 0);
+  });
+  document.getElementById("btnPodcastWeak").addEventListener("click", () => {
+    const weak = QUESTIONS.filter(q => state.statuses[q.id] === "fuzzy").map(q => q.id);
+    if (weak.length) {
+      startTTSQueue(weak, 0);
+    } else {
+      const todo = QUESTIONS.filter(q => state.statuses[q.id] !== "mastered").map(q => q.id);
+      if (!todo.length) return showToast("太强了！所有题目均已掌握 🎉");
+      showToast("暂无「模糊」题，自动连播未掌握题目");
+      startTTSQueue(todo, 0);
+    }
+  });
+
+  // Question list delegated interactions
+  document.getElementById("qList").addEventListener("click", e => {
+    const stBtn = e.target.closest("[data-set-st]");
+    if (stBtn) {
+      const qid = stBtn.dataset.qid;
+      state.statuses[qid] = stBtn.dataset.setSt;
+      saveState(true);
+      render();
+      return;
+    }
+
+    const speakBtn = e.target.closest("[data-speak-one]");
+    if (speakBtn) {
+      const qid = speakBtn.dataset.speakOne;
+      document.getElementById("audioModeSelect").value = "interactive";
+      startTTSQueue([qid], 0);
+      return;
+    }
+
+    const recallBtn = e.target.closest("[data-recall-id]");
+    if (recallBtn) {
+      const qid = recallBtn.dataset.recallId;
+      const step = Number(recallBtn.dataset.step);
+      state.recallStage[qid] = step === 0 ? 0 : Math.max(state.recallStage[qid] || 0, step);
+      render();
+      return;
+    }
+
+    const clozeAll = e.target.closest("[data-cloze-all]");
+    if (clozeAll) {
+      const card = clozeAll.closest(".q-card");
+      const action = clozeAll.dataset.clozeAll;
+      card.querySelectorAll(".kw").forEach(el => {
+        if (action === "reveal") {
+          el.classList.remove("masked");
+          el.classList.add("revealed");
+        } else {
+          el.classList.add("masked");
+          el.classList.remove("revealed");
+        }
+      });
+      return;
+    }
+
+    const kwEl = e.target.closest(".kw");
+    if (kwEl) {
+      if (kwEl.classList.contains("masked")) {
+        kwEl.classList.remove("masked");
+        kwEl.classList.add("revealed");
+      } else {
+        kwEl.classList.add("masked");
+        kwEl.classList.remove("revealed");
+      }
+    }
+  });
+
+  // Exam delegated interactions
+  const examEl = document.getElementById("examContainer");
+  examEl.addEventListener("click", e => {
+    if (e.target.id === "btnRedrawExam") {
+      generateExamPaper();
+      renderExamMode();
+      showToast("🎲 已重新按章节权重抽取 10 道模拟考题");
+      return;
+    }
+    if (e.target.id === "btnSubmitExam") {
+      let weakCnt = 0;
+      state.examPaper.forEach(item => {
+        const sc = calcExamItemScore(item);
+        if (sc < 10) {
+          state.statuses[item.id] = "fuzzy";
+          weakCnt++;
+        } else {
+          state.statuses[item.id] = "mastered";
+        }
+      });
+      state.examSubmitted = true;
+      saveState(true);
+      updateProgress();
+      renderExamMode();
+      showToast(`✅ 批改完成！${weakCnt} 道未满分题已加入薄弱题`);
+      return;
+    }
+    const tog = e.target.closest("[data-exam-toggle]");
+    if (tog) {
+      const idx = Number(tog.dataset.examToggle);
+      state.examPaper[idx].showKey = !state.examPaper[idx].showKey;
+      renderExamMode();
+    }
+  });
+  examEl.addEventListener("change", e => {
+    if (e.target.matches("[data-exam-idx]")) {
+      const idx = Number(e.target.dataset.examIdx);
+      const pIdx = Number(e.target.dataset.ptIdx);
+      state.examPaper[idx].checks[pIdx] = e.target.checked;
+      renderExamMode();
+    }
+  });
+  examEl.addEventListener("input", e => {
+    if (e.target.matches("[data-exam-note]")) {
+      const idx = Number(e.target.dataset.examNote);
+      state.examPaper[idx].note = e.target.value;
+    }
+  });
+
+  // Audio bar controls
+  document.getElementById("btnAudioPlay").addEventListener("click", () => {
+    if (!ttsState.active) {
+      const ids = getFilteredQuestions().map(q => q.id);
+      startTTSQueue(ids, 0);
+      return;
+    }
+    if (ttsState.paused) {
+      ttsState.paused = false;
+      if ("speechSynthesis" in window) window.speechSynthesis.resume();
+      updateAudioUI(document.getElementById("audioNow").textContent, "播放中");
+    } else {
+      ttsState.paused = true;
+      if ("speechSynthesis" in window) window.speechSynthesis.pause();
+      updateAudioUI(document.getElementById("audioNow").textContent, "已暂停");
+    }
+  });
+  document.getElementById("btnAudioStop").addEventListener("click", stopTTS);
+  document.getElementById("btnAudioPrev").addEventListener("click", () => {
+    if (!ttsState.queue.length) return;
+    const prevIdx = Math.max(0, ttsState.index - 1);
+    startTTSQueue(ttsState.queue, prevIdx);
+  });
+  document.getElementById("btnAudioNext").addEventListener("click", () => {
+    if (!ttsState.queue.length) return;
+    const nextIdx = Math.min(ttsState.queue.length - 1, ttsState.index + 1);
+    startTTSQueue(ttsState.queue, nextIdx);
+  });
+
+  // Theme & Sync Modal
+  document.getElementById("btnTheme").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveState();
+  });
+  document.getElementById("btnSync").addEventListener("click", () => {
+    document.getElementById("syncExportBox").value = encodeSyncCode();
+    document.getElementById("syncImportBox").value = "";
+    document.getElementById("ghTokenInput").value = state.cloud.token || "";
+    document.getElementById("ghAutoSyncCheck").checked = state.cloud.autoSync !== false;
+    if (state.cloud.token) {
+      setCloudStatusBox(`✅ 已配置云同步 · 上次同步：${formatTimeShort(state.cloud.lastSyncAt)}`, "ok");
+    } else {
+      setCloudStatusBox("未连接云端 · 填入 GitHub Token 后点击「保存并一键同步」", "");
+    }
+    document.getElementById("syncModal").classList.remove("hidden");
+  });
+  document.getElementById("btnCloudSmart").addEventListener("click", () => {
+    const token = document.getElementById("ghTokenInput").value.trim();
+    if (!token) return showToast("请先粘贴 GitHub Token");
+    state.cloud.token = token;
+    state.cloud.autoSync = document.getElementById("ghAutoSyncCheck").checked;
+    saveState(false);
+    cloudSmartSync(false);
+  });
+  document.getElementById("btnCloudPush").addEventListener("click", () => {
+    const token = document.getElementById("ghTokenInput").value.trim();
+    if (!token) return showToast("请先粘贴 GitHub Token");
+    state.cloud.token = token;
+    state.cloud.autoSync = document.getElementById("ghAutoSyncCheck").checked;
+    saveState(false);
+    cloudPush(false);
+  });
+  document.getElementById("btnCloudPull").addEventListener("click", () => {
+    const token = document.getElementById("ghTokenInput").value.trim();
+    if (!token) return showToast("请先粘贴 GitHub Token");
+    state.cloud.token = token;
+    state.cloud.autoSync = document.getElementById("ghAutoSyncCheck").checked;
+    saveState(false);
+    cloudPull(false);
+  });
+  document.getElementById("btnCopyMagicLink").addEventListener("click", async () => {
+    const token = (document.getElementById("ghTokenInput").value || state.cloud.token || "").trim();
+    if (!token) return showToast("请先填入 Token 并连接云同步");
+    if (location.protocol === "file:") {
+      showToast("⚠️ 本地文件无法生成手机链接，请先传到 GitHub Pages 后再复制");
+      return;
+    }
+    const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ t: token, g: state.cloud.gistId || "" }))));
+    const url = `${location.origin}${location.pathname}#sync=${encodeURIComponent(payload)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("🔗 已复制手机一键同步链接！发到微信点开即可自动绑定");
+    } catch (err) {
+      prompt("复制下方链接发到微信，手机点开即可自动绑定：", url);
+    }
+  });
+  document.getElementById("ghAutoSyncCheck").addEventListener("change", e => {
+    state.cloud.autoSync = e.target.checked;
+    saveState(false);
+  });
+  document.getElementById("btnClearCloud").addEventListener("click", () => {
+    state.cloud = { token: "", gistId: "", autoSync: true, lastSyncAt: 0 };
+    document.getElementById("ghTokenInput").value = "";
+    saveState(false);
+    setTopSyncBadge("☁️ 云同步");
+    setCloudStatusBox("已清除本机云同步 Token（不影响已保存的本地和云端进度）", "");
+    showToast("🔌 已退出本机云同步");
+  });
+  document.getElementById("btnCloseSync").addEventListener("click", () => {
+    document.getElementById("syncModal").classList.add("hidden");
+  });
+  document.getElementById("syncModal").addEventListener("click", e => {
+    if (e.target.id === "syncModal") document.getElementById("syncModal").classList.add("hidden");
+  });
+  document.getElementById("btnCopySync").addEventListener("click", async () => {
+    const val = document.getElementById("syncExportBox").value;
+    try {
+      await navigator.clipboard.writeText(val);
+      showToast("📋 已复制同步码：" + val);
+    } catch (err) {
+      document.getElementById("syncExportBox").select();
+      document.execCommand("copy");
+      showToast("📋 已复制同步码");
+    }
+  });
+  document.getElementById("btnApplySync").addEventListener("click", () => {
+    const code = document.getElementById("syncImportBox").value;
+    const decoded = decodeSyncCode(code);
+    if (!decoded) {
+      showToast("❌ 同步码格式有误或校验失败，请检查是否复制完整");
+      return;
+    }
+    state.statuses = decoded;
+    saveState(true);
+    render();
+    document.getElementById("syncModal").classList.add("hidden");
+    showToast("✅ 进度已成功导入并恢复！");
+  });
+  document.getElementById("btnResetProgress").addEventListener("click", () => {
+    if (!confirm("确定要清空本机所有学习进度吗？")) return;
+    QUESTIONS.forEach(q => state.statuses[q.id] = "todo");
+    saveState(true);
+    render();
+    document.getElementById("syncModal").classList.add("hidden");
+    showToast("🗑 已重置本机进度");
+  });
+}
+
+// ===================== Init =====================
+loadState();
+initChapterOptions();
+bindEvents();
+
+// Support #sync=... one-click mobile binding link
+(function handleMagicSyncLink() {
+  try {
+    const hash = location.hash || "";
+    if (!hash.startsWith("#sync=")) return;
+    const raw = decodeURIComponent(hash.slice(6));
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (parsed && parsed.t) {
+      state.cloud.token = parsed.t;
+      if (parsed.g) state.cloud.gistId = parsed.g;
+      state.cloud.autoSync = true;
+      saveState(false);
+      history.replaceState(null, "", location.pathname + location.search);
+      showToast("🔗 已自动绑定云同步，正在拉取最新进度...");
+    }
+  } catch (e) {}
+})();
+
+render();
+if (state.cloud.token) {
+  setTopSyncBadge("☁️ 已配置");
+  if (state.cloud.autoSync) {
+    cloudSmartSync(true);
+  }
+}
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+</body>
+</html>
