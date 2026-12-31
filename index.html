@@ -754,32 +754,32 @@ body {
   resize: vertical;
 }
 
-/* Floating Audio Player Bar */
+/* Floating Audio Player Bar & Episode Drawer */
 .audio-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
-  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.12);
+  padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
 }
 .audio-inner {
   max-width: 960px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .audio-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .audio-now {
   font-size: 12.5px;
@@ -788,58 +788,203 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
 }
-.audio-stage {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 99px;
+.audio-drawer-btn {
+  border: 1px solid var(--border);
   background: var(--primary-soft);
   color: var(--primary);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
   flex-shrink: 0;
+}
+.audio-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.audio-time {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  min-width: 38px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.audio-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--primary) var(--seek-pct, 0%), var(--surface-3) var(--seek-pct, 0%));
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+}
+.audio-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  cursor: grab;
+}
+.audio-seek::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  cursor: grab;
 }
 .audio-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
 }
 .audio-btns {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .a-btn {
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
   border-radius: 10px;
-  height: 36px;
-  padding: 0 11px;
-  font-size: 12.5px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
 }
+.a-btn:active { transform: scale(0.95); }
 .a-btn.play-main {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
-  padding: 0 15px;
+  padding: 0 14px;
 }
 [data-theme="dark"] .a-btn.play-main { color: #062825; }
 .a-select {
-  height: 36px;
+  height: 34px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
   border-radius: 10px;
   padding: 0 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  cursor: pointer;
+}
+.podcast-drawer {
+  max-width: 960px;
+  margin: 0 auto 8px auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 52vh;
+}
+.podcast-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.podcast-ep-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.podcast-ep-tab {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.podcast-ep-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .podcast-ep-tab.active { color: #062825; }
+.podcast-ch-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.podcast-ch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+.podcast-ch-item:hover { background: var(--surface-2); }
+.podcast-ch-item.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+.podcast-ch-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.podcast-ch-time {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  flex-shrink: 0;
 }
 
 /* Modal */
@@ -1046,7 +1191,7 @@ body {
 /* Mobile Portrait Optimization (360px - 430px & <= 640px) */
 @media (max-width: 640px) {
   body {
-    padding-bottom: 116px;
+    padding-bottom: 146px;
     line-height: 1.6;
   }
   .topbar-inner {
@@ -1208,39 +1353,34 @@ body {
     word-break: break-word;
   }
   .audio-bar {
-    padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 10px calc(8px + env(safe-area-inset-bottom, 0px));
   }
   .audio-inner {
-    gap: 6px;
+    gap: 5px;
   }
   .audio-now {
     font-size: 11.5px;
   }
-  .audio-stage {
-    font-size: 10.5px;
-    padding: 2px 6px;
-  }
   .audio-controls {
-    gap: 5px;
+    gap: 4px;
   }
   .audio-btns {
     gap: 4px;
   }
   .a-btn {
-    height: 32px;
-    padding: 0 9px;
+    height: 31px;
+    padding: 0 7px;
     font-size: 11.5px;
     border-radius: 8px;
   }
   .a-btn.play-main {
-    padding: 0 12px;
+    padding: 0 11px;
   }
   .a-select {
-    height: 32px;
+    height: 31px;
     font-size: 11.5px;
-    padding: 0 6px;
+    padding: 0 5px;
     border-radius: 8px;
-    max-width: 128px;
   }
 }
 </style>
@@ -1330,8 +1470,8 @@ body {
       </div>
       <div class="chip-group">
         <button class="mini-btn" id="btnToggleAllPlain" title="切换所有题目的大白话默认展开/收起">💡 展开大白话</button>
-        <button class="mini-btn primary" id="btnPodcastCurrent">🎧 连播当前列表</button>
-        <button class="mini-btn" id="btnPodcastWeak">🔥 连播薄弱题</button>
+        <button class="mini-btn primary" id="btnPodcastCurrent">🎧 播客选集</button>
+        <button class="mini-btn" id="btnPodcastWeak">🔥 听薄弱题</button>
       </div>
     </div>
   </section>
@@ -1343,31 +1483,42 @@ body {
   <section id="qList" class="q-list"></section>
 </main>
 
-<!-- Floating Audio Bar -->
+<!-- Floating Neural-Voice Podcast Player -->
 <div class="audio-bar" id="audioBar">
+  <audio id="podcastAudio" preload="metadata" playsinline></audio>
+  <div class="podcast-drawer hidden" id="podcastDrawer">
+    <div class="podcast-drawer-head">
+      <span>🎙️ 双人神经语音播客 · 点击题目精准跳转</span>
+      <button class="mini-btn" id="btnCloseDrawer" type="button">✕ 收起</button>
+    </div>
+    <div class="podcast-ep-tabs" id="podcastEpTabs"></div>
+    <div class="podcast-ch-list" id="podcastChList"></div>
+  </div>
   <div class="audio-inner">
     <div class="audio-top">
-      <div class="audio-now" id="audioNow">🎧 语音带背就绪 · 点击任意题目「互动带背」或下方「播客连播」</div>
-      <span class="audio-stage" id="audioStage">待机</span>
+      <div class="audio-now" id="audioNow" title="点击展开播客选集与题目时间轴">🎧 双人自然人声播客 · 点击「播客选集」或单题「听精讲」</div>
+      <button class="audio-drawer-btn" id="btnPodcastDrawer" type="button">📑 选集/章节</button>
+    </div>
+    <div class="audio-seek-row">
+      <span class="audio-time" id="audioCurTime">00:00</span>
+      <input type="range" class="audio-seek" id="audioSeek" min="0" max="100" step="0.1" value="0" aria-label="播客播放进度条">
+      <span class="audio-time" id="audioDurTime">00:00</span>
     </div>
     <div class="audio-controls">
       <div class="audio-btns">
-        <button class="a-btn" id="btnAudioPrev" title="上一题">⏮</button>
-        <button class="a-btn play-main" id="btnAudioPlay">▶ 连播</button>
-        <button class="a-btn" id="btnAudioStop" title="停止">⏹</button>
-        <button class="a-btn" id="btnAudioNext" title="下一题">⏭</button>
+        <button class="a-btn" id="btnSeekBack15" type="button" title="后退 15 秒">-15s</button>
+        <button class="a-btn" id="btnSeekBack5" type="button" title="后退 5 秒">-5s</button>
+        <button class="a-btn play-main" id="btnAudioPlay" type="button">▶ 播放</button>
+        <button class="a-btn" id="btnSeekFwd5" type="button" title="前进 5 秒">+5s</button>
+        <button class="a-btn" id="btnSeekFwd15" type="button" title="前进 15 秒">+15s</button>
       </div>
       <div class="audio-btns">
-        <select class="a-select" id="audioModeSelect" title="朗读模式">
-          <option value="interactive">互动带背(停顿4s)</option>
-          <option value="smooth">流畅连播</option>
-        </select>
-        <select class="a-select" id="audioRateSelect" title="语速">
-          <option value="0.8">0.8x</option>
-          <option value="1.0" selected>1.0x</option>
-          <option value="1.15">1.15x</option>
-          <option value="1.3">1.3x</option>
+        <select class="a-select" id="audioRateSelect" title="播放倍速">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
           <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
         </select>
       </div>
     </div>
@@ -2762,7 +2913,7 @@ function renderSvgLayer(q) {
 function renderQuestionCard(q) {
   const st = state.statuses[q.id] || "todo";
   const hasSvg = Boolean(SVG_DIAGRAMS[q.id]);
-  const isSpeaking = ttsState.active && ttsState.currentId === q.id;
+  const isSpeaking = podcastState.playing && podcastState.currentQid === q.id;
   const stage = state.recallStage[q.id] || 0;
 
   let bodyHtml = "";
@@ -2852,7 +3003,7 @@ function renderQuestionCard(q) {
           <button class="st-btn ${st === "mastered" ? "active-mastered" : ""}" data-set-st="mastered" data-qid="${q.id}">已掌握</button>
         </div>
         <div class="card-tools">
-          <button class="mini-btn primary" data-speak-one="${q.id}">🔊 互动带背</button>
+          <button class="mini-btn primary" data-speak-one="${q.id}">🔊 听本题精讲</button>
         </div>
       </div>
       ${bodyHtml}
@@ -2999,170 +3150,470 @@ function render() {
   container.innerHTML = list.map(renderQuestionCard).join("");
 }
 
-// ===================== Web Speech API Voice Engine =====================
-const ttsState = {
-  active: false,
-  paused: false,
-  queue: [], // array of question IDs
-  index: 0,
-  currentId: null,
-  runId: 0,
-  timer: null
+// ===================== HTML5 Neural-Voice Podcast Engine =====================
+const PODCAST_STORAGE_KEY = "molbio_podcast_state_v1";
+const PODCAST_EPISODES = [
+  {
+    id: "ep1",
+    file: "audio/ep1_clone_enzymes.mp3",
+    title: "第1期 · 绪论与工具酶",
+    sub: "Q01–Q09（9题）",
+    duration: 1365.94,
+    chapters: [
+      { id: "Q01", title: "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？", start: 11.76, end: 153.46 },
+      { id: "Q02", title: "试述 DNA 分子的结构及其生物学意义。", start: 154.18, end: 307.09 },
+      { id: "Q03", title: "何谓基因工程的四大里程碑和三大技术发明？", start: 307.81, end: 463.84 },
+      { id: "Q04", title: "什么是基因？何谓基因的新概念？其主要功能是什么？", start: 464.56, end: 623.8 },
+      { id: "Q05", title: "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。", start: 624.52, end: 780.74 },
+      { id: "Q06", title: "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？", start: 781.46, end: 924.35 },
+      { id: "Q07", title: "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？", start: 925.07, end: 1063.75 },
+      { id: "Q08", title: "简述分子克隆中平末端 DNA 片段连接的三种改进方法。", start: 1064.47, end: 1204.66 },
+      { id: "Q09", title: "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。", start: 1205.38, end: 1365.22 }
+    ]
+  },
+  {
+    id: "ep2",
+    file: "audio/ep2_vectors_library.mp3",
+    title: "第2期 · 克隆载体与文库",
+    sub: "Q10–Q18（9题）",
+    duration: 1505.96,
+    chapters: [
+      { id: "Q10", title: "什么是载体？优良载体应具备哪 6 个共同特征？", start: 11.81, end: 165.96 },
+      { id: "Q11", title: "什么是质粒？简述质粒的 5 个基本生物学特性。", start: 166.68, end: 314.2 },
+      { id: "Q12", title: "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。", start: 314.92, end: 491.18 },
+      { id: "Q13", title: "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？", start: 491.9, end: 634.78 },
+      { id: "Q14", title: "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）", start: 635.5, end: 785.34 },
+      { id: "Q15", title: "简述获取目的基因的四种常见方法。", start: 786.06, end: 923.17 },
+      { id: "Q16", title: "试述基因组 DNA 文库的构建步骤。", start: 923.89, end: 1094.89 },
+      { id: "Q17", title: "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。", start: 1095.61, end: 1331.14 },
+      { id: "Q18", title: "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。", start: 1331.86, end: 1505.24 }
+    ]
+  },
+  {
+    id: "ep3",
+    file: "audio/ep3_pcr_hybrid.mp3",
+    title: "第3期 · PCR与核酸杂交",
+    sub: "Q19–Q24（6题）",
+    duration: 1050.69,
+    chapters: [
+      { id: "Q19", title: "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。", start: 12.27, end: 195.19 },
+      { id: "Q20", title: "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。", start: 195.91, end: 347.03 },
+      { id: "Q21", title: "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。", start: 347.75, end: 519.63 },
+      { id: "Q22", title: "举例说明 PCR 技术在医学或科研中的具体应用。", start: 520.35, end: 674.97 },
+      { id: "Q23", title: "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？", start: 675.69, end: 854.99 },
+      { id: "Q24", title: "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。", start: 855.71, end: 1049.97 }
+    ]
+  },
+  {
+    id: "ep4",
+    file: "audio/ep4_mutation_ethics.mp3",
+    title: "第4期 · 突变/转基因/伦理",
+    sub: "Q25–Q31（7题）",
+    duration: 1231.56,
+    chapters: [
+      { id: "Q25", title: "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？", start: 12.12, end: 169.39 },
+      { id: "Q26", title: "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。", start: 170.11, end: 302.6 },
+      { id: "Q27", title: "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。", start: 303.32, end: 465.7 },
+      { id: "Q28", title: "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。", start: 466.42, end: 658.85 },
+      { id: "Q29", title: "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。", start: 659.57, end: 844.38 },
+      { id: "Q30", title: "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。", start: 845.1, end: 1030.34 },
+      { id: "Q31", title: "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。", start: 1031.06, end: 1230.84 }
+    ]
+  },
+  {
+    id: "ep5",
+    file: "audio/ep5_supplement.mp3",
+    title: "第5期 · 补充高频考点",
+    sub: "S01–S06（6题）",
+    duration: 775.71,
+    chapters: [
+      { id: "S01", title: "基因工程常用的载体有哪些种类？", start: 11.88, end: 158.9 },
+      { id: "S02", title: "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？", start: 159.62, end: 297.46 },
+      { id: "S03", title: "如何实现目的基因的定向克隆？", start: 298.18, end: 410.19 },
+      { id: "S04", title: "分子克隆技术中常用的表达系统有哪几种？其特点如何？", start: 410.91, end: 545.04 },
+      { id: "S05", title: "列举三种常用的噬菌体载体，并简述其特点。", start: 545.76, end: 658.38 },
+      { id: "S06", title: "举例说明分子克隆技术在某一领域（如医学）的应用。", start: 659.1, end: 774.99 }
+    ]
+  }
+];
+
+const podcastState = {
+  epId: "ep1",
+  drawerEpId: "ep1",
+  positions: {},
+  rate: 1.0,
+  playing: false,
+  currentQid: null,
+  isSeeking: false,
+  seekLockUntil: 0,
+  pendingSeek: null,
+  lastSavedAt: 0
 };
 
-function sanitizeForSpeech(str) {
-  return String(str)
-    .replace(/\[\[|\]\]|\*\*/g, "")
-    .replace(/5'→3'/g, "5撇到3撇")
-    .replace(/3'→5'/g, "3撇到5撇")
-    .replace(/5'-P/g, "5撇磷酸基团")
-    .replace(/3'-OH/g, "3撇羟基")
-    .replace(/5'-OH/g, "5撇羟基")
-    .replace(/CaCl₂|CaCl2/g, "氯化钙")
-    .replace(/Mg²⁺|Mg2\+/g, "镁离子")
-    .replace(/NAD\+/g, "N A D 正离子")
-    .replace(/2ⁿ|2\^n/g, "2的n次方")
-    .replace(/10⁻⁹~10⁻¹⁰/g, "10的负9次方到负10次方")
-    .replace(/10⁴~10⁵/g, "1万到10万")
-    .replace(/A=T、G≡C/g, "A配T，G配C")
-    .replace(/→/g, "，接着")
-    .replace(/[#*_`]/g, "")
-    .replace(/\n+/g, "。");
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
 
-function updateAudioUI(nowText, stageText) {
-  document.getElementById("audioNow").textContent = nowText;
-  document.getElementById("audioStage").textContent = stageText;
-  const playBtn = document.getElementById("btnAudioPlay");
-  if (!ttsState.active) {
-    playBtn.textContent = "▶ 连播";
-  } else if (ttsState.paused) {
-    playBtn.textContent = "▶ 继续";
-  } else {
-    playBtn.textContent = "⏸ 暂停";
+function getEpisodeById(epId) {
+  return PODCAST_EPISODES.find(e => e.id === epId) || PODCAST_EPISODES[0];
+}
+
+function findChapterForQid(qid) {
+  for (const ep of PODCAST_EPISODES) {
+    const ch = ep.chapters.find(c => c.id === qid);
+    if (ch) return { ep, ch };
   }
+  return null;
 }
 
-function highlightSpeakingCard(qid) {
+function getChapterAtTime(ep, sec) {
+  if (!ep) return null;
+  for (let i = ep.chapters.length - 1; i >= 0; i--) {
+    if (sec >= ep.chapters[i].start - 0.3) return ep.chapters[i];
+  }
+  return null;
+}
+
+function loadPodcastState() {
+  try {
+    const raw = localStorage.getItem(PODCAST_STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.epId && PODCAST_EPISODES.some(e => e.id === saved.epId)) {
+        podcastState.epId = saved.epId;
+        podcastState.drawerEpId = saved.epId;
+      }
+      if (saved.positions && typeof saved.positions === "object") {
+        podcastState.positions = saved.positions;
+      }
+      if (saved.rate && Number(saved.rate) >= 0.5 && Number(saved.rate) <= 2.5) {
+        podcastState.rate = Number(saved.rate);
+      }
+    }
+  } catch (e) {}
+}
+
+function savePodcastState(force = false) {
+  const now = Date.now();
+  if (!force && now - podcastState.lastSavedAt < 1500) return;
+  podcastState.lastSavedAt = now;
+  try {
+    localStorage.setItem(PODCAST_STORAGE_KEY, JSON.stringify({
+      epId: podcastState.epId,
+      positions: podcastState.positions,
+      rate: podcastState.rate
+    }));
+  } catch (e) {}
+}
+
+function highlightSpeakingCard(qid, scrollIntoView = false) {
   document.querySelectorAll(".q-card.speaking").forEach(el => el.classList.remove("speaking"));
   if (!qid) return;
   const card = document.getElementById("card-" + qid);
   if (card) {
     card.classList.add("speaking");
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
 
-function stopTTS() {
-  ttsState.runId++;
-  ttsState.active = false;
-  ttsState.paused = false;
-  ttsState.currentId = null;
-  clearInterval(ttsState.timer);
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-  highlightSpeakingCard(null);
-  updateAudioUI("🎧 语音带背已停止 · 随时点击任意题「互动带背」或「连播」", "待机");
+function updateSeekSliderUI(curSec, durSec) {
+  const seekEl = document.getElementById("audioSeek");
+  const dur = Math.max(0.1, Number(durSec) || 0.1);
+  const cur = Math.max(0, Math.min(dur, Number(curSec) || 0));
+  seekEl.max = String(dur.toFixed(1));
+  seekEl.value = String(cur.toFixed(1));
+  const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+  seekEl.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
+  document.getElementById("audioCurTime").textContent = formatClock(cur);
+  document.getElementById("audioDurTime").textContent = formatClock(dur);
 }
 
-function speakChunk(text, runId) {
-  return new Promise(resolve => {
-    if (runId !== ttsState.runId) return resolve(false);
-    if (!("speechSynthesis" in window)) {
-      showToast("当前浏览器不支持原生语音朗读，请改用 Chrome / Safari / Edge");
-      return resolve(false);
+function updatePodcastNowLabel(ep, sec) {
+  const ch = getChapterAtTime(ep, sec);
+  const el = document.getElementById("audioNow");
+  const playBtn = document.getElementById("btnAudioPlay");
+  if (ch) {
+    el.textContent = `🎧 ${ep.title.split(" · ")[0]} · ${ch.id} ${ch.title}`;
+    if (podcastState.currentQid !== ch.id) {
+      podcastState.currentQid = ch.id;
+      highlightSpeakingCard(podcastState.playing ? ch.id : null, false);
+      renderPodcastChapterList();
     }
-    const utter = new SpeechSynthesisUtterance(sanitizeForSpeech(text));
-    utter.lang = "zh-CN";
-    utter.rate = Number(document.getElementById("audioRateSelect").value) || 1.0;
-    const voices = window.speechSynthesis.getVoices();
-    const zhVoice = voices.find(v => /zh|cmn/i.test(v.lang));
-    if (zhVoice) utter.voice = zhVoice;
-    utter.onend = () => resolve(runId === ttsState.runId);
-    utter.onerror = () => resolve(false);
-    window.speechSynthesis.speak(utter);
-  });
-}
-
-function waitCountdown(seconds, runId, q) {
-  return new Promise(resolve => {
-    let left = seconds;
-    updateAudioUI(`🎧 ${q.id} · 请在脑海中回忆得分小标题...`, `回忆 ${left}s`);
-    clearInterval(ttsState.timer);
-    ttsState.timer = setInterval(() => {
-      if (runId !== ttsState.runId) {
-        clearInterval(ttsState.timer);
-        return resolve(false);
-      }
-      if (ttsState.paused) return;
-      left--;
-      if (left <= 0) {
-        clearInterval(ttsState.timer);
-        resolve(true);
-      } else {
-        updateAudioUI(`🎧 ${q.id} · 请在脑海中回忆得分小标题...`, `回忆 ${left}s`);
-      }
-    }, 1000);
-  });
-}
-
-async function runTTSLoop(runId) {
-  const interactive = document.getElementById("audioModeSelect").value === "interactive";
-  while (ttsState.index < ttsState.queue.length && runId === ttsState.runId) {
-    const qid = ttsState.queue[ttsState.index];
-    const q = QUESTIONS.find(x => x.id === qid);
-    if (!q) { ttsState.index++; continue; }
-
-    ttsState.currentId = qid;
-    highlightSpeakingCard(qid);
-
-    // 1. 朗读题目
-    updateAudioUI(`🎧 [${ttsState.index + 1}/${ttsState.queue.length}] ${q.id} ${q.title}`, "读题中");
-    let ok = await speakChunk(`第${q.id}题。${q.title}`, runId);
-    if (!ok) return;
-
-    // 2. 互动带背停顿 4 秒供回忆
-    if (interactive) {
-      ok = await waitCountdown(4, runId, q);
-      if (!ok) return;
+  } else {
+    el.textContent = `🎧 ${ep.title} · 开场导学`;
+    if (podcastState.currentQid !== null) {
+      podcastState.currentQid = null;
+      highlightSpeakingCard(null, false);
+      renderPodcastChapterList();
     }
+  }
+  playBtn.textContent = podcastState.playing ? "⏸ 暂停" : "▶ 播放";
+}
 
-    // 3. 朗读口诀与核心得分骨架
-    updateAudioUI(`🎧 [${ttsState.index + 1}/${ttsState.queue.length}] ${q.id} 速记口诀与骨架`, "读骨架");
-    ok = await speakChunk(`速记口诀：${q.mnemonic}。核心得分点：${q.skeleton.join("。")}`, runId);
-    if (!ok) return;
+function renderPodcastDrawer() {
+  const epTabs = document.getElementById("podcastEpTabs");
+  epTabs.innerHTML = PODCAST_EPISODES.map(ep => `
+    <button class="podcast-ep-tab ${ep.id === podcastState.drawerEpId ? "active" : ""}" type="button" data-ep-tab="${ep.id}">
+      ${escapeHtml(ep.title)} (${formatClock(ep.duration)})
+    </button>
+  `).join("");
+  renderPodcastChapterList();
+}
 
-    // 4. 朗读简明参考答案
-    updateAudioUI(`🎧 [${ttsState.index + 1}/${ttsState.queue.length}] ${q.id} 考场标准简明答案`, "读答案");
-    ok = await speakChunk(`考场简明答案：${q.answer}`, runId);
-    if (!ok) return;
+function renderPodcastChapterList() {
+  const listEl = document.getElementById("podcastChList");
+  if (!listEl) return;
+  const ep = getEpisodeById(podcastState.drawerEpId);
+  listEl.innerHTML = ep.chapters.map(ch => {
+    const isActive = podcastState.epId === ep.id && podcastState.currentQid === ch.id;
+    return `
+      <button class="podcast-ch-item ${isActive ? "active" : ""}" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.start}" data-jump-qid="${ch.id}">
+        <span class="podcast-ch-title"><b>${ch.id}</b> · ${escapeHtml(ch.title)}</span>
+        <span class="podcast-ch-time">${formatClock(ch.start)}</span>
+      </button>`;
+  }).join("");
+}
 
-    ttsState.index++;
+function loadEpisode(epId, startSec = null, autoPlay = false) {
+  const audio = document.getElementById("podcastAudio");
+  const ep = getEpisodeById(epId);
+  const changed = podcastState.epId !== ep.id || !audio.getAttribute("src");
+  podcastState.epId = ep.id;
+  podcastState.drawerEpId = ep.id;
+
+  const targetSec = startSec !== null
+    ? Math.max(0, Math.min(ep.duration, Number(startSec) || 0))
+    : Math.max(0, Math.min(ep.duration, Number(podcastState.positions[ep.id]) || 0));
+
+  if (changed) {
+    podcastState.pendingSeek = targetSec;
+    audio.src = ep.file;
+    audio.load();
+  } else if (startSec !== null) {
+    podcastState.seekLockUntil = Date.now() + 300;
+    if (audio.readyState >= 1) {
+      audio.currentTime = targetSec;
+    } else {
+      podcastState.pendingSeek = targetSec;
+    }
   }
 
-  if (runId === ttsState.runId) {
-    stopTTS();
-    showToast("🎉 本轮语音带背已全部播完！");
+  audio.playbackRate = podcastState.rate;
+  updateSeekSliderUI(targetSec, audio.duration && isFinite(audio.duration) ? audio.duration : ep.duration);
+  updatePodcastNowLabel(ep, targetSec);
+  renderPodcastDrawer();
+  savePodcastState(true);
+
+  if (autoPlay) {
+    const p = audio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        showToast("🎧 请点击下方「▶ 播放」按钮启动音频");
+      });
+    }
   }
 }
 
-function startTTSQueue(ids, startIndex = 0) {
-  if (!("speechSynthesis" in window)) {
-    showToast("当前浏览器不支持 Web Speech API，请用系统自带浏览器打开");
+function seekBy(deltaSec) {
+  const audio = document.getElementById("podcastAudio");
+  const ep = getEpisodeById(podcastState.epId);
+  if (!audio.getAttribute("src")) {
+    loadEpisode(podcastState.epId, null, false);
+  }
+  const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+  const base = podcastState.isSeeking ? Number(document.getElementById("audioSeek").value) : (audio.currentTime || 0);
+  const target = Math.max(0, Math.min(dur, base + deltaSec));
+  podcastState.seekLockUntil = Date.now() + 300;
+  if (audio.readyState >= 1) {
+    audio.currentTime = target;
+  } else {
+    podcastState.pendingSeek = target;
+  }
+  podcastState.positions[ep.id] = target;
+  updateSeekSliderUI(target, dur);
+  updatePodcastNowLabel(ep, target);
+  savePodcastState(true);
+}
+
+function jumpToQuestionAudio(qid, autoPlay = true) {
+  const found = findChapterForQid(qid);
+  if (!found) {
+    showToast("未找到该题对应的播客音频");
     return;
   }
-  if (!ids.length) {
-    showToast("当前播放列表为空");
-    return;
-  }
-  stopTTS();
-  ttsState.active = true;
-  ttsState.paused = false;
-  ttsState.queue = ids.slice();
-  ttsState.index = startIndex;
-  const runId = ++ttsState.runId;
-  runTTSLoop(runId);
+  loadEpisode(found.ep.id, found.ch.start, autoPlay);
+  highlightSpeakingCard(qid, false);
+}
+
+function initPodcastPlayer() {
+  loadPodcastState();
+  const audio = document.getElementById("podcastAudio");
+  const seekEl = document.getElementById("audioSeek");
+  const rateSel = document.getElementById("audioRateSelect");
+  rateSel.value = String(podcastState.rate);
+
+  const initEp = getEpisodeById(podcastState.epId);
+  const initPos = Number(podcastState.positions[initEp.id]) || 0;
+  audio.src = initEp.file;
+  audio.playbackRate = podcastState.rate;
+  podcastState.pendingSeek = initPos > 0 ? initPos : null;
+  updateSeekSliderUI(initPos, initEp.duration);
+  updatePodcastNowLabel(initEp, initPos);
+  renderPodcastDrawer();
+
+  audio.addEventListener("loadedmetadata", () => {
+    const ep = getEpisodeById(podcastState.epId);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    audio.playbackRate = podcastState.rate;
+    if (podcastState.pendingSeek !== null) {
+      const target = Math.max(0, Math.min(dur, podcastState.pendingSeek));
+      podcastState.pendingSeek = null;
+      podcastState.seekLockUntil = Date.now() + 300;
+      audio.currentTime = target;
+      updateSeekSliderUI(target, dur);
+      updatePodcastNowLabel(ep, target);
+    } else {
+      updateSeekSliderUI(audio.currentTime || 0, dur);
+    }
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    if (podcastState.isSeeking || Date.now() < podcastState.seekLockUntil) return;
+    const ep = getEpisodeById(podcastState.epId);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const cur = audio.currentTime || 0;
+    podcastState.positions[ep.id] = cur;
+    updateSeekSliderUI(cur, dur);
+    updatePodcastNowLabel(ep, cur);
+    savePodcastState(false);
+  });
+
+  audio.addEventListener("play", () => {
+    podcastState.playing = true;
+    audio.playbackRate = podcastState.rate;
+    const ep = getEpisodeById(podcastState.epId);
+    updatePodcastNowLabel(ep, audio.currentTime || 0);
+    highlightSpeakingCard(podcastState.currentQid, false);
+  });
+
+  audio.addEventListener("pause", () => {
+    podcastState.playing = false;
+    const ep = getEpisodeById(podcastState.epId);
+    updatePodcastNowLabel(ep, audio.currentTime || 0);
+    savePodcastState(true);
+  });
+
+  audio.addEventListener("ended", () => {
+    podcastState.playing = false;
+    const idx = PODCAST_EPISODES.findIndex(e => e.id === podcastState.epId);
+    if (idx >= 0 && idx < PODCAST_EPISODES.length - 1) {
+      const nextEp = PODCAST_EPISODES[idx + 1];
+      showToast(`🎉 本期播完，自动切到 ${nextEp.title}`);
+      loadEpisode(nextEp.id, 0, true);
+    } else {
+      showToast("🎉 全部 5 期分子生物学播客已听完！");
+    }
+  });
+
+  audio.addEventListener("error", () => {
+    podcastState.playing = false;
+    document.getElementById("btnAudioPlay").textContent = "▶ 播放";
+    showToast("⚠️ 音频加载失败，请确认 audio/ 目录下的 MP3 已一起上传");
+  });
+
+  // Anti-jitter drag seeking (mouse + touch + pointer)
+  const startSeek = () => { podcastState.isSeeking = true; };
+  const commitSeek = () => {
+    if (!podcastState.isSeeking) return;
+    const ep = getEpisodeById(podcastState.epId);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const target = Math.max(0, Math.min(dur, Number(seekEl.value) || 0));
+    podcastState.isSeeking = false;
+    podcastState.seekLockUntil = Date.now() + 300;
+    if (audio.readyState >= 1) {
+      audio.currentTime = target;
+    } else {
+      podcastState.pendingSeek = target;
+    }
+    podcastState.positions[ep.id] = target;
+    updateSeekSliderUI(target, dur);
+    updatePodcastNowLabel(ep, target);
+    savePodcastState(true);
+  };
+
+  seekEl.addEventListener("pointerdown", startSeek);
+  seekEl.addEventListener("touchstart", startSeek, { passive: true });
+  seekEl.addEventListener("mousedown", startSeek);
+  seekEl.addEventListener("input", () => {
+    podcastState.isSeeking = true;
+    const ep = getEpisodeById(podcastState.epId);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const previewSec = Math.max(0, Math.min(dur, Number(seekEl.value) || 0));
+    updateSeekSliderUI(previewSec, dur);
+    const ch = getChapterAtTime(ep, previewSec);
+    document.getElementById("audioNow").textContent = ch
+      ? `⏩ 松手跳转至 ${formatClock(previewSec)} · ${ch.id} ${ch.title}`
+      : `⏩ 松手跳转至 ${formatClock(previewSec)} · ${ep.title}`;
+  });
+  seekEl.addEventListener("change", commitSeek);
+  seekEl.addEventListener("pointerup", commitSeek);
+  seekEl.addEventListener("touchend", commitSeek);
+
+  // Playback buttons
+  document.getElementById("btnAudioPlay").addEventListener("click", () => {
+    if (!audio.getAttribute("src")) {
+      loadEpisode(podcastState.epId, null, true);
+      return;
+    }
+    if (audio.paused) {
+      audio.playbackRate = podcastState.rate;
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } else {
+      audio.pause();
+    }
+  });
+  document.getElementById("btnSeekBack15").addEventListener("click", () => seekBy(-15));
+  document.getElementById("btnSeekBack5").addEventListener("click", () => seekBy(-5));
+  document.getElementById("btnSeekFwd5").addEventListener("click", () => seekBy(5));
+  document.getElementById("btnSeekFwd15").addEventListener("click", () => seekBy(15));
+  rateSel.addEventListener("change", () => {
+    podcastState.rate = Number(rateSel.value) || 1.0;
+    audio.playbackRate = podcastState.rate;
+    savePodcastState(true);
+    showToast(`🎚️ 播放倍速已切换为 ${podcastState.rate}x`);
+  });
+
+  // Drawer open/close & chapter jump
+  const toggleDrawer = () => {
+    const drawer = document.getElementById("podcastDrawer");
+    drawer.classList.toggle("hidden");
+    if (!drawer.classList.contains("hidden")) renderPodcastDrawer();
+  };
+  document.getElementById("btnPodcastDrawer").addEventListener("click", toggleDrawer);
+  document.getElementById("audioNow").addEventListener("click", toggleDrawer);
+  document.getElementById("btnCloseDrawer").addEventListener("click", () => {
+    document.getElementById("podcastDrawer").classList.add("hidden");
+  });
+  document.getElementById("podcastEpTabs").addEventListener("click", e => {
+    const tab = e.target.closest("[data-ep-tab]");
+    if (!tab) return;
+    podcastState.drawerEpId = tab.dataset.epTab;
+    renderPodcastDrawer();
+  });
+  document.getElementById("podcastChList").addEventListener("click", e => {
+    const item = e.target.closest("[data-jump-ep]");
+    if (!item) return;
+    const epId = item.dataset.jumpEp;
+    const sec = Number(item.dataset.jumpSec) || 0;
+    const qid = item.dataset.jumpQid;
+    loadEpisode(epId, sec, true);
+    highlightSpeakingCard(qid, true);
+    document.getElementById("podcastDrawer").classList.add("hidden");
+  });
 }
 
 // ===================== GitHub Gist Auto Cloud Sync =====================
@@ -3473,19 +3924,20 @@ function bindEvents() {
 
   // Podcast launch buttons
   document.getElementById("btnPodcastCurrent").addEventListener("click", () => {
-    const ids = getFilteredQuestions().map(q => q.id);
-    if (!ids.length) return showToast("当前列表没有题目可连播");
-    startTTSQueue(ids, 0);
+    const drawer = document.getElementById("podcastDrawer");
+    drawer.classList.remove("hidden");
+    renderPodcastDrawer();
   });
   document.getElementById("btnPodcastWeak").addEventListener("click", () => {
     const weak = QUESTIONS.filter(q => state.statuses[q.id] === "fuzzy").map(q => q.id);
     if (weak.length) {
-      startTTSQueue(weak, 0);
+      jumpToQuestionAudio(weak[0], true);
+      showToast(`🔥 已定位到薄弱题 ${weak[0]} 精讲`);
     } else {
       const todo = QUESTIONS.filter(q => state.statuses[q.id] !== "mastered").map(q => q.id);
       if (!todo.length) return showToast("太强了！所有题目均已掌握 🎉");
-      showToast("暂无「模糊」题，自动连播未掌握题目");
-      startTTSQueue(todo, 0);
+      jumpToQuestionAudio(todo[0], true);
+      showToast(`🎧 暂无模糊题，已定位到未掌握题 ${todo[0]}`);
     }
   });
 
@@ -3523,9 +3975,7 @@ function bindEvents() {
 
     const speakBtn = e.target.closest("[data-speak-one]");
     if (speakBtn) {
-      const qid = speakBtn.dataset.speakOne;
-      document.getElementById("audioModeSelect").value = "interactive";
-      startTTSQueue([qid], 0);
+      jumpToQuestionAudio(speakBtn.dataset.speakOne, true);
       return;
     }
 
@@ -3613,35 +4063,6 @@ function bindEvents() {
       const idx = Number(e.target.dataset.examNote);
       state.examPaper[idx].note = e.target.value;
     }
-  });
-
-  // Audio bar controls
-  document.getElementById("btnAudioPlay").addEventListener("click", () => {
-    if (!ttsState.active) {
-      const ids = getFilteredQuestions().map(q => q.id);
-      startTTSQueue(ids, 0);
-      return;
-    }
-    if (ttsState.paused) {
-      ttsState.paused = false;
-      if ("speechSynthesis" in window) window.speechSynthesis.resume();
-      updateAudioUI(document.getElementById("audioNow").textContent, "播放中");
-    } else {
-      ttsState.paused = true;
-      if ("speechSynthesis" in window) window.speechSynthesis.pause();
-      updateAudioUI(document.getElementById("audioNow").textContent, "已暂停");
-    }
-  });
-  document.getElementById("btnAudioStop").addEventListener("click", stopTTS);
-  document.getElementById("btnAudioPrev").addEventListener("click", () => {
-    if (!ttsState.queue.length) return;
-    const prevIdx = Math.max(0, ttsState.index - 1);
-    startTTSQueue(ttsState.queue, prevIdx);
-  });
-  document.getElementById("btnAudioNext").addEventListener("click", () => {
-    if (!ttsState.queue.length) return;
-    const nextIdx = Math.min(ttsState.queue.length - 1, ttsState.index + 1);
-    startTTSQueue(ttsState.queue, nextIdx);
   });
 
   // Theme & Sync Modal
@@ -3862,6 +4283,7 @@ function closeSvgModal() {
 loadState();
 initChapterOptions();
 bindEvents();
+initPodcastPlayer();
 syncTopbarHeight();
 
 // Support #sync=... one-click mobile binding link
@@ -3888,9 +4310,6 @@ if (state.cloud.token) {
   if (state.cloud.autoSync) {
     cloudSmartSync(true);
   }
-}
-if ("speechSynthesis" in window) {
-  window.speechSynthesis.onvoiceschanged = () => {};
 }
 </script>
 </body>
