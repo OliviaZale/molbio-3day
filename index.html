@@ -3247,6 +3247,8 @@ const podcastState = {
   isSeeking: false,
   seekLockUntil: 0,
   pendingSeek: null,
+  triedRootFallback: false,
+  wantAutoPlay: false,
   lastSavedAt: 0
 };
 
@@ -3389,6 +3391,7 @@ function loadEpisode(epId, startSec = null, autoPlay = false) {
     : Math.max(0, Math.min(ep.duration, Number(podcastState.positions[ep.id]) || 0));
 
   if (changed) {
+    podcastState.triedRootFallback = false;
     podcastState.pendingSeek = targetSec;
     audio.src = ep.file;
     audio.load();
@@ -3408,9 +3411,11 @@ function loadEpisode(epId, startSec = null, autoPlay = false) {
   savePodcastState(true);
 
   if (autoPlay) {
+    podcastState.wantAutoPlay = true;
     const p = audio.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
+        if (!podcastState.triedRootFallback) return;
         showToast("🎧 请点击下方「▶ 播放」按钮启动音频");
       });
     }
@@ -3493,6 +3498,7 @@ function initPodcastPlayer() {
 
   audio.addEventListener("play", () => {
     podcastState.playing = true;
+    podcastState.wantAutoPlay = false;
     audio.playbackRate = podcastState.rate;
     const ep = getEpisodeById(podcastState.epId);
     updatePodcastNowLabel(ep, audio.currentTime || 0);
@@ -3501,6 +3507,7 @@ function initPodcastPlayer() {
 
   audio.addEventListener("pause", () => {
     podcastState.playing = false;
+    podcastState.wantAutoPlay = false;
     const ep = getEpisodeById(podcastState.epId);
     updatePodcastNowLabel(ep, audio.currentTime || 0);
     savePodcastState(true);
@@ -3519,9 +3526,26 @@ function initPodcastPlayer() {
   });
 
   audio.addEventListener("error", () => {
+    const ep = getEpisodeById(podcastState.epId);
+    // If audio/epX.mp3 is not found (e.g. uploaded directly to repo root), silently fall back to root epX.mp3
+    if (!podcastState.triedRootFallback && ep.file.startsWith("audio/")) {
+      podcastState.triedRootFallback = true;
+      const shouldPlay = podcastState.playing || podcastState.wantAutoPlay;
+      const fallbackSrc = ep.file.replace(/^audio\//, "");
+      if (podcastState.pendingSeek === null && Number(podcastState.positions[ep.id]) > 0) {
+        podcastState.pendingSeek = Number(podcastState.positions[ep.id]);
+      }
+      audio.src = fallbackSrc;
+      audio.load();
+      if (shouldPlay) {
+        const p = audio.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+      return;
+    }
     podcastState.playing = false;
     document.getElementById("btnAudioPlay").textContent = "▶ 播放";
-    showToast("⚠️ 音频加载失败，请确认 audio/ 目录下的 MP3 已一起上传");
+    showToast("⚠️ 音频加载失败，请确认 5 个 MP3 文件已上传至仓库");
   });
 
   // Anti-jitter drag seeking (mouse + touch + pointer)
