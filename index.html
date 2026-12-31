@@ -955,15 +955,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 6px 8px;
   border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text);
   font-size: 12.5px;
   text-align: left;
-  cursor: pointer;
   width: 100%;
 }
 .podcast-ch-item:hover { background: var(--surface-2); }
@@ -973,19 +972,49 @@ body {
   color: var(--primary);
   font-weight: 700;
 }
-.podcast-ch-title {
+.podcast-ch-main {
   flex: 1;
   min-width: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 2px 0;
+  cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.podcast-ch-time {
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-3);
+.podcast-ch-jumps {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   flex-shrink: 0;
 }
+.podcast-jump-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-radius: 7px;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.podcast-jump-pill.ans {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  color: var(--accent);
+}
+.podcast-jump-pill.active-seg {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .podcast-jump-pill.active-seg { color: #062825; }
 
 /* Modal */
 .modal-mask {
@@ -2953,6 +2982,7 @@ function renderQuestionCard(q) {
       <div class="layer layer-answer">
         <div class="layer-title">
           <span>📝 考场标准简明答案（点击黄色术语可临时遮罩自测）</span>
+          <button class="mini-btn" type="button" data-speak-answer="${q.id}">🎧 听答案</button>
         </div>
         <div class="answer-body">${formatRichText(q.answer, false)}</div>
         ${q.extra ? `
@@ -2983,7 +3013,10 @@ function renderQuestionCard(q) {
       bodyHtml += renderPlainLayer(q, "💡 一分钟大白话讲懂");
       bodyHtml += `
         <div class="layer layer-answer">
-          <div class="layer-title"><span>📝 考场标准简明答案</span></div>
+          <div class="layer-title">
+            <span>📝 考场标准简明答案</span>
+            <button class="mini-btn" type="button" data-speak-answer="${q.id}">🎧 听答案</button>
+          </div>
           <div class="answer-body">${formatRichText(q.answer, false)}</div>
           ${q.extra ? `<div class="extra-box"><div class="extra-box-title">${escapeHtml(q.extra.title)}</div><ul style="margin:0;padding-left:18px;font-size:13.5px;">${q.extra.items.map(i => `<li style="margin-bottom:4px;">${escapeHtml(i)}</li>`).join("")}</ul></div>` : ""}
         </div>`;
@@ -3024,7 +3057,8 @@ function renderQuestionCard(q) {
           <button class="st-btn ${st === "mastered" ? "active-mastered" : ""}" data-set-st="mastered" data-qid="${q.id}">已掌握</button>
         </div>
         <div class="card-tools">
-          <button class="mini-btn primary" data-speak-one="${q.id}">🔊 听本题精讲</button>
+          <button class="mini-btn primary" type="button" data-speak-one="${q.id}">🔊 听全题</button>
+          <button class="mini-btn" type="button" data-speak-answer="${q.id}">📝 直听答案</button>
         </div>
       </div>
       ${bodyHtml}
@@ -3185,55 +3219,64 @@ const PODCAST_EPISODES = [
         "id": "Q01",
         "title": "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？",
         "start": 11.76,
-        "end": 152.73
+        "end": 152.73,
+        "answerStart": 81.31
       },
       {
         "id": "Q02",
         "title": "试述 DNA 分子的结构及其生物学意义。",
         "start": 153.45,
-        "end": 305.66
+        "end": 305.66,
+        "answerStart": 213.62
       },
       {
         "id": "Q03",
         "title": "何谓基因工程的四大里程碑和三大技术发明？",
         "start": 306.38,
-        "end": 460.11
+        "end": 460.11,
+        "answerStart": 368.03
       },
       {
         "id": "Q04",
         "title": "什么是基因？何谓基因的新概念？其主要功能是什么？",
         "start": 460.83,
-        "end": 618.47
+        "end": 618.47,
+        "answerStart": 528.32
       },
       {
         "id": "Q05",
         "title": "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。",
         "start": 619.19,
-        "end": 771.76
+        "end": 771.76,
+        "answerStart": 678.3
       },
       {
         "id": "Q06",
         "title": "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？",
         "start": 772.48,
-        "end": 915.27
+        "end": 915.27,
+        "answerStart": 836.71
       },
       {
         "id": "Q07",
         "title": "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？",
         "start": 915.99,
-        "end": 1052
+        "end": 1052,
+        "answerStart": 988.42
       },
       {
         "id": "Q08",
         "title": "简述分子克隆中平末端 DNA 片段连接的三种改进方法。",
         "start": 1052.72,
-        "end": 1191.98
+        "end": 1191.98,
+        "answerStart": 1113.45
       },
       {
         "id": "Q09",
         "title": "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。",
         "start": 1192.7,
-        "end": 1352.3
+        "end": 1352.3,
+        "answerStart": 1266.81
       }
     ]
   },
@@ -3248,55 +3291,64 @@ const PODCAST_EPISODES = [
         "id": "Q10",
         "title": "什么是载体？优良载体应具备哪 6 个共同特征？",
         "start": 11.81,
-        "end": 161.66
+        "end": 161.66,
+        "answerStart": 70.41
       },
       {
         "id": "Q11",
         "title": "什么是质粒？简述质粒的 5 个基本生物学特性。",
         "start": 162.38,
-        "end": 235.67
+        "end": 235.67,
+        "answerStart": 218.87
       },
       {
         "id": "Q12",
         "title": "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。",
         "start": 236.39,
-        "end": 412.39
+        "end": 412.39,
+        "answerStart": 313.41
       },
       {
         "id": "Q13",
         "title": "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？",
         "start": 413.11,
-        "end": 555.45
+        "end": 555.45,
+        "answerStart": 477.44
       },
       {
         "id": "Q14",
         "title": "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）",
         "start": 556.17,
-        "end": 705.8
+        "end": 705.8,
+        "answerStart": 624.91
       },
       {
         "id": "Q15",
         "title": "简述获取目的基因的四种常见方法。",
         "start": 706.52,
-        "end": 840.9
+        "end": 840.9,
+        "answerStart": 757.02
       },
       {
         "id": "Q16",
         "title": "试述基因组 DNA 文库的构建步骤。",
         "start": 841.62,
-        "end": 1008.58
+        "end": 1008.58,
+        "answerStart": 909.12
       },
       {
         "id": "Q17",
         "title": "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。",
         "start": 1009.3,
-        "end": 1241.12
+        "end": 1241.12,
+        "answerStart": 1105.23
       },
       {
         "id": "Q18",
         "title": "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。",
         "start": 1241.84,
-        "end": 1415.22
+        "end": 1415.22,
+        "answerStart": 1313.07
       }
     ]
   },
@@ -3311,37 +3363,43 @@ const PODCAST_EPISODES = [
         "id": "Q19",
         "title": "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。",
         "start": 12.38,
-        "end": 160.67
+        "end": 160.67,
+        "answerStart": 95.99
       },
       {
         "id": "Q20",
         "title": "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。",
         "start": 161.39,
-        "end": 311.19
+        "end": 311.19,
+        "answerStart": 235.47
       },
       {
         "id": "Q21",
         "title": "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。",
         "start": 311.91,
-        "end": 481.71
+        "end": 481.71,
+        "answerStart": 391.55
       },
       {
         "id": "Q22",
         "title": "举例说明 PCR 技术在医学或科研中的具体应用。",
         "start": 482.43,
-        "end": 632.62
+        "end": 632.62,
+        "answerStart": 549.35
       },
       {
         "id": "Q23",
         "title": "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？",
         "start": 633.34,
-        "end": 812.12
+        "end": 812.12,
+        "answerStart": 710.94
       },
       {
         "id": "Q24",
         "title": "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。",
         "start": 812.84,
-        "end": 1007.09
+        "end": 1007.09,
+        "answerStart": 890.53
       }
     ]
   },
@@ -3356,43 +3414,50 @@ const PODCAST_EPISODES = [
         "id": "Q25",
         "title": "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？",
         "start": 12.12,
-        "end": 164.3
+        "end": 164.3,
+        "answerStart": 87.39
       },
       {
         "id": "Q26",
         "title": "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。",
         "start": 165.02,
-        "end": 295.5
+        "end": 295.5,
+        "answerStart": 225.42
       },
       {
         "id": "Q27",
         "title": "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。",
         "start": 296.22,
-        "end": 457.34
+        "end": 457.34,
+        "answerStart": 376.45
       },
       {
         "id": "Q28",
         "title": "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。",
         "start": 458.06,
-        "end": 648.4
+        "end": 648.4,
+        "answerStart": 551.89
       },
       {
         "id": "Q29",
         "title": "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。",
         "start": 649.12,
-        "end": 831.31
+        "end": 831.31,
+        "answerStart": 736.32
       },
       {
         "id": "Q30",
         "title": "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。",
         "start": 832.03,
-        "end": 1016.69
+        "end": 1016.69,
+        "answerStart": 922.96
       },
       {
         "id": "Q31",
         "title": "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。",
         "start": 1017.41,
-        "end": 1214.84
+        "end": 1214.84,
+        "answerStart": 1107.57
       }
     ]
   },
@@ -3407,37 +3472,43 @@ const PODCAST_EPISODES = [
         "id": "S01",
         "title": "基因工程常用的载体有哪些种类？",
         "start": 11.88,
-        "end": 159.22
+        "end": 159.22,
+        "answerStart": 82.87
       },
       {
         "id": "S02",
         "title": "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？",
         "start": 159.94,
-        "end": 293.57
+        "end": 293.57,
+        "answerStart": 225.92
       },
       {
         "id": "S03",
         "title": "如何实现目的基因的定向克隆？",
         "start": 294.29,
-        "end": 406.04
+        "end": 406.04,
+        "answerStart": 352.89
       },
       {
         "id": "S04",
         "title": "分子克隆技术中常用的表达系统有哪几种？其特点如何？",
         "start": 406.76,
-        "end": 538.6
+        "end": 538.6,
+        "answerStart": 470.58
       },
       {
         "id": "S05",
         "title": "列举三种常用的噬菌体载体，并简述其特点。",
         "start": 539.32,
-        "end": 649.57
+        "end": 649.57,
+        "answerStart": 597.91
       },
       {
         "id": "S06",
         "title": "举例说明分子克隆技术在某一领域（如医学）的应用。",
         "start": 650.29,
-        "end": 764.33
+        "end": 764.33,
+        "answerStart": 701.74
       }
     ]
   }
@@ -3544,9 +3615,13 @@ function updatePodcastNowLabel(ep, sec) {
   const el = document.getElementById("audioNow");
   const playBtn = document.getElementById("btnAudioPlay");
   if (ch) {
-    el.textContent = `🎧 ${ep.title.split(" · ")[0]} · ${ch.id} ${ch.title}`;
-    if (podcastState.currentQid !== ch.id) {
+    const inAnswer = typeof ch.answerStart === "number" && sec >= ch.answerStart - 0.3;
+    const segTag = inAnswer ? "📝答案" : "🦴骨架";
+    el.textContent = `🎧 ${ep.title.split(" · ")[0]} · ${ch.id}[${segTag}] ${ch.title}`;
+    const segKey = `${ch.id}:${inAnswer ? "ans" : "sk"}`;
+    if (podcastState.currentQid !== ch.id || podcastState.currentSegKey !== segKey) {
       podcastState.currentQid = ch.id;
+      podcastState.currentSegKey = segKey;
       highlightSpeakingCard(podcastState.playing ? ch.id : null, false);
       renderPodcastChapterList();
     }
@@ -3554,6 +3629,7 @@ function updatePodcastNowLabel(ep, sec) {
     el.textContent = `🎧 ${ep.title} · 开场导学`;
     if (podcastState.currentQid !== null) {
       podcastState.currentQid = null;
+      podcastState.currentSegKey = null;
       highlightSpeakingCard(null, false);
       renderPodcastChapterList();
     }
@@ -3577,11 +3653,18 @@ function renderPodcastChapterList() {
   const ep = getEpisodeById(podcastState.drawerEpId);
   listEl.innerHTML = ep.chapters.map(ch => {
     const isActive = podcastState.epId === ep.id && podcastState.currentQid === ch.id;
+    const isSkActive = isActive && podcastState.currentSegKey === `${ch.id}:sk`;
+    const isAnsActive = isActive && podcastState.currentSegKey === `${ch.id}:ans`;
     return `
-      <button class="podcast-ch-item ${isActive ? "active" : ""}" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.start}" data-jump-qid="${ch.id}">
-        <span class="podcast-ch-title"><b>${ch.id}</b> · ${escapeHtml(ch.title)}</span>
-        <span class="podcast-ch-time">${formatClock(ch.start)}</span>
-      </button>`;
+      <div class="podcast-ch-item ${isActive ? "active" : ""}">
+        <button class="podcast-ch-main" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.start}" data-jump-qid="${ch.id}">
+          <b>${ch.id}</b> · ${escapeHtml(ch.title)}
+        </button>
+        <div class="podcast-ch-jumps">
+          <button class="podcast-jump-pill ${isSkActive ? "active-seg" : ""}" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.start}" data-jump-qid="${ch.id}" title="跳到读题与得分骨架">🦴 ${formatClock(ch.start)}</button>
+          ${typeof ch.answerStart === "number" ? `<button class="podcast-jump-pill ans ${isAnsActive ? "active-seg" : ""}" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.answerStart}" data-jump-qid="${ch.id}" title="直跳考场简明答案">📝 ${formatClock(ch.answerStart)}</button>` : ""}
+        </div>
+      </div>`;
   }).join("");
 }
 
@@ -3649,13 +3732,16 @@ function seekBy(deltaSec) {
   savePodcastState(true);
 }
 
-function jumpToQuestionAudio(qid, autoPlay = true) {
+function jumpToQuestionAudio(qid, autoPlay = true, toAnswer = false) {
   const found = findChapterForQid(qid);
   if (!found) {
     showToast("未找到该题对应的播客音频");
     return;
   }
-  loadEpisode(found.ep.id, found.ch.start, autoPlay);
+  const targetSec = (toAnswer && typeof found.ch.answerStart === "number")
+    ? found.ch.answerStart
+    : found.ch.start;
+  loadEpisode(found.ep.id, targetSec, autoPlay);
   highlightSpeakingCard(qid, false);
 }
 
@@ -4205,7 +4291,13 @@ function bindEvents() {
 
     const speakBtn = e.target.closest("[data-speak-one]");
     if (speakBtn) {
-      jumpToQuestionAudio(speakBtn.dataset.speakOne, true);
+      jumpToQuestionAudio(speakBtn.dataset.speakOne, true, false);
+      return;
+    }
+
+    const speakAnsBtn = e.target.closest("[data-speak-answer]");
+    if (speakAnsBtn) {
+      jumpToQuestionAudio(speakAnsBtn.dataset.speakAnswer, true, true);
       return;
     }
 
