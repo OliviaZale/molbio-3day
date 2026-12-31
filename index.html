@@ -2800,8 +2800,13 @@ function updatePlainToggleBtn() {
 function syncTopbarHeight() {
   const bar = document.querySelector(".topbar");
   if (bar) {
-    document.documentElement.style.setProperty("--topbar-h", `${bar.offsetHeight}px`);
+    const h = Math.ceil(bar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--topbar-h", `${h}px`);
   }
+}
+if (typeof ResizeObserver !== "undefined") {
+  const _bar = document.querySelector(".topbar");
+  if (_bar) new ResizeObserver(syncTopbarHeight).observe(_bar);
 }
 
 function applyTheme() {
@@ -3213,70 +3218,70 @@ const PODCAST_EPISODES = [
     "file": "audio/ep1_clone_enzymes.mp3",
     "title": "第1期 · 绪论与工具酶",
     "sub": "Q01–Q09（9题）",
-    "duration": 1353.03,
+    "duration": 1418.47,
     "chapters": [
       {
         "id": "Q01",
         "title": "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？",
-        "start": 11.76,
-        "end": 152.73,
-        "answerStart": 81.31
+        "start": 12.19,
+        "answerStart": 84.91,
+        "end": 159.65
       },
       {
         "id": "Q02",
         "title": "试述 DNA 分子的结构及其生物学意义。",
-        "start": 153.45,
-        "end": 305.66,
-        "answerStart": 213.62
+        "start": 160.37,
+        "answerStart": 222.94,
+        "end": 319.51
       },
       {
         "id": "Q03",
         "title": "何谓基因工程的四大里程碑和三大技术发明？",
-        "start": 306.38,
-        "end": 460.11,
-        "answerStart": 368.03
+        "start": 320.23,
+        "answerStart": 384.91,
+        "end": 482.62
       },
       {
         "id": "Q04",
         "title": "什么是基因？何谓基因的新概念？其主要功能是什么？",
-        "start": 460.83,
-        "end": 618.47,
-        "answerStart": 528.32
+        "start": 483.34,
+        "answerStart": 554.04,
+        "end": 649.08
       },
       {
         "id": "Q05",
         "title": "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。",
-        "start": 619.19,
-        "end": 771.76,
-        "answerStart": 678.3
+        "start": 649.8,
+        "answerStart": 711.29,
+        "end": 808.49
       },
       {
         "id": "Q06",
         "title": "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？",
-        "start": 772.48,
-        "end": 915.27,
-        "answerStart": 836.71
+        "start": 809.21,
+        "answerStart": 876.36,
+        "end": 958.32
       },
       {
         "id": "Q07",
         "title": "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？",
-        "start": 915.99,
-        "end": 1052,
-        "answerStart": 988.42
+        "start": 959.04,
+        "answerStart": 1035.91,
+        "end": 1103.4
       },
       {
         "id": "Q08",
         "title": "简述分子克隆中平末端 DNA 片段连接的三种改进方法。",
-        "start": 1052.72,
-        "end": 1191.98,
-        "answerStart": 1113.45
+        "start": 1104.12,
+        "answerStart": 1167.79,
+        "end": 1250.06
       },
       {
         "id": "Q09",
         "title": "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。",
-        "start": 1192.7,
-        "end": 1352.3,
-        "answerStart": 1266.81
+        "start": 1250.78,
+        "answerStart": 1328.71,
+        "end": 1417.75
       }
     ]
   },
@@ -3285,70 +3290,70 @@ const PODCAST_EPISODES = [
     "file": "audio/ep2_vectors_library.mp3",
     "title": "第2期 · 克隆载体与文库",
     "sub": "Q10–Q18（9题）",
-    "duration": 1415.94,
+    "duration": 1556.42,
     "chapters": [
       {
         "id": "Q10",
         "title": "什么是载体？优良载体应具备哪 6 个共同特征？",
-        "start": 11.81,
-        "end": 161.66,
-        "answerStart": 70.41
+        "start": 12.24,
+        "answerStart": 73.68,
+        "end": 168.7
       },
       {
         "id": "Q11",
         "title": "什么是质粒？简述质粒的 5 个基本生物学特性。",
-        "start": 162.38,
-        "end": 235.67,
-        "answerStart": 218.87
+        "start": 169.42,
+        "answerStart": 228.62,
+        "end": 319.61
       },
       {
         "id": "Q12",
         "title": "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。",
-        "start": 236.39,
-        "end": 412.39,
-        "answerStart": 313.41
+        "start": 320.33,
+        "answerStart": 400.54,
+        "end": 505.06
       },
       {
         "id": "Q13",
         "title": "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？",
-        "start": 413.11,
-        "end": 555.45,
-        "answerStart": 477.44
+        "start": 505.78,
+        "answerStart": 573.48,
+        "end": 654.72
       },
       {
         "id": "Q14",
         "title": "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）",
-        "start": 556.17,
-        "end": 705.8,
-        "answerStart": 624.91
+        "start": 655.44,
+        "answerStart": 727.2,
+        "end": 812.26
       },
       {
         "id": "Q15",
         "title": "简述获取目的基因的四种常见方法。",
-        "start": 706.52,
-        "end": 840.9,
-        "answerStart": 757.02
+        "start": 812.98,
+        "answerStart": 865.63,
+        "end": 953.26
       },
       {
         "id": "Q16",
         "title": "试述基因组 DNA 文库的构建步骤。",
-        "start": 841.62,
-        "end": 1008.58,
-        "answerStart": 909.12
+        "start": 953.98,
+        "answerStart": 1024.51,
+        "end": 1128.19
       },
       {
         "id": "Q17",
         "title": "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。",
-        "start": 1009.3,
-        "end": 1241.12,
-        "answerStart": 1105.23
+        "start": 1128.91,
+        "answerStart": 1230.38,
+        "end": 1374.53
       },
       {
         "id": "Q18",
         "title": "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。",
-        "start": 1241.84,
-        "end": 1415.22,
-        "answerStart": 1313.07
+        "start": 1375.25,
+        "answerStart": 1449.34,
+        "end": 1555.7
       }
     ]
   },
@@ -3357,49 +3362,49 @@ const PODCAST_EPISODES = [
     "file": "audio/ep3_pcr_hybrid.mp3",
     "title": "第3期 · PCR与核酸杂交",
     "sub": "Q19–Q24（6题）",
-    "duration": 1007.81,
+    "duration": 1086.82,
     "chapters": [
       {
         "id": "Q19",
         "title": "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。",
-        "start": 12.38,
-        "end": 160.67,
-        "answerStart": 95.99
+        "start": 12.86,
+        "answerStart": 100.3,
+        "end": 201.31
       },
       {
         "id": "Q20",
         "title": "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。",
-        "start": 161.39,
-        "end": 311.19,
-        "answerStart": 235.47
+        "start": 202.03,
+        "answerStart": 279.29,
+        "end": 356.57
       },
       {
         "id": "Q21",
         "title": "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。",
-        "start": 311.91,
-        "end": 481.71,
-        "answerStart": 391.55
+        "start": 357.29,
+        "answerStart": 440.76,
+        "end": 536.66
       },
       {
         "id": "Q22",
         "title": "举例说明 PCR 技术在医学或科研中的具体应用。",
-        "start": 482.43,
-        "end": 632.62,
-        "answerStart": 549.35
+        "start": 537.38,
+        "answerStart": 606.98,
+        "end": 694.63
       },
       {
         "id": "Q23",
         "title": "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？",
-        "start": 633.34,
-        "end": 812.12,
-        "answerStart": 710.94
+        "start": 695.35,
+        "answerStart": 776.98,
+        "end": 882.58
       },
       {
         "id": "Q24",
         "title": "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。",
-        "start": 812.84,
-        "end": 1007.09,
-        "answerStart": 890.53
+        "start": 883.3,
+        "answerStart": 964.49,
+        "end": 1086.1
       }
     ]
   },
@@ -3408,56 +3413,56 @@ const PODCAST_EPISODES = [
     "file": "audio/ep4_mutation_ethics.mp3",
     "title": "第4期 · 突变/转基因/伦理",
     "sub": "Q25–Q31（7题）",
-    "duration": 1215.56,
+    "duration": 1272.86,
     "chapters": [
       {
         "id": "Q25",
         "title": "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？",
-        "start": 12.12,
-        "end": 164.3,
-        "answerStart": 87.39
+        "start": 12.58,
+        "answerStart": 90.98,
+        "end": 172.75
       },
       {
         "id": "Q26",
         "title": "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。",
-        "start": 165.02,
-        "end": 295.5,
-        "answerStart": 225.42
+        "start": 173.47,
+        "answerStart": 236.52,
+        "end": 309.38
       },
       {
         "id": "Q27",
         "title": "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。",
-        "start": 296.22,
-        "end": 457.34,
-        "answerStart": 376.45
+        "start": 310.1,
+        "answerStart": 393.7,
+        "end": 477.96
       },
       {
         "id": "Q28",
         "title": "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。",
-        "start": 458.06,
-        "end": 648.4,
-        "answerStart": 551.89
+        "start": 478.68,
+        "answerStart": 577.18,
+        "end": 678.86
       },
       {
         "id": "Q29",
         "title": "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。",
-        "start": 649.12,
-        "end": 831.31,
-        "answerStart": 736.32
+        "start": 679.58,
+        "answerStart": 770.81,
+        "end": 869.62
       },
       {
         "id": "Q30",
         "title": "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。",
-        "start": 832.03,
-        "end": 1016.69,
-        "answerStart": 922.96
+        "start": 870.34,
+        "answerStart": 965.88,
+        "end": 1063.49
       },
       {
         "id": "Q31",
         "title": "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。",
-        "start": 1017.41,
-        "end": 1214.84,
-        "answerStart": 1107.57
+        "start": 1064.21,
+        "answerStart": 1158.6,
+        "end": 1272.14
       }
     ]
   },
@@ -3466,49 +3471,49 @@ const PODCAST_EPISODES = [
     "file": "audio/ep5_supplement.mp3",
     "title": "第5期 · 补充高频考点",
     "sub": "S01–S06（6题）",
-    "duration": 765.05,
+    "duration": 798.74,
     "chapters": [
       {
         "id": "S01",
         "title": "基因工程常用的载体有哪些种类？",
-        "start": 11.88,
-        "end": 159.22,
-        "answerStart": 82.87
+        "start": 12.31,
+        "answerStart": 86.14,
+        "end": 165.65
       },
       {
         "id": "S02",
         "title": "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？",
-        "start": 159.94,
-        "end": 293.57,
-        "answerStart": 225.92
+        "start": 166.37,
+        "answerStart": 235.1,
+        "end": 306.34
       },
       {
         "id": "S03",
         "title": "如何实现目的基因的定向克隆？",
-        "start": 294.29,
-        "end": 406.04,
-        "answerStart": 352.89
+        "start": 307.06,
+        "answerStart": 368.35,
+        "end": 424.25
       },
       {
         "id": "S04",
         "title": "分子克隆技术中常用的表达系统有哪几种？其特点如何？",
-        "start": 406.76,
-        "end": 538.6,
-        "answerStart": 470.58
+        "start": 424.97,
+        "answerStart": 491.5,
+        "end": 562.39
       },
       {
         "id": "S05",
         "title": "列举三种常用的噬菌体载体，并简述其特点。",
-        "start": 539.32,
-        "end": 649.57,
-        "answerStart": 597.91
+        "start": 563.11,
+        "answerStart": 624.02,
+        "end": 678.24
       },
       {
         "id": "S06",
         "title": "举例说明分子克隆技术在某一领域（如医学）的应用。",
-        "start": 650.29,
-        "end": 764.33,
-        "answerStart": 701.74
+        "start": 678.96,
+        "answerStart": 732.79,
+        "end": 798.02
       }
     ]
   }
