@@ -72,7 +72,7 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
@@ -80,6 +80,7 @@ body {
   color: var(--text);
   line-height: 1.65;
   padding-bottom: 130px;
+  overflow-x: clip;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -405,15 +406,31 @@ body {
 .q-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 10px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.q-sticky-head {
+  position: sticky;
+  top: var(--topbar-h, 60px);
+  z-index: 20;
+  margin: -18px -18px 12px -18px;
+  padding: 13px 18px 10px 18px;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+}
+.q-sticky-head .q-title {
+  margin: 0;
 }
 .q-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+  min-width: 0;
 }
 .badge {
   font-size: 11.5px;
@@ -423,11 +440,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
 }
-.badge-id { background: var(--primary-soft); color: var(--primary); }
-.badge-ch { background: var(--surface-2); color: var(--text-2); font-weight: 600; }
-.badge-star { color: #f59e0b; background: var(--warn-soft); }
-.badge-svg { background: var(--accent-soft); color: var(--accent); }
+.badge-id { background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
+.badge-ch { background: var(--surface-2); color: var(--text-2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-star { color: #f59e0b; background: var(--warn-soft); flex-shrink: 0; }
+.badge-svg { background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
 
 .q-title {
   margin: 0 0 12px 0;
@@ -435,6 +453,7 @@ body {
   font-weight: 700;
   line-height: 1.45;
   color: var(--text);
+  word-break: break-word;
 }
 .q-toolbar {
   display: flex;
@@ -495,16 +514,63 @@ body {
 .layer-plain {
   background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
   border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+  transition: padding 0.18s ease;
 }
-.layer-plain .layer-title { color: var(--accent); }
+.layer-plain.collapsed {
+  padding: 9px 14px;
+}
+.layer-plain .layer-title {
+  color: var(--accent);
+}
+.layer-plain .plain-toggle {
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 8px;
+}
+.layer-plain.collapsed .plain-toggle {
+  margin-bottom: 0;
+}
+.plain-toggle-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+.plain-arrow {
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+.layer-plain.collapsed .plain-arrow {
+  transform: rotate(-90deg);
+}
+.layer-plain.collapsed .plain-body {
+  display: none;
+}
 .layer-plain p { margin: 0; font-size: 14px; color: var(--text); }
 
 .layer-svg {
   background: var(--svg-bg);
   border-color: var(--border);
-  overflow-x: auto;
 }
-.layer-svg .layer-title { color: var(--primary); }
+.layer-svg .layer-title { color: var(--primary); flex-wrap: wrap; }
+.svg-zoom-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+.svg-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border-radius: 8px;
+  cursor: zoom-in;
+  padding-bottom: 4px;
+}
 .svg-box {
   width: 100%;
   min-width: 280px;
@@ -513,6 +579,12 @@ body {
   width: 100%;
   height: auto;
   display: block;
+}
+.svg-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-3);
+  text-align: right;
 }
 
 .layer-skeleton {
@@ -877,6 +949,300 @@ body {
   border-radius: var(--radius);
   color: var(--text-3);
 }
+
+/* SVG Lightbox Modal */
+.svg-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) 0;
+}
+.svg-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-wrap: wrap;
+}
+.svg-modal-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.svg-modal-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.svg-tool-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  border-radius: 8px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.svg-tool-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.svg-modal-stage {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px;
+}
+.svg-modal-canvas {
+  background: var(--svg-bg);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  margin: auto;
+  flex-shrink: 0;
+  transition: width 0.2s ease;
+}
+.svg-modal-canvas svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-modal-canvas.rotated {
+  padding: 10px;
+}
+.svg-modal-canvas.rotated svg {
+  transform-origin: center center;
+}
+.svg-modal-tip {
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(248, 250, 252, 0.72);
+  padding: 6px 12px 10px;
+  background: rgba(15, 23, 42, 0.92);
+}
+
+/* Mobile Portrait Optimization (360px - 430px & <= 640px) */
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 116px;
+    line-height: 1.6;
+  }
+  .topbar-inner {
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .brand-text h1 {
+    font-size: 14.5px;
+  }
+  .brand-text p {
+    display: none;
+  }
+  .top-actions {
+    gap: 6px;
+  }
+  .icon-btn {
+    height: 31px;
+    padding: 0 9px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .container {
+    padding: 10px 10px;
+  }
+  .sprint-panel {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+  }
+  .day-tabs {
+    gap: 6px;
+  }
+  .day-tab {
+    padding: 7px 8px;
+    border-radius: 10px;
+  }
+  .day-tab .dt-title { font-size: 12.5px; }
+  .day-tab .dt-sub { font-size: 10.5px; }
+  .progress-wrap {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .progress-meta {
+    font-size: 11.5px;
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+  .stat-pill { font-size: 11px; }
+  .mode-bar {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mode-btn {
+    padding: 8px 6px;
+    font-size: 12.5px;
+    border-radius: 10px;
+  }
+  .filter-bar {
+    padding: 9px 10px;
+    gap: 6px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+  }
+  .search-input {
+    flex: 1 1 100%;
+    min-width: 0;
+    height: 35px;
+    font-size: 13px;
+  }
+  .filter-select {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    height: 34px;
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .filter-actions {
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .chip {
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+  .mini-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
+    border-radius: 8px;
+  }
+  .q-list {
+    gap: 12px;
+  }
+  .q-card {
+    padding: 13px;
+    border-radius: 14px;
+  }
+  .q-sticky-head {
+    margin: -13px -13px 10px -13px;
+    padding: 8px 13px 8px 13px;
+    border-radius: 13px 13px 0 0;
+  }
+  .q-head {
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+  .q-badges {
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .badge {
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .q-title {
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+  .q-toolbar {
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    gap: 6px;
+  }
+  .st-btn {
+    font-size: 11.5px;
+    padding: 5px 8px;
+  }
+  .layer {
+    margin-top: 10px;
+    padding: 10px 11px;
+    border-radius: 10px;
+  }
+  .layer-plain.collapsed {
+    padding: 8px 11px;
+  }
+  .layer-title {
+    font-size: 12.5px;
+    margin-bottom: 6px;
+  }
+  .svg-box {
+    min-width: 600px;
+  }
+  .svg-hint {
+    text-align: left;
+  }
+  .answer-body {
+    font-size: 14px;
+    line-height: 1.72;
+    word-break: break-word;
+  }
+  .audio-bar {
+    padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+  }
+  .audio-inner {
+    gap: 6px;
+  }
+  .audio-now {
+    font-size: 11.5px;
+  }
+  .audio-stage {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+  .audio-controls {
+    gap: 5px;
+  }
+  .audio-btns {
+    gap: 4px;
+  }
+  .a-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    border-radius: 8px;
+  }
+  .a-btn.play-main {
+    padding: 0 12px;
+  }
+  .a-select {
+    height: 32px;
+    font-size: 11.5px;
+    padding: 0 6px;
+    border-radius: 8px;
+    max-width: 128px;
+  }
+}
 </style>
 </head>
 <body>
@@ -963,6 +1329,7 @@ body {
         <button class="chip" data-st="mastered">已掌握</button>
       </div>
       <div class="chip-group">
+        <button class="mini-btn" id="btnToggleAllPlain" title="切换所有题目的大白话默认展开/收起">💡 展开大白话</button>
         <button class="mini-btn primary" id="btnPodcastCurrent">🎧 连播当前列表</button>
         <button class="mini-btn" id="btnPodcastWeak">🔥 连播薄弱题</button>
       </div>
@@ -1061,6 +1428,24 @@ body {
       <button class="mini-btn" id="btnResetProgress" style="color:var(--danger);border-color:var(--danger-soft);">🗑 清空本机进度</button>
     </div>
   </div>
+</div>
+
+<!-- SVG Lightbox Modal -->
+<div class="svg-modal-mask hidden" id="svgModal" role="dialog" aria-modal="true" aria-label="机制图解放大查看">
+  <div class="svg-modal-bar">
+    <div class="svg-modal-title" id="svgModalTitle">🧬 机制图解</div>
+    <div class="svg-modal-tools">
+      <button class="svg-tool-btn active" type="button" data-svg-zoom="1">1x</button>
+      <button class="svg-tool-btn" type="button" data-svg-zoom="1.5">1.5x</button>
+      <button class="svg-tool-btn" type="button" data-svg-zoom="2">2x</button>
+      <button class="svg-tool-btn" type="button" id="btnSvgRotate">↻ 横屏看</button>
+      <button class="svg-tool-btn" type="button" id="btnCloseSvg">✕ 关闭</button>
+    </div>
+  </div>
+  <div class="svg-modal-stage" id="svgModalStage">
+    <div class="svg-modal-canvas" id="svgModalCanvas"></div>
+  </div>
+  <div class="svg-modal-tip">双指或单指拖动查看细节 · 切换倍数或点击「横屏看」更清晰 · 点击空白处/关闭退出</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -2165,6 +2550,8 @@ const state = {
   star: "all",
   statusFilter: "all",
   theme: "light",
+  showPlainDefault: false,
+  plainOverrides: {},
   statuses: {}, // { Q01: 'todo' | 'fuzzy' | 'mastered' }
   updatedAt: 0,
   cloud: { token: "", gistId: "", autoSync: true, lastSyncAt: 0 },
@@ -2180,6 +2567,7 @@ function loadState() {
       const saved = JSON.parse(raw);
       if (saved.statuses && typeof saved.statuses === "object") state.statuses = saved.statuses;
       if (saved.theme === "dark" || saved.theme === "light") state.theme = saved.theme;
+      if (typeof saved.showPlainDefault === "boolean") state.showPlainDefault = saved.showPlainDefault;
       if (saved.day) state.day = saved.day;
       if (saved.updatedAt) state.updatedAt = Number(saved.updatedAt) || 0;
       if (saved.cloud && typeof saved.cloud === "object") {
@@ -2191,6 +2579,7 @@ function loadState() {
     if (!state.statuses[q.id]) state.statuses[q.id] = "todo";
   });
   applyTheme();
+  updatePlainToggleBtn();
 }
 
 function saveState(touchProgress = false) {
@@ -2199,6 +2588,7 @@ function saveState(touchProgress = false) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       statuses: state.statuses,
       theme: state.theme,
+      showPlainDefault: state.showPlainDefault,
       day: state.day,
       updatedAt: state.updatedAt,
       cloud: state.cloud
@@ -2206,6 +2596,31 @@ function saveState(touchProgress = false) {
   } catch (e) {}
   if (touchProgress && state.cloud.token && state.cloud.autoSync) {
     scheduleAutoCloudPush();
+  }
+}
+
+function isPlainExpanded(qid) {
+  return Object.prototype.hasOwnProperty.call(state.plainOverrides, qid)
+    ? Boolean(state.plainOverrides[qid])
+    : Boolean(state.showPlainDefault);
+}
+
+function updatePlainToggleBtn() {
+  const btn = document.getElementById("btnToggleAllPlain");
+  if (!btn) return;
+  if (state.showPlainDefault) {
+    btn.textContent = "🙈 隐藏大白话";
+    btn.classList.add("primary");
+  } else {
+    btn.textContent = "💡 展开大白话";
+    btn.classList.remove("primary");
+  }
+}
+
+function syncTopbarHeight() {
+  const bar = document.querySelector(".topbar");
+  if (bar) {
+    document.documentElement.style.setProperty("--topbar-h", `${bar.offsetHeight}px`);
   }
 }
 
@@ -2315,6 +2730,35 @@ function initChapterOptions() {
 }
 
 // ===================== Render Normal Modes =====================
+function renderPlainLayer(q, titleText) {
+  const expanded = isPlainExpanded(q.id);
+  return `
+    <div class="layer layer-plain ${expanded ? "" : "collapsed"}">
+      <div class="layer-title plain-toggle" role="button" tabindex="0" aria-expanded="${expanded ? "true" : "false"}" data-toggle-plain="${q.id}">
+        <span>${titleText}</span>
+        <span class="plain-toggle-right">
+          <span class="plain-state-txt">${expanded ? "收起" : "展开"}</span>
+          <span class="plain-arrow">▾</span>
+        </span>
+      </div>
+      <div class="plain-body"><p>${escapeHtml(q.plain)}</p></div>
+    </div>`;
+}
+
+function renderSvgLayer(q) {
+  return `
+    <div class="layer layer-svg">
+      <div class="layer-title">
+        <span>🧬 可视化机制图解</span>
+        <button class="mini-btn primary svg-zoom-btn" type="button" data-zoom-svg="${q.id}">🔍 放大看图</button>
+      </div>
+      <div class="svg-scroll" data-zoom-svg="${q.id}" title="点击全屏放大查看">
+        <div class="svg-box">${SVG_DIAGRAMS[q.id]}</div>
+      </div>
+      <div class="svg-hint">👈 手机端可左右滑动看细节，或点击图示全屏放大</div>
+    </div>`;
+}
+
 function renderQuestionCard(q) {
   const st = state.statuses[q.id] || "todo";
   const hasSvg = Boolean(SVG_DIAGRAMS[q.id]);
@@ -2324,17 +2768,9 @@ function renderQuestionCard(q) {
   let bodyHtml = "";
 
   if (state.mode === "study") {
-    bodyHtml += `
-      <div class="layer layer-plain">
-        <div class="layer-title"><span>💡 一分钟大白话讲懂（原理直觉）</span></div>
-        <p>${escapeHtml(q.plain)}</p>
-      </div>`;
+    bodyHtml += renderPlainLayer(q, "💡 一分钟大白话讲懂（原理直觉）");
     if (hasSvg) {
-      bodyHtml += `
-        <div class="layer layer-svg">
-          <div class="layer-title"><span>🧬 可视化机制图解</span></div>
-          <div class="svg-box">${SVG_DIAGRAMS[q.id]}</div>
-        </div>`;
+      bodyHtml += renderSvgLayer(q);
     }
     bodyHtml += `
       <div class="layer layer-skeleton">
@@ -2370,10 +2806,10 @@ function renderQuestionCard(q) {
     }
     if (stage >= 3) {
       if (hasSvg) {
-        bodyHtml += `<div class="layer layer-svg"><div class="layer-title"><span>🧬 可视化机制图解</span></div><div class="svg-box">${SVG_DIAGRAMS[q.id]}</div></div>`;
+        bodyHtml += renderSvgLayer(q);
       }
+      bodyHtml += renderPlainLayer(q, "💡 一分钟大白话讲懂");
       bodyHtml += `
-        <div class="layer layer-plain"><div class="layer-title"><span>💡 一分钟大白话讲懂</span></div><p>${escapeHtml(q.plain)}</p></div>
         <div class="layer layer-answer">
           <div class="layer-title"><span>📝 考场标准简明答案</span></div>
           <div class="answer-body">${formatRichText(q.answer, false)}</div>
@@ -2398,15 +2834,17 @@ function renderQuestionCard(q) {
 
   return `
     <article class="q-card status-${st} ${isSpeaking ? "speaking" : ""}" id="card-${q.id}" data-qid="${q.id}">
-      <div class="q-head">
-        <div class="q-badges">
-          <span class="badge badge-id">${q.id}</span>
-          <span class="badge badge-star">${starString(q.stars)}</span>
-          <span class="badge badge-ch">${escapeHtml(q.ch)}</span>
-          ${hasSvg ? `<span class="badge badge-svg">🧬 含机制图</span>` : ""}
+      <div class="q-sticky-head">
+        <div class="q-head">
+          <div class="q-badges">
+            <span class="badge badge-id">${q.id}</span>
+            <span class="badge badge-star">${starString(q.stars)}</span>
+            <span class="badge badge-ch">${escapeHtml(q.ch)}</span>
+            ${hasSvg ? `<span class="badge badge-svg">🧬 机制图</span>` : ""}
+          </div>
         </div>
+        <h2 class="q-title">${escapeHtml(q.title)}</h2>
       </div>
-      <h2 class="q-title">${escapeHtml(q.title)}</h2>
       <div class="q-toolbar">
         <div class="status-group" role="group" aria-label="掌握状态">
           <button class="st-btn ${st === "todo" ? "active-todo" : ""}" data-set-st="todo" data-qid="${q.id}">未开始</button>
@@ -2491,14 +2929,16 @@ function renderExamMode() {
     const sc = calcExamItemScore(item);
     html += `
       <article class="q-card">
-        <div class="q-head">
-          <div class="q-badges">
-            <span class="badge badge-id">第 ${idx + 1} 题 · ${q.id}</span>
-            <span class="badge badge-ch">${escapeHtml(q.ch)}</span>
+        <div class="q-sticky-head">
+          <div class="q-head">
+            <div class="q-badges">
+              <span class="badge badge-id">第 ${idx + 1} 题 · ${q.id}</span>
+              <span class="badge badge-ch">${escapeHtml(q.ch)}</span>
+            </div>
+            <span class="badge" style="flex-shrink:0;background:${sc === 10 ? "var(--ok-soft)" : "var(--warn-soft)"};color:${sc === 10 ? "var(--ok)" : "var(--warn)"};">得分：${sc} / 10</span>
           </div>
-          <span class="badge" style="background:${sc === 10 ? "var(--ok-soft)" : "var(--warn-soft)"};color:${sc === 10 ? "var(--ok)" : "var(--warn)"};">本题得分：${sc} / 10</span>
+          <h2 class="q-title">${escapeHtml(q.title)}</h2>
         </div>
-        <h2 class="q-title">${escapeHtml(q.title)}</h2>
         <textarea class="exam-notes" data-exam-note="${idx}" placeholder="（可选）在此默写关键小标题或打草稿，然后展开下方清单自评...">${escapeHtml(item.note)}</textarea>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
           <button class="reveal-btn ${item.showKey ? "done" : ""}" data-exam-toggle="${idx}">${item.showKey ? "🔽 收起评分清单与答案" : "📋 展开评分小标题清单 & 自评打分"}</button>
@@ -3021,6 +3461,16 @@ function bindEvents() {
     render();
   });
 
+  // Global plain-language toggle
+  document.getElementById("btnToggleAllPlain").addEventListener("click", () => {
+    state.showPlainDefault = !state.showPlainDefault;
+    state.plainOverrides = {};
+    saveState(false);
+    updatePlainToggleBtn();
+    render();
+    showToast(state.showPlainDefault ? "💡 已全部展开大白话讲懂" : "🙈 已默认收起大白话，点击单题标题可单独展开");
+  });
+
   // Podcast launch buttons
   document.getElementById("btnPodcastCurrent").addEventListener("click", () => {
     const ids = getFilteredQuestions().map(q => q.id);
@@ -3041,6 +3491,27 @@ function bindEvents() {
 
   // Question list delegated interactions
   document.getElementById("qList").addEventListener("click", e => {
+    const plainToggle = e.target.closest("[data-toggle-plain]");
+    if (plainToggle) {
+      const qid = plainToggle.dataset.togglePlain;
+      const next = !isPlainExpanded(qid);
+      state.plainOverrides[qid] = next;
+      const layer = plainToggle.closest(".layer-plain");
+      if (layer) {
+        layer.classList.toggle("collapsed", !next);
+        plainToggle.setAttribute("aria-expanded", next ? "true" : "false");
+        const txt = plainToggle.querySelector(".plain-state-txt");
+        if (txt) txt.textContent = next ? "收起" : "展开";
+      }
+      return;
+    }
+
+    const zoomTrigger = e.target.closest("[data-zoom-svg]");
+    if (zoomTrigger) {
+      openSvgModal(zoomTrigger.dataset.zoomSvg);
+      return;
+    }
+
     const stBtn = e.target.closest("[data-set-st]");
     if (stBtn) {
       const qid = stBtn.dataset.qid;
@@ -3281,12 +3752,117 @@ function bindEvents() {
     document.getElementById("syncModal").classList.add("hidden");
     showToast("🗑 已重置本机进度");
   });
+  // SVG Lightbox controls
+  document.querySelectorAll("[data-svg-zoom]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      svgModalState.zoom = Number(btn.dataset.svgZoom) || 1;
+      applySvgModalTransform();
+    });
+  });
+  document.getElementById("btnSvgRotate").addEventListener("click", () => {
+    svgModalState.rotated = !svgModalState.rotated;
+    applySvgModalTransform();
+  });
+  document.getElementById("btnCloseSvg").addEventListener("click", closeSvgModal);
+  document.getElementById("svgModalStage").addEventListener("click", e => {
+    if (e.target.id === "svgModalStage") closeSvgModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !document.getElementById("svgModal").classList.contains("hidden")) {
+      closeSvgModal();
+    }
+  });
+  window.addEventListener("resize", () => {
+    syncTopbarHeight();
+    if (!document.getElementById("svgModal").classList.contains("hidden")) {
+      applySvgModalTransform();
+    }
+  });
+}
+
+// ===================== SVG Lightbox Viewer =====================
+const svgModalState = { qid: null, zoom: 1, rotated: false, vbW: 720, vbH: 250 };
+
+function openSvgModal(qid) {
+  const rawSvg = SVG_DIAGRAMS[qid];
+  if (!rawSvg) return;
+  const q = QUESTIONS.find(x => x.id === qid);
+  svgModalState.qid = qid;
+  svgModalState.zoom = 1;
+  svgModalState.rotated = false;
+
+  const vbMatch = rawSvg.match(/viewBox="[\d.\s-]+?([\d.]+)\s+([\d.]+)"/);
+  svgModalState.vbW = vbMatch ? Number(vbMatch[1]) || 720 : 720;
+  svgModalState.vbH = vbMatch ? Number(vbMatch[2]) || 250 : 250;
+
+  const safeSvg = rawSvg
+    .replace(/\bid="([^"]+)"/g, 'id="lb-$1"')
+    .replace(/url\(#([^)]+)\)/g, 'url(#lb-$1)');
+
+  document.getElementById("svgModalTitle").textContent = q ? `🧬 ${q.id} · ${q.title}` : `🧬 ${qid} 机制图解`;
+  document.getElementById("svgModalCanvas").innerHTML = safeSvg;
+  document.getElementById("svgModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  applySvgModalTransform();
+}
+
+function applySvgModalTransform() {
+  const canvas = document.getElementById("svgModalCanvas");
+  const svg = canvas.querySelector("svg");
+  if (!svg) return;
+
+  document.querySelectorAll("[data-svg-zoom]").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.svgZoom) === svgModalState.zoom);
+  });
+  const rotBtn = document.getElementById("btnSvgRotate");
+  if (rotBtn) rotBtn.classList.toggle("active", svgModalState.rotated);
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const ratio = svgModalState.vbW / svgModalState.vbH;
+
+  if (!svgModalState.rotated) {
+    canvas.classList.remove("rotated");
+    const baseW = Math.max(680, Math.min(vw - 32, 920));
+    const targetW = Math.round(baseW * svgModalState.zoom);
+    canvas.style.width = `${targetW}px`;
+    canvas.style.height = "auto";
+    canvas.style.display = "";
+    canvas.style.alignItems = "";
+    canvas.style.justifyContent = "";
+    svg.style.width = "100%";
+    svg.style.height = "auto";
+    svg.style.flexShrink = "";
+    svg.style.transform = "";
+    svg.style.margin = "";
+  } else {
+    canvas.classList.add("rotated");
+    const baseH = Math.max(540, Math.min(vh - 130, 860));
+    const svgW = Math.round(baseH * svgModalState.zoom);
+    const svgH = Math.round(svgW / ratio);
+    canvas.style.width = `${svgH + 24}px`;
+    canvas.style.height = `${svgW + 24}px`;
+    canvas.style.display = "flex";
+    canvas.style.alignItems = "center";
+    canvas.style.justifyContent = "center";
+    svg.style.width = `${svgW}px`;
+    svg.style.height = `${svgH}px`;
+    svg.style.flexShrink = "0";
+    svg.style.transform = "rotate(90deg)";
+  }
+}
+
+function closeSvgModal() {
+  document.getElementById("svgModal").classList.add("hidden");
+  document.getElementById("svgModalCanvas").innerHTML = "";
+  document.body.style.overflow = "";
 }
 
 // ===================== Init =====================
 loadState();
 initChapterOptions();
 bindEvents();
+syncTopbarHeight();
 
 // Support #sync=... one-click mobile binding link
 (function handleMagicSyncLink() {
