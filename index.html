@@ -2797,6 +2797,27 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;");
 }
 
+function cleanSkeletonText(str) {
+  return String(str || "")
+    .replace(/^\s*\d+[.、]\s*/, "")
+    .replace(/10\^-9/g, "10⁻⁹")
+    .replace(/10\^-10/g, "10⁻¹⁰")
+    .replace(/10\^4/g, "10⁴")
+    .replace(/10\^5/g, "10⁵")
+    .replace(/2\^n/g, "2ⁿ")
+    .replace(/Amp\^r/g, "Ampʳ");
+}
+
+function cleanMnemonicText(str) {
+  return String(str || "")
+    .replace(/10\^-9/g, "10⁻⁹")
+    .replace(/10\^-10/g, "10⁻¹⁰")
+    .replace(/10\^4/g, "10⁴")
+    .replace(/10\^5/g, "10⁵")
+    .replace(/2\^n/g, "2ⁿ")
+    .replace(/Amp\^r/g, "Ampʳ");
+}
+
 function formatRichText(text, maskKeywords) {
   const lines = text.split("\n");
   return lines.map(line => {
@@ -2926,8 +2947,8 @@ function renderQuestionCard(q) {
     bodyHtml += `
       <div class="layer layer-skeleton">
         <div class="layer-title"><span>🦴 考场得分骨架（小标题 + 速记口诀）</span></div>
-        <div class="mnemonic-box">口诀：${escapeHtml(q.mnemonic)}</div>
-        <ol class="skeleton-list">${q.skeleton.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        <div class="mnemonic-box">口诀：${escapeHtml(cleanMnemonicText(q.mnemonic))}</div>
+        <ol class="skeleton-list">${q.skeleton.map(s => `<li>${escapeHtml(cleanSkeletonText(s))}</li>`).join("")}</ol>
       </div>
       <div class="layer layer-answer">
         <div class="layer-title">
@@ -2949,9 +2970,9 @@ function renderQuestionCard(q) {
         ${stage > 0 ? `<button class="mini-btn" data-recall-id="${q.id}" data-step="0">↺ 重置</button>` : ""}
       </div>`;
     if (stage >= 1) {
-      bodyHtml += `<div class="layer layer-skeleton"><div class="mnemonic-box" style="margin-bottom:${stage >= 2 ? "10px" : "0"}">口诀：${escapeHtml(q.mnemonic)}</div>`;
+      bodyHtml += `<div class="layer layer-skeleton"><div class="mnemonic-box" style="margin-bottom:${stage >= 2 ? "10px" : "0"}">口诀：${escapeHtml(cleanMnemonicText(q.mnemonic))}</div>`;
       if (stage >= 2) {
-        bodyHtml += `<ol class="skeleton-list">${q.skeleton.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
+        bodyHtml += `<ol class="skeleton-list">${q.skeleton.map(s => `<li>${escapeHtml(cleanSkeletonText(s))}</li>`).join("")}</ol>`;
       }
       bodyHtml += `</div>`;
     }
@@ -2977,7 +2998,7 @@ function renderQuestionCard(q) {
             <button class="mini-btn" data-cloze-all="mask">🙈 全部遮罩</button>
           </span>
         </div>
-        <div class="mnemonic-box" style="margin-bottom:10px;">口诀提示：${escapeHtml(q.mnemonic)}</div>
+        <div class="mnemonic-box" style="margin-bottom:10px;">口诀提示：${escapeHtml(cleanMnemonicText(q.mnemonic))}</div>
         <div class="answer-body">${formatRichText(q.answer, true)}</div>
         ${q.extra ? `<div class="extra-box"><div class="extra-box-title">${escapeHtml(q.extra.title)}</div><ul style="margin:0;padding-left:18px;font-size:13.5px;">${q.extra.items.map(i => `<li style="margin-bottom:4px;">${escapeHtml(i)}</li>`).join("")}</ul></div>` : ""}
       </div>`;
@@ -3097,12 +3118,12 @@ function renderExamMode() {
         ${item.showKey ? `
           <div class="layer layer-skeleton" style="margin-top:12px;">
             <div class="layer-title"><span>☑️ 逐条勾选你答出来的得分点（自动计分）</span></div>
-            <div class="mnemonic-box">速记口诀：${escapeHtml(q.mnemonic)}</div>
+            <div class="mnemonic-box">速记口诀：${escapeHtml(cleanMnemonicText(q.mnemonic))}</div>
             <div class="exam-checklist">
               ${q.skeleton.map((pt, pIdx) => `
                 <label class="exam-check-item ${item.checks[pIdx] ? "checked" : ""}">
                   <input type="checkbox" data-exam-idx="${idx}" data-pt-idx="${pIdx}" ${item.checks[pIdx] ? "checked" : ""}>
-                  <span>${escapeHtml(pt)}</span>
+                  <span>${pIdx + 1}. ${escapeHtml(cleanSkeletonText(pt))}</span>
                 </label>`).join("")}
             </div>
           </div>
@@ -3154,85 +3175,270 @@ function render() {
 const PODCAST_STORAGE_KEY = "molbio_podcast_state_v1";
 const PODCAST_EPISODES = [
   {
-    id: "ep1",
-    file: "audio/ep1_clone_enzymes.mp3",
-    title: "第1期 · 绪论与工具酶",
-    sub: "Q01–Q09（9题）",
-    duration: 1365.94,
-    chapters: [
-      { id: "Q01", title: "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？", start: 11.76, end: 153.46 },
-      { id: "Q02", title: "试述 DNA 分子的结构及其生物学意义。", start: 154.18, end: 307.09 },
-      { id: "Q03", title: "何谓基因工程的四大里程碑和三大技术发明？", start: 307.81, end: 463.84 },
-      { id: "Q04", title: "什么是基因？何谓基因的新概念？其主要功能是什么？", start: 464.56, end: 623.8 },
-      { id: "Q05", title: "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。", start: 624.52, end: 780.74 },
-      { id: "Q06", title: "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？", start: 781.46, end: 924.35 },
-      { id: "Q07", title: "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？", start: 925.07, end: 1063.75 },
-      { id: "Q08", title: "简述分子克隆中平末端 DNA 片段连接的三种改进方法。", start: 1064.47, end: 1204.66 },
-      { id: "Q09", title: "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。", start: 1205.38, end: 1365.22 }
+    "id": "ep1",
+    "file": "audio/ep1_clone_enzymes.mp3",
+    "title": "第1期 · 绪论与工具酶",
+    "sub": "Q01–Q09（9题）",
+    "duration": 1353.03,
+    "chapters": [
+      {
+        "id": "Q01",
+        "title": "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？",
+        "start": 11.76,
+        "end": 152.73
+      },
+      {
+        "id": "Q02",
+        "title": "试述 DNA 分子的结构及其生物学意义。",
+        "start": 153.45,
+        "end": 305.66
+      },
+      {
+        "id": "Q03",
+        "title": "何谓基因工程的四大里程碑和三大技术发明？",
+        "start": 306.38,
+        "end": 460.11
+      },
+      {
+        "id": "Q04",
+        "title": "什么是基因？何谓基因的新概念？其主要功能是什么？",
+        "start": 460.83,
+        "end": 618.47
+      },
+      {
+        "id": "Q05",
+        "title": "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。",
+        "start": 619.19,
+        "end": 771.76
+      },
+      {
+        "id": "Q06",
+        "title": "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？",
+        "start": 772.48,
+        "end": 915.27
+      },
+      {
+        "id": "Q07",
+        "title": "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？",
+        "start": 915.99,
+        "end": 1052
+      },
+      {
+        "id": "Q08",
+        "title": "简述分子克隆中平末端 DNA 片段连接的三种改进方法。",
+        "start": 1052.72,
+        "end": 1191.98
+      },
+      {
+        "id": "Q09",
+        "title": "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。",
+        "start": 1192.7,
+        "end": 1352.3
+      }
     ]
   },
   {
-    id: "ep2",
-    file: "audio/ep2_vectors_library.mp3",
-    title: "第2期 · 克隆载体与文库",
-    sub: "Q10–Q18（9题）",
-    duration: 1505.96,
-    chapters: [
-      { id: "Q10", title: "什么是载体？优良载体应具备哪 6 个共同特征？", start: 11.81, end: 165.96 },
-      { id: "Q11", title: "什么是质粒？简述质粒的 5 个基本生物学特性。", start: 166.68, end: 314.2 },
-      { id: "Q12", title: "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。", start: 314.92, end: 491.18 },
-      { id: "Q13", title: "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？", start: 491.9, end: 634.78 },
-      { id: "Q14", title: "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）", start: 635.5, end: 785.34 },
-      { id: "Q15", title: "简述获取目的基因的四种常见方法。", start: 786.06, end: 923.17 },
-      { id: "Q16", title: "试述基因组 DNA 文库的构建步骤。", start: 923.89, end: 1094.89 },
-      { id: "Q17", title: "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。", start: 1095.61, end: 1331.14 },
-      { id: "Q18", title: "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。", start: 1331.86, end: 1505.24 }
+    "id": "ep2",
+    "file": "audio/ep2_vectors_library.mp3",
+    "title": "第2期 · 克隆载体与文库",
+    "sub": "Q10–Q18（9题）",
+    "duration": 1415.94,
+    "chapters": [
+      {
+        "id": "Q10",
+        "title": "什么是载体？优良载体应具备哪 6 个共同特征？",
+        "start": 11.81,
+        "end": 161.66
+      },
+      {
+        "id": "Q11",
+        "title": "什么是质粒？简述质粒的 5 个基本生物学特性。",
+        "start": 162.38,
+        "end": 235.67
+      },
+      {
+        "id": "Q12",
+        "title": "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。",
+        "start": 236.39,
+        "end": 412.39
+      },
+      {
+        "id": "Q13",
+        "title": "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？",
+        "start": 413.11,
+        "end": 555.45
+      },
+      {
+        "id": "Q14",
+        "title": "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）",
+        "start": 556.17,
+        "end": 705.8
+      },
+      {
+        "id": "Q15",
+        "title": "简述获取目的基因的四种常见方法。",
+        "start": 706.52,
+        "end": 840.9
+      },
+      {
+        "id": "Q16",
+        "title": "试述基因组 DNA 文库的构建步骤。",
+        "start": 841.62,
+        "end": 1008.58
+      },
+      {
+        "id": "Q17",
+        "title": "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。",
+        "start": 1009.3,
+        "end": 1241.12
+      },
+      {
+        "id": "Q18",
+        "title": "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。",
+        "start": 1241.84,
+        "end": 1415.22
+      }
     ]
   },
   {
-    id: "ep3",
-    file: "audio/ep3_pcr_hybrid.mp3",
-    title: "第3期 · PCR与核酸杂交",
-    sub: "Q19–Q24（6题）",
-    duration: 1050.69,
-    chapters: [
-      { id: "Q19", title: "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。", start: 12.27, end: 195.19 },
-      { id: "Q20", title: "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。", start: 195.91, end: 347.03 },
-      { id: "Q21", title: "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。", start: 347.75, end: 519.63 },
-      { id: "Q22", title: "举例说明 PCR 技术在医学或科研中的具体应用。", start: 520.35, end: 674.97 },
-      { id: "Q23", title: "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？", start: 675.69, end: 854.99 },
-      { id: "Q24", title: "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。", start: 855.71, end: 1049.97 }
+    "id": "ep3",
+    "file": "audio/ep3_pcr_hybrid.mp3",
+    "title": "第3期 · PCR与核酸杂交",
+    "sub": "Q19–Q24（6题）",
+    "duration": 1007.81,
+    "chapters": [
+      {
+        "id": "Q19",
+        "title": "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。",
+        "start": 12.38,
+        "end": 160.67
+      },
+      {
+        "id": "Q20",
+        "title": "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。",
+        "start": 161.39,
+        "end": 311.19
+      },
+      {
+        "id": "Q21",
+        "title": "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。",
+        "start": 311.91,
+        "end": 481.71
+      },
+      {
+        "id": "Q22",
+        "title": "举例说明 PCR 技术在医学或科研中的具体应用。",
+        "start": 482.43,
+        "end": 632.62
+      },
+      {
+        "id": "Q23",
+        "title": "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？",
+        "start": 633.34,
+        "end": 812.12
+      },
+      {
+        "id": "Q24",
+        "title": "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。",
+        "start": 812.84,
+        "end": 1007.09
+      }
     ]
   },
   {
-    id: "ep4",
-    file: "audio/ep4_mutation_ethics.mp3",
-    title: "第4期 · 突变/转基因/伦理",
-    sub: "Q25–Q31（7题）",
-    duration: 1231.56,
-    chapters: [
-      { id: "Q25", title: "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？", start: 12.12, end: 169.39 },
-      { id: "Q26", title: "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。", start: 170.11, end: 302.6 },
-      { id: "Q27", title: "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。", start: 303.32, end: 465.7 },
-      { id: "Q28", title: "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。", start: 466.42, end: 658.85 },
-      { id: "Q29", title: "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。", start: 659.57, end: 844.38 },
-      { id: "Q30", title: "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。", start: 845.1, end: 1030.34 },
-      { id: "Q31", title: "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。", start: 1031.06, end: 1230.84 }
+    "id": "ep4",
+    "file": "audio/ep4_mutation_ethics.mp3",
+    "title": "第4期 · 突变/转基因/伦理",
+    "sub": "Q25–Q31（7题）",
+    "duration": 1215.56,
+    "chapters": [
+      {
+        "id": "Q25",
+        "title": "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？",
+        "start": 12.12,
+        "end": 164.3
+      },
+      {
+        "id": "Q26",
+        "title": "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。",
+        "start": 165.02,
+        "end": 295.5
+      },
+      {
+        "id": "Q27",
+        "title": "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。",
+        "start": 296.22,
+        "end": 457.34
+      },
+      {
+        "id": "Q28",
+        "title": "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。",
+        "start": 458.06,
+        "end": 648.4
+      },
+      {
+        "id": "Q29",
+        "title": "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。",
+        "start": 649.12,
+        "end": 831.31
+      },
+      {
+        "id": "Q30",
+        "title": "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。",
+        "start": 832.03,
+        "end": 1016.69
+      },
+      {
+        "id": "Q31",
+        "title": "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。",
+        "start": 1017.41,
+        "end": 1214.84
+      }
     ]
   },
   {
-    id: "ep5",
-    file: "audio/ep5_supplement.mp3",
-    title: "第5期 · 补充高频考点",
-    sub: "S01–S06（6题）",
-    duration: 775.71,
-    chapters: [
-      { id: "S01", title: "基因工程常用的载体有哪些种类？", start: 11.88, end: 158.9 },
-      { id: "S02", title: "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？", start: 159.62, end: 297.46 },
-      { id: "S03", title: "如何实现目的基因的定向克隆？", start: 298.18, end: 410.19 },
-      { id: "S04", title: "分子克隆技术中常用的表达系统有哪几种？其特点如何？", start: 410.91, end: 545.04 },
-      { id: "S05", title: "列举三种常用的噬菌体载体，并简述其特点。", start: 545.76, end: 658.38 },
-      { id: "S06", title: "举例说明分子克隆技术在某一领域（如医学）的应用。", start: 659.1, end: 774.99 }
+    "id": "ep5",
+    "file": "audio/ep5_supplement.mp3",
+    "title": "第5期 · 补充高频考点",
+    "sub": "S01–S06（6题）",
+    "duration": 765.05,
+    "chapters": [
+      {
+        "id": "S01",
+        "title": "基因工程常用的载体有哪些种类？",
+        "start": 11.88,
+        "end": 159.22
+      },
+      {
+        "id": "S02",
+        "title": "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？",
+        "start": 159.94,
+        "end": 293.57
+      },
+      {
+        "id": "S03",
+        "title": "如何实现目的基因的定向克隆？",
+        "start": 294.29,
+        "end": 406.04
+      },
+      {
+        "id": "S04",
+        "title": "分子克隆技术中常用的表达系统有哪几种？其特点如何？",
+        "start": 406.76,
+        "end": 538.6
+      },
+      {
+        "id": "S05",
+        "title": "列举三种常用的噬菌体载体，并简述其特点。",
+        "start": 539.32,
+        "end": 649.57
+      },
+      {
+        "id": "S06",
+        "title": "举例说明分子克隆技术在某一领域（如医学）的应用。",
+        "start": 650.29,
+        "end": 764.33
+      }
     ]
   }
 ];
