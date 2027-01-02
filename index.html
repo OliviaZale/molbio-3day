@@ -1499,8 +1499,8 @@ body {
       </div>
       <div class="chip-group">
         <button class="mini-btn" id="btnToggleAllPlain" title="切换所有题目的大白话默认展开/收起">💡 展开大白话</button>
-        <button class="mini-btn primary" id="btnPodcastCurrent">🎧 播客选集</button>
-        <button class="mini-btn" id="btnPodcastWeak">🔥 听薄弱题</button>
+        <button class="mini-btn primary" id="btnPodcastCurrent">📝 连播简明答案</button>
+        <button class="mini-btn" id="btnPodcastWeak">🔥 连播薄弱题</button>
       </div>
     </div>
   </section>
@@ -1512,12 +1512,12 @@ body {
   <section id="qList" class="q-list"></section>
 </main>
 
-<!-- Floating Neural-Voice Podcast Player -->
+<!-- Floating Neural-Voice Podcast Player (37x2 Dual-Channel Continuous) -->
 <div class="audio-bar" id="audioBar">
   <audio id="podcastAudio" preload="metadata" playsinline></audio>
   <div class="podcast-drawer hidden" id="podcastDrawer">
     <div class="podcast-drawer-head">
-      <span>🎙️ 双人神经语音播客 · 点击题目精准跳转</span>
+      <span>🎙️ 双频道连播（37 题 × 2 独立音频）</span>
       <button class="mini-btn" id="btnCloseDrawer" type="button">✕ 收起</button>
     </div>
     <div class="podcast-ep-tabs" id="podcastEpTabs"></div>
@@ -1525,8 +1525,8 @@ body {
   </div>
   <div class="audio-inner">
     <div class="audio-top">
-      <div class="audio-now" id="audioNow" title="点击展开播客选集与题目时间轴">🎧 双人自然人声播客 · 点击「播客选集」或单题「听精讲」</div>
-      <button class="audio-drawer-btn" id="btnPodcastDrawer" type="button">📑 选集/章节</button>
+      <div class="audio-now" id="audioNow" title="点击展开双频道播放列表">🎧 简明答案连播就绪 · 点击「连播」或单题「直听答案」</div>
+      <button class="audio-drawer-btn" id="btnPodcastDrawer" type="button">📑 频道/列表</button>
     </div>
     <div class="audio-seek-row">
       <span class="audio-time" id="audioCurTime">00:00</span>
@@ -1535,13 +1535,14 @@ body {
     </div>
     <div class="audio-controls">
       <div class="audio-btns">
-        <button class="a-btn" id="btnSeekBack15" type="button" title="后退 15 秒">-15s</button>
+        <button class="a-btn" id="btnTrackPrev" type="button" title="上一题">⏮</button>
         <button class="a-btn" id="btnSeekBack5" type="button" title="后退 5 秒">-5s</button>
         <button class="a-btn play-main" id="btnAudioPlay" type="button">▶ 播放</button>
         <button class="a-btn" id="btnSeekFwd5" type="button" title="前进 5 秒">+5s</button>
-        <button class="a-btn" id="btnSeekFwd15" type="button" title="前进 15 秒">+15s</button>
+        <button class="a-btn" id="btnTrackNext" type="button" title="下一题">⏭</button>
       </div>
       <div class="audio-btns">
+        <button class="a-btn" id="btnLoopOne" type="button" title="单题循环">🔁</button>
         <select class="a-select" id="audioRateSelect" title="播放倍速">
           <option value="0.75">0.75x</option>
           <option value="1" selected>1.0x</option>
@@ -3062,8 +3063,8 @@ function renderQuestionCard(q) {
           <button class="st-btn ${st === "mastered" ? "active-mastered" : ""}" data-set-st="mastered" data-qid="${q.id}">已掌握</button>
         </div>
         <div class="card-tools">
-          <button class="mini-btn primary" type="button" data-speak-one="${q.id}">🔊 听全题</button>
-          <button class="mini-btn" type="button" data-speak-answer="${q.id}">📝 直听答案</button>
+          <button class="mini-btn" type="button" data-speak-one="${q.id}">🦴 听讲解</button>
+          <button class="mini-btn primary" type="button" data-speak-answer="${q.id}">📝 直听答案</button>
         </div>
       </div>
       ${bodyHtml}
@@ -3210,326 +3211,320 @@ function render() {
   container.innerHTML = list.map(renderQuestionCard).join("");
 }
 
-// ===================== HTML5 Neural-Voice Podcast Engine =====================
-const PODCAST_STORAGE_KEY = "molbio_podcast_state_v1";
-const PODCAST_EPISODES = [
+// ===================== HTML5 Neural-Voice Podcast Engine (37x2 Dual-Channel) =====================
+const PODCAST_STORAGE_KEY = "molbio_podcast_state_v2";
+const PODCAST_TRACKS = [
   {
-    "id": "ep1",
-    "file": "audio/ep1_clone_enzymes.mp3",
-    "title": "第1期 · 绪论与工具酶",
-    "sub": "Q01–Q09（9题）",
-    "duration": 1418.47,
-    "chapters": [
-      {
-        "id": "Q01",
-        "title": "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？",
-        "start": 12.19,
-        "answerStart": 84.91,
-        "end": 159.65
-      },
-      {
-        "id": "Q02",
-        "title": "试述 DNA 分子的结构及其生物学意义。",
-        "start": 160.37,
-        "answerStart": 222.94,
-        "end": 319.51
-      },
-      {
-        "id": "Q03",
-        "title": "何谓基因工程的四大里程碑和三大技术发明？",
-        "start": 320.23,
-        "answerStart": 384.91,
-        "end": 482.62
-      },
-      {
-        "id": "Q04",
-        "title": "什么是基因？何谓基因的新概念？其主要功能是什么？",
-        "start": 483.34,
-        "answerStart": 554.04,
-        "end": 649.08
-      },
-      {
-        "id": "Q05",
-        "title": "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。",
-        "start": 649.8,
-        "answerStart": 711.29,
-        "end": 808.49
-      },
-      {
-        "id": "Q06",
-        "title": "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？",
-        "start": 809.21,
-        "answerStart": 876.36,
-        "end": 958.32
-      },
-      {
-        "id": "Q07",
-        "title": "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？",
-        "start": 959.04,
-        "answerStart": 1035.91,
-        "end": 1103.4
-      },
-      {
-        "id": "Q08",
-        "title": "简述分子克隆中平末端 DNA 片段连接的三种改进方法。",
-        "start": 1104.12,
-        "answerStart": 1167.79,
-        "end": 1250.06
-      },
-      {
-        "id": "Q09",
-        "title": "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。",
-        "start": 1250.78,
-        "answerStart": 1328.71,
-        "end": 1417.75
-      }
-    ]
+    "id": "Q01",
+    "title": "真核细胞基因组中的基因常有内含子存在，能否在原核细胞中直接表达？为什么？",
+    "guideFile": "audio/tracks/Q01_guide.mp3",
+    "guideDur": 69.62,
+    "answerFile": "audio/tracks/Q01_answer.mp3",
+    "answerDur": 72.79
   },
   {
-    "id": "ep2",
-    "file": "audio/ep2_vectors_library.mp3",
-    "title": "第2期 · 克隆载体与文库",
-    "sub": "Q10–Q18（9题）",
-    "duration": 1556.42,
-    "chapters": [
-      {
-        "id": "Q10",
-        "title": "什么是载体？优良载体应具备哪 6 个共同特征？",
-        "start": 12.24,
-        "answerStart": 73.68,
-        "end": 168.7
-      },
-      {
-        "id": "Q11",
-        "title": "什么是质粒？简述质粒的 5 个基本生物学特性。",
-        "start": 169.42,
-        "answerStart": 228.62,
-        "end": 319.61
-      },
-      {
-        "id": "Q12",
-        "title": "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。",
-        "start": 320.33,
-        "answerStart": 400.54,
-        "end": 505.06
-      },
-      {
-        "id": "Q13",
-        "title": "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？",
-        "start": 505.78,
-        "answerStart": 573.48,
-        "end": 654.72
-      },
-      {
-        "id": "Q14",
-        "title": "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）",
-        "start": 655.44,
-        "answerStart": 727.2,
-        "end": 812.26
-      },
-      {
-        "id": "Q15",
-        "title": "简述获取目的基因的四种常见方法。",
-        "start": 812.98,
-        "answerStart": 865.63,
-        "end": 953.26
-      },
-      {
-        "id": "Q16",
-        "title": "试述基因组 DNA 文库的构建步骤。",
-        "start": 953.98,
-        "answerStart": 1024.51,
-        "end": 1128.19
-      },
-      {
-        "id": "Q17",
-        "title": "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。",
-        "start": 1128.91,
-        "answerStart": 1230.38,
-        "end": 1374.53
-      },
-      {
-        "id": "Q18",
-        "title": "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。",
-        "start": 1375.25,
-        "answerStart": 1449.34,
-        "end": 1555.7
-      }
-    ]
+    "id": "Q02",
+    "title": "试述 DNA 分子的结构及其生物学意义。",
+    "guideFile": "audio/tracks/Q02_guide.mp3",
+    "guideDur": 57.26,
+    "answerFile": "audio/tracks/Q02_answer.mp3",
+    "answerDur": 94.01
   },
   {
-    "id": "ep3",
-    "file": "audio/ep3_pcr_hybrid.mp3",
-    "title": "第3期 · PCR与核酸杂交",
-    "sub": "Q19–Q24（6题）",
-    "duration": 1086.82,
-    "chapters": [
-      {
-        "id": "Q19",
-        "title": "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。",
-        "start": 12.86,
-        "answerStart": 100.3,
-        "end": 201.31
-      },
-      {
-        "id": "Q20",
-        "title": "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。",
-        "start": 202.03,
-        "answerStart": 279.29,
-        "end": 356.57
-      },
-      {
-        "id": "Q21",
-        "title": "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。",
-        "start": 357.29,
-        "answerStart": 440.76,
-        "end": 536.66
-      },
-      {
-        "id": "Q22",
-        "title": "举例说明 PCR 技术在医学或科研中的具体应用。",
-        "start": 537.38,
-        "answerStart": 606.98,
-        "end": 694.63
-      },
-      {
-        "id": "Q23",
-        "title": "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？",
-        "start": 695.35,
-        "answerStart": 776.98,
-        "end": 882.58
-      },
-      {
-        "id": "Q24",
-        "title": "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。",
-        "start": 883.3,
-        "answerStart": 964.49,
-        "end": 1086.1
-      }
-    ]
+    "id": "Q03",
+    "title": "何谓基因工程的四大里程碑和三大技术发明？",
+    "guideFile": "audio/tracks/Q03_guide.mp3",
+    "guideDur": 62.21,
+    "answerFile": "audio/tracks/Q03_answer.mp3",
+    "answerDur": 94.82
   },
   {
-    "id": "ep4",
-    "file": "audio/ep4_mutation_ethics.mp3",
-    "title": "第4期 · 突变/转基因/伦理",
-    "sub": "Q25–Q31（7题）",
-    "duration": 1272.86,
-    "chapters": [
-      {
-        "id": "Q25",
-        "title": "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？",
-        "start": 12.58,
-        "answerStart": 90.98,
-        "end": 172.75
-      },
-      {
-        "id": "Q26",
-        "title": "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。",
-        "start": 173.47,
-        "answerStart": 236.52,
-        "end": 309.38
-      },
-      {
-        "id": "Q27",
-        "title": "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。",
-        "start": 310.1,
-        "answerStart": 393.7,
-        "end": 477.96
-      },
-      {
-        "id": "Q28",
-        "title": "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。",
-        "start": 478.68,
-        "answerStart": 577.18,
-        "end": 678.86
-      },
-      {
-        "id": "Q29",
-        "title": "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。",
-        "start": 679.58,
-        "answerStart": 770.81,
-        "end": 869.62
-      },
-      {
-        "id": "Q30",
-        "title": "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。",
-        "start": 870.34,
-        "answerStart": 965.88,
-        "end": 1063.49
-      },
-      {
-        "id": "Q31",
-        "title": "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。",
-        "start": 1064.21,
-        "answerStart": 1158.6,
-        "end": 1272.14
-      }
-    ]
+    "id": "Q04",
+    "title": "什么是基因？何谓基因的新概念？其主要功能是什么？",
+    "guideFile": "audio/tracks/Q04_guide.mp3",
+    "guideDur": 67.1,
+    "answerFile": "audio/tracks/Q04_answer.mp3",
+    "answerDur": 90.53
   },
   {
-    "id": "ep5",
-    "file": "audio/ep5_supplement.mp3",
-    "title": "第5期 · 补充高频考点",
-    "sub": "S01–S06（6题）",
-    "duration": 798.74,
-    "chapters": [
-      {
-        "id": "S01",
-        "title": "基因工程常用的载体有哪些种类？",
-        "start": 12.31,
-        "answerStart": 86.14,
-        "end": 165.65
-      },
-      {
-        "id": "S02",
-        "title": "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？",
-        "start": 166.37,
-        "answerStart": 235.1,
-        "end": 306.34
-      },
-      {
-        "id": "S03",
-        "title": "如何实现目的基因的定向克隆？",
-        "start": 307.06,
-        "answerStart": 368.35,
-        "end": 424.25
-      },
-      {
-        "id": "S04",
-        "title": "分子克隆技术中常用的表达系统有哪几种？其特点如何？",
-        "start": 424.97,
-        "answerStart": 491.5,
-        "end": 562.39
-      },
-      {
-        "id": "S05",
-        "title": "列举三种常用的噬菌体载体，并简述其特点。",
-        "start": 563.11,
-        "answerStart": 624.02,
-        "end": 678.24
-      },
-      {
-        "id": "S06",
-        "title": "举例说明分子克隆技术在某一领域（如医学）的应用。",
-        "start": 678.96,
-        "answerStart": 732.79,
-        "end": 798.02
-      }
-    ]
+    "id": "Q05",
+    "title": "试述分子克隆（利用分子克隆方法克隆一个目的基因）的基本流程。",
+    "guideFile": "audio/tracks/Q05_guide.mp3",
+    "guideDur": 57.84,
+    "answerFile": "audio/tracks/Q05_answer.mp3",
+    "answerDur": 94.46
+  },
+  {
+    "id": "Q06",
+    "title": "什么是限制性核酸内切酶？按切割方式产生的末端有哪些类型？",
+    "guideFile": "audio/tracks/Q06_guide.mp3",
+    "guideDur": 65.93,
+    "answerFile": "audio/tracks/Q06_answer.mp3",
+    "answerDur": 79.63
+  },
+  {
+    "id": "Q07",
+    "title": "什么是 DNA 连接酶？催化什么反应？T4 DNA 连接酶与大肠杆菌 DNA 连接酶有何区别？",
+    "guideFile": "audio/tracks/Q07_guide.mp3",
+    "guideDur": 73.06,
+    "answerFile": "audio/tracks/Q07_answer.mp3",
+    "answerDur": 63.12
+  },
+  {
+    "id": "Q08",
+    "title": "简述分子克隆中平末端 DNA 片段连接的三种改进方法。",
+    "guideFile": "audio/tracks/Q08_guide.mp3",
+    "guideDur": 59.95,
+    "answerFile": "audio/tracks/Q08_answer.mp3",
+    "answerDur": 80.06
+  },
+  {
+    "id": "Q09",
+    "title": "在质粒单酶切或平末端连接中，如何避免载体自身环化？简述去磷酸化处理的原理。",
+    "guideFile": "audio/tracks/Q09_guide.mp3",
+    "guideDur": 68.93,
+    "answerFile": "audio/tracks/Q09_answer.mp3",
+    "answerDur": 82.39
+  },
+  {
+    "id": "Q10",
+    "title": "什么是载体？优良载体应具备哪 6 个共同特征？",
+    "guideFile": "audio/tracks/Q10_guide.mp3",
+    "guideDur": 58.97,
+    "answerFile": "audio/tracks/Q10_answer.mp3",
+    "answerDur": 92.09
+  },
+  {
+    "id": "Q11",
+    "title": "什么是质粒？简述质粒的 5 个基本生物学特性。",
+    "guideFile": "audio/tracks/Q11_guide.mp3",
+    "guideDur": 56.62,
+    "answerFile": "audio/tracks/Q11_answer.mp3",
+    "answerDur": 87.55
+  },
+  {
+    "id": "Q12",
+    "title": "简述 pUC 系列质粒的 α-互补机制及蓝白斑筛选原理。",
+    "guideFile": "audio/tracks/Q12_guide.mp3",
+    "guideDur": 74.66,
+    "answerFile": "audio/tracks/Q12_answer.mp3",
+    "answerDur": 100.13
+  },
+  {
+    "id": "Q13",
+    "title": "什么是黏性质粒（Cosmid，柯斯质粒）？它有哪些核心特点？",
+    "guideFile": "audio/tracks/Q13_guide.mp3",
+    "guideDur": 64.78,
+    "answerFile": "audio/tracks/Q13_answer.mp3",
+    "answerDur": 76.54
+  },
+  {
+    "id": "Q14",
+    "title": "重组 DNA 导入宿主细胞有哪些方式？（转化、转染、转导的区别及常用方法）",
+    "guideFile": "audio/tracks/Q14_guide.mp3",
+    "guideDur": 68.52,
+    "answerFile": "audio/tracks/Q14_answer.mp3",
+    "answerDur": 80.06
+  },
+  {
+    "id": "Q15",
+    "title": "简述获取目的基因的四种常见方法。",
+    "guideFile": "audio/tracks/Q15_guide.mp3",
+    "guideDur": 50.18,
+    "answerFile": "audio/tracks/Q15_answer.mp3",
+    "answerDur": 85.75
+  },
+  {
+    "id": "Q16",
+    "title": "试述基因组 DNA 文库的构建步骤。",
+    "guideFile": "audio/tracks/Q16_guide.mp3",
+    "guideDur": 67.85,
+    "answerFile": "audio/tracks/Q16_answer.mp3",
+    "answerDur": 100.97
+  },
+  {
+    "id": "Q17",
+    "title": "试述 cDNA 文库的构建过程（含第二链合成方法），并比较其与基因组 DNA 文库的差异。",
+    "guideFile": "audio/tracks/Q17_guide.mp3",
+    "guideDur": 98.64,
+    "answerFile": "audio/tracks/Q17_answer.mp3",
+    "answerDur": 139.44
+  },
+  {
+    "id": "Q18",
+    "title": "简述从基因组 DNA 文库和 cDNA 文库中筛选目的基因的常用方法及二者差异。",
+    "guideFile": "audio/tracks/Q18_guide.mp3",
+    "guideDur": 67.42,
+    "answerFile": "audio/tracks/Q18_answer.mp3",
+    "answerDur": 98.04
+  },
+  {
+    "id": "Q19",
+    "title": "什么是 PCR？试述 PCR 的基本原理、特点及基本步骤。",
+    "guideFile": "audio/tracks/Q19_guide.mp3",
+    "guideDur": 84.6,
+    "answerFile": "audio/tracks/Q19_answer.mp3",
+    "answerDur": 100.13
+  },
+  {
+    "id": "Q20",
+    "title": "什么是逆转录 PCR（RT-PCR）？试述其基本原理与关键要求。",
+    "guideFile": "audio/tracks/Q20_guide.mp3",
+    "guideDur": 73.63,
+    "answerFile": "audio/tracks/Q20_answer.mp3",
+    "answerDur": 76.25
+  },
+  {
+    "id": "Q21",
+    "title": "试述重组 PCR（重叠延伸 PCR）的原理及其两大应用。",
+    "guideFile": "audio/tracks/Q21_guide.mp3",
+    "guideDur": 80.57,
+    "answerFile": "audio/tracks/Q21_answer.mp3",
+    "answerDur": 92.21
+  },
+  {
+    "id": "Q22",
+    "title": "举例说明 PCR 技术在医学或科研中的具体应用。",
+    "guideFile": "audio/tracks/Q22_guide.mp3",
+    "guideDur": 65.86,
+    "answerFile": "audio/tracks/Q22_answer.mp3",
+    "answerDur": 84.48
+  },
+  {
+    "id": "Q23",
+    "title": "什么是核酸分子杂交？什么是原位杂交？核酸分子杂交有哪些主要类型？",
+    "guideFile": "audio/tracks/Q23_guide.mp3",
+    "guideDur": 78.26,
+    "answerFile": "audio/tracks/Q23_answer.mp3",
+    "answerDur": 102
+  },
+  {
+    "id": "Q24",
+    "title": "什么是 Southern 杂交和 Northern 杂交？二者有何异同？试述膜上印迹杂交（滤膜杂交）的 7 个基本步骤。",
+    "guideFile": "audio/tracks/Q24_guide.mp3",
+    "guideDur": 74.64,
+    "answerFile": "audio/tracks/Q24_answer.mp3",
+    "answerDur": 117.07
+  },
+  {
+    "id": "Q25",
+    "title": "什么是基因突变、基因突变技术？什么是自发突变、诱发突变与定向突变？",
+    "guideFile": "audio/tracks/Q25_guide.mp3",
+    "guideDur": 75.34,
+    "answerFile": "audio/tracks/Q25_answer.mp3",
+    "answerDur": 79.3
+  },
+  {
+    "id": "Q26",
+    "title": "试述基因突变中的同义突变、错义突变和无义突变的概念及影响。",
+    "guideFile": "audio/tracks/Q26_guide.mp3",
+    "guideDur": 58.01,
+    "answerFile": "audio/tracks/Q26_answer.mp3",
+    "answerDur": 71.14
+  },
+  {
+    "id": "Q27",
+    "title": "什么是 DNA 定位诱变技术？简述常用的点突变技术及其基本原理。",
+    "guideFile": "audio/tracks/Q27_guide.mp3",
+    "guideDur": 80.9,
+    "answerFile": "audio/tracks/Q27_answer.mp3",
+    "answerDur": 80.69
+  },
+  {
+    "id": "Q28",
+    "title": "什么是转基因动物？简述其经典制备方法及应用实例（重点：乳腺生物反应器）。",
+    "guideFile": "audio/tracks/Q28_guide.mp3",
+    "guideDur": 92.33,
+    "answerFile": "audio/tracks/Q28_answer.mp3",
+    "answerDur": 97.44
+  },
+  {
+    "id": "Q29",
+    "title": "什么是基因敲除技术？简述其原理（及基因敲除小鼠制备步骤）并举例说明其应用。",
+    "guideFile": "audio/tracks/Q29_guide.mp3",
+    "guideDur": 86.02,
+    "answerFile": "audio/tracks/Q29_answer.mp3",
+    "answerDur": 95.28
+  },
+  {
+    "id": "Q30",
+    "title": "什么是动物克隆技术？以克隆羊“多莉”为例说明其原理与重大意义。",
+    "guideFile": "audio/tracks/Q30_guide.mp3",
+    "guideDur": 91.68,
+    "answerFile": "audio/tracks/Q30_answer.mp3",
+    "answerDur": 93.22
+  },
+  {
+    "id": "Q31",
+    "title": "【开放性伦理/观点题】谈谈你对“基因编辑婴儿”、“克隆人（及治疗性克隆）”或“转基因食品”的看法。",
+    "guideFile": "audio/tracks/Q31_guide.mp3",
+    "guideDur": 86.83,
+    "answerFile": "audio/tracks/Q31_answer.mp3",
+    "answerDur": 111.58
+  },
+  {
+    "id": "S01",
+    "title": "基因工程常用的载体有哪些种类？",
+    "guideFile": "audio/tracks/S01_guide.mp3",
+    "guideDur": 71.59,
+    "answerFile": "audio/tracks/S01_answer.mp3",
+    "answerDur": 74.04
+  },
+  {
+    "id": "S02",
+    "title": "如何从克隆得到的基因重组体中鉴定目的基因的存在和正确性？",
+    "guideFile": "audio/tracks/S02_guide.mp3",
+    "guideDur": 65.64,
+    "answerFile": "audio/tracks/S02_answer.mp3",
+    "answerDur": 66.05
+  },
+  {
+    "id": "S03",
+    "title": "如何实现目的基因的定向克隆？",
+    "guideFile": "audio/tracks/S03_guide.mp3",
+    "guideDur": 58.68,
+    "answerFile": "audio/tracks/S03_answer.mp3",
+    "answerDur": 54.5
+  },
+  {
+    "id": "S04",
+    "title": "分子克隆技术中常用的表达系统有哪几种？其特点如何？",
+    "guideFile": "audio/tracks/S04_guide.mp3",
+    "guideDur": 64.1,
+    "answerFile": "audio/tracks/S04_answer.mp3",
+    "answerDur": 66.19
+  },
+  {
+    "id": "S05",
+    "title": "列举三种常用的噬菌体载体，并简述其特点。",
+    "guideFile": "audio/tracks/S05_guide.mp3",
+    "guideDur": 58.06,
+    "answerFile": "audio/tracks/S05_answer.mp3",
+    "answerDur": 52.7
+  },
+  {
+    "id": "S06",
+    "title": "举例说明分子克隆技术在某一领域（如医学）的应用。",
+    "guideFile": "audio/tracks/S06_guide.mp3",
+    "guideDur": 50.98,
+    "answerFile": "audio/tracks/S06_answer.mp3",
+    "answerDur": 63.29
   }
 ];
 
 const podcastState = {
-  epId: "ep1",
-  drawerEpId: "ep1",
-  positions: {},
+  channel: "answer", // "answer" (简明答案连播) | "guide" (读题+口诀+骨架连播)
+  drawerChannel: "answer",
+  weakOnly: false,
+  loopOne: false,
+  currentQid: "Q01",
+  positions: {}, // { "answer:Q01": 12.5 }
   rate: 1.0,
   playing: false,
-  currentQid: null,
   isSeeking: false,
   seekLockUntil: 0,
   pendingSeek: null,
-  triedRootFallback: false,
+  fallbackTier: 0,
   wantAutoPlay: false,
   lastSavedAt: 0
 };
@@ -3541,24 +3536,28 @@ function formatClock(sec) {
   return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
 
-function getEpisodeById(epId) {
-  return PODCAST_EPISODES.find(e => e.id === epId) || PODCAST_EPISODES[0];
+function getTrackByQid(qid) {
+  return PODCAST_TRACKS.find(t => t.id === qid) || PODCAST_TRACKS[0];
 }
 
-function findChapterForQid(qid) {
-  for (const ep of PODCAST_EPISODES) {
-    const ch = ep.chapters.find(c => c.id === qid);
-    if (ch) return { ep, ch };
-  }
-  return null;
+function getTrackFile(track, channel, tier = 0) {
+  const base = channel === "guide" ? track.guideFile : track.answerFile;
+  const filename = base.split("/").pop();
+  if (tier === 0) return base;             // audio/tracks/Q01_answer.mp3
+  if (tier === 1) return "audio/" + filename; // audio/Q01_answer.mp3
+  return filename;                         // Q01_answer.mp3 (repo root)
 }
 
-function getChapterAtTime(ep, sec) {
-  if (!ep) return null;
-  for (let i = ep.chapters.length - 1; i >= 0; i--) {
-    if (sec >= ep.chapters[i].start - 0.3) return ep.chapters[i];
-  }
-  return null;
+function getTrackDur(track, channel) {
+  return channel === "guide" ? track.guideDur : track.answerDur;
+}
+
+function getActivePlaylist() {
+  if (!podcastState.weakOnly) return PODCAST_TRACKS;
+  const weak = PODCAST_TRACKS.filter(t => state.statuses[t.id] === "fuzzy");
+  if (weak.length) return weak;
+  const unmastered = PODCAST_TRACKS.filter(t => state.statuses[t.id] !== "mastered");
+  return unmastered.length ? unmastered : PODCAST_TRACKS;
 }
 
 function loadPodcastState() {
@@ -3566,16 +3565,17 @@ function loadPodcastState() {
     const raw = localStorage.getItem(PODCAST_STORAGE_KEY);
     if (raw) {
       const saved = JSON.parse(raw);
-      if (saved.epId && PODCAST_EPISODES.some(e => e.id === saved.epId)) {
-        podcastState.epId = saved.epId;
-        podcastState.drawerEpId = saved.epId;
+      if (saved.channel === "answer" || saved.channel === "guide") {
+        podcastState.channel = saved.channel;
+        podcastState.drawerChannel = saved.channel;
       }
-      if (saved.positions && typeof saved.positions === "object") {
-        podcastState.positions = saved.positions;
+      if (saved.currentQid && PODCAST_TRACKS.some(t => t.id === saved.currentQid)) {
+        podcastState.currentQid = saved.currentQid;
       }
-      if (saved.rate && Number(saved.rate) >= 0.5 && Number(saved.rate) <= 2.5) {
-        podcastState.rate = Number(saved.rate);
-      }
+      if (typeof saved.weakOnly === "boolean") podcastState.weakOnly = saved.weakOnly;
+      if (typeof saved.loopOne === "boolean") podcastState.loopOne = saved.loopOne;
+      if (saved.positions && typeof saved.positions === "object") podcastState.positions = saved.positions;
+      if (saved.rate && Number(saved.rate) >= 0.5 && Number(saved.rate) <= 2.5) podcastState.rate = Number(saved.rate);
     }
   } catch (e) {}
 }
@@ -3586,7 +3586,10 @@ function savePodcastState(force = false) {
   podcastState.lastSavedAt = now;
   try {
     localStorage.setItem(PODCAST_STORAGE_KEY, JSON.stringify({
-      epId: podcastState.epId,
+      channel: podcastState.channel,
+      currentQid: podcastState.currentQid,
+      weakOnly: podcastState.weakOnly,
+      loopOne: podcastState.loopOne,
       positions: podcastState.positions,
       rate: podcastState.rate
     }));
@@ -3615,92 +3618,90 @@ function updateSeekSliderUI(curSec, durSec) {
   document.getElementById("audioDurTime").textContent = formatClock(dur);
 }
 
-function updatePodcastNowLabel(ep, sec) {
-  const ch = getChapterAtTime(ep, sec);
-  const el = document.getElementById("audioNow");
-  const playBtn = document.getElementById("btnAudioPlay");
-  if (ch) {
-    const inAnswer = typeof ch.answerStart === "number" && sec >= ch.answerStart - 0.3;
-    const segTag = inAnswer ? "📝答案" : "🦴骨架";
-    el.textContent = `🎧 ${ep.title.split(" · ")[0]} · ${ch.id}[${segTag}] ${ch.title}`;
-    const segKey = `${ch.id}:${inAnswer ? "ans" : "sk"}`;
-    if (podcastState.currentQid !== ch.id || podcastState.currentSegKey !== segKey) {
-      podcastState.currentQid = ch.id;
-      podcastState.currentSegKey = segKey;
-      highlightSpeakingCard(podcastState.playing ? ch.id : null, false);
-      renderPodcastChapterList();
-    }
-  } else {
-    el.textContent = `🎧 ${ep.title} · 开场导学`;
-    if (podcastState.currentQid !== null) {
-      podcastState.currentQid = null;
-      podcastState.currentSegKey = null;
-      highlightSpeakingCard(null, false);
-      renderPodcastChapterList();
-    }
+function updatePodcastHeaderUI() {
+  const track = getTrackByQid(podcastState.currentQid);
+  const tag = podcastState.channel === "answer" ? "📝简明答案" : "🦴讲解骨架";
+  const weakTag = podcastState.weakOnly ? "·薄弱" : "";
+  document.getElementById("audioNow").textContent = `🎧 [${tag}${weakTag}] ${track.id} ${track.title}`;
+  document.getElementById("btnAudioPlay").textContent = podcastState.playing ? "⏸ 暂停" : "▶ 播放";
+  const loopBtn = document.getElementById("btnLoopOne");
+  if (loopBtn) {
+    loopBtn.style.background = podcastState.loopOne ? "var(--primary-soft)" : "";
+    loopBtn.style.borderColor = podcastState.loopOne ? "var(--primary)" : "";
+    loopBtn.style.color = podcastState.loopOne ? "var(--primary)" : "";
+    loopBtn.textContent = podcastState.loopOne ? "🔂" : "🔁";
   }
-  playBtn.textContent = podcastState.playing ? "⏸ 暂停" : "▶ 播放";
 }
 
 function renderPodcastDrawer() {
   const epTabs = document.getElementById("podcastEpTabs");
-  epTabs.innerHTML = PODCAST_EPISODES.map(ep => `
-    <button class="podcast-ep-tab ${ep.id === podcastState.drawerEpId ? "active" : ""}" type="button" data-ep-tab="${ep.id}">
-      ${escapeHtml(ep.title)} (${formatClock(ep.duration)})
+  const totalAns = PODCAST_TRACKS.reduce((s, t) => s + t.answerDur, 0);
+  const totalGuide = PODCAST_TRACKS.reduce((s, t) => s + t.guideDur, 0);
+  epTabs.innerHTML = `
+    <button class="podcast-ep-tab ${podcastState.drawerChannel === "answer" ? "active" : ""}" type="button" data-ch-tab="answer">
+      📝 简明答案连播 (37题 · ${formatClock(totalAns)})
     </button>
-  `).join("");
+    <button class="podcast-ep-tab ${podcastState.drawerChannel === "guide" ? "active" : ""}" type="button" data-ch-tab="guide">
+      🦴 讲解骨架连播 (37题 · ${formatClock(totalGuide)})
+    </button>
+    <button class="podcast-ep-tab ${podcastState.weakOnly ? "active" : ""}" type="button" id="btnDrawerWeakToggle">
+      🔥 ${podcastState.weakOnly ? "已开：仅连播薄弱题" : "仅连播薄弱题"}
+    </button>
+  `;
   renderPodcastChapterList();
 }
 
 function renderPodcastChapterList() {
   const listEl = document.getElementById("podcastChList");
   if (!listEl) return;
-  const ep = getEpisodeById(podcastState.drawerEpId);
-  listEl.innerHTML = ep.chapters.map(ch => {
-    const isActive = podcastState.epId === ep.id && podcastState.currentQid === ch.id;
-    const isSkActive = isActive && podcastState.currentSegKey === `${ch.id}:sk`;
-    const isAnsActive = isActive && podcastState.currentSegKey === `${ch.id}:ans`;
+  const ch = podcastState.drawerChannel;
+  const list = getActivePlaylist();
+  listEl.innerHTML = list.map(t => {
+    const isActive = podcastState.channel === ch && podcastState.currentQid === t.id;
+    const dur = getTrackDur(t, ch);
     return `
       <div class="podcast-ch-item ${isActive ? "active" : ""}">
-        <button class="podcast-ch-main" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.start}" data-jump-qid="${ch.id}">
-          <b>${ch.id}</b> · ${escapeHtml(ch.title)}
+        <button class="podcast-ch-main" type="button" data-play-qid="${t.id}" data-play-ch="${ch}">
+          <b>${t.id}</b> · ${escapeHtml(t.title)}
         </button>
         <div class="podcast-ch-jumps">
-          <button class="podcast-jump-pill ${isSkActive ? "active-seg" : ""}" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.start}" data-jump-qid="${ch.id}" title="跳到读题与得分骨架">🦴 ${formatClock(ch.start)}</button>
-          ${typeof ch.answerStart === "number" ? `<button class="podcast-jump-pill ans ${isAnsActive ? "active-seg" : ""}" type="button" data-jump-ep="${ep.id}" data-jump-sec="${ch.answerStart}" data-jump-qid="${ch.id}" title="直跳考场简明答案">📝 ${formatClock(ch.answerStart)}</button>` : ""}
+          <button class="podcast-jump-pill ${isActive ? "active-seg" : ""}" type="button" data-play-qid="${t.id}" data-play-ch="${ch}">${ch === "answer" ? "📝" : "🦴"} ${formatClock(dur)}</button>
         </div>
       </div>`;
   }).join("");
 }
 
-function loadEpisode(epId, startSec = null, autoPlay = false) {
+function loadTrack(qid, channel = null, autoPlay = false, startSec = null) {
   const audio = document.getElementById("podcastAudio");
-  const ep = getEpisodeById(epId);
-  const changed = podcastState.epId !== ep.id || !audio.getAttribute("src");
-  podcastState.epId = ep.id;
-  podcastState.drawerEpId = ep.id;
+  const track = getTrackByQid(qid);
+  const nextCh = channel || podcastState.channel;
+  const key = `${nextCh}:${track.id}`;
+  const changed = podcastState.currentQid !== track.id || podcastState.channel !== nextCh || !audio.getAttribute("src");
 
+  podcastState.currentQid = track.id;
+  podcastState.channel = nextCh;
+  podcastState.drawerChannel = nextCh;
+
+  const estDur = getTrackDur(track, nextCh);
   const targetSec = startSec !== null
-    ? Math.max(0, Math.min(ep.duration, Number(startSec) || 0))
-    : Math.max(0, Math.min(ep.duration, Number(podcastState.positions[ep.id]) || 0));
+    ? Math.max(0, Math.min(estDur, Number(startSec) || 0))
+    : (changed ? 0 : (audio.currentTime || 0));
 
   if (changed) {
-    podcastState.triedRootFallback = false;
-    podcastState.pendingSeek = targetSec;
-    audio.src = ep.file;
+    podcastState.fallbackTier = 0;
+    podcastState.pendingSeek = targetSec > 0 ? targetSec : null;
+    audio.src = getTrackFile(track, nextCh, 0);
     audio.load();
   } else if (startSec !== null) {
-    podcastState.seekLockUntil = Date.now() + 300;
-    if (audio.readyState >= 1) {
-      audio.currentTime = targetSec;
-    } else {
-      podcastState.pendingSeek = targetSec;
-    }
+    podcastState.seekLockUntil = Date.now() + 280;
+    if (audio.readyState >= 1) audio.currentTime = targetSec;
+    else podcastState.pendingSeek = targetSec;
   }
 
   audio.playbackRate = podcastState.rate;
-  updateSeekSliderUI(targetSec, audio.duration && isFinite(audio.duration) ? audio.duration : ep.duration);
-  updatePodcastNowLabel(ep, targetSec);
+  updateSeekSliderUI(targetSec, audio.duration && isFinite(audio.duration) ? audio.duration : estDur);
+  updatePodcastHeaderUI();
+  highlightSpeakingCard(autoPlay || podcastState.playing ? track.id : null, false);
   renderPodcastDrawer();
   savePodcastState(true);
 
@@ -3709,44 +3710,37 @@ function loadEpisode(epId, startSec = null, autoPlay = false) {
     const p = audio.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
-        if (!podcastState.triedRootFallback) return;
+        if (podcastState.fallbackTier < 2) return;
         showToast("🎧 请点击下方「▶ 播放」按钮启动音频");
       });
     }
   }
 }
 
+function playStepTrack(delta) {
+  const list = getActivePlaylist();
+  const idx = list.findIndex(t => t.id === podcastState.currentQid);
+  const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+  loadTrack(list[nextIdx].id, podcastState.channel, true, 0);
+}
+
 function seekBy(deltaSec) {
   const audio = document.getElementById("podcastAudio");
-  const ep = getEpisodeById(podcastState.epId);
-  if (!audio.getAttribute("src")) {
-    loadEpisode(podcastState.epId, null, false);
-  }
-  const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+  const track = getTrackByQid(podcastState.currentQid);
+  const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getTrackDur(track, podcastState.channel);
   const base = podcastState.isSeeking ? Number(document.getElementById("audioSeek").value) : (audio.currentTime || 0);
   const target = Math.max(0, Math.min(dur, base + deltaSec));
-  podcastState.seekLockUntil = Date.now() + 300;
-  if (audio.readyState >= 1) {
-    audio.currentTime = target;
-  } else {
-    podcastState.pendingSeek = target;
-  }
-  podcastState.positions[ep.id] = target;
+  podcastState.seekLockUntil = Date.now() + 280;
+  if (audio.readyState >= 1) audio.currentTime = target;
+  else podcastState.pendingSeek = target;
+  podcastState.positions[`${podcastState.channel}:${track.id}`] = target;
   updateSeekSliderUI(target, dur);
-  updatePodcastNowLabel(ep, target);
   savePodcastState(true);
 }
 
 function jumpToQuestionAudio(qid, autoPlay = true, toAnswer = false) {
-  const found = findChapterForQid(qid);
-  if (!found) {
-    showToast("未找到该题对应的播客音频");
-    return;
-  }
-  const targetSec = (toAnswer && typeof found.ch.answerStart === "number")
-    ? found.ch.answerStart
-    : found.ch.start;
-  loadEpisode(found.ep.id, targetSec, autoPlay);
+  const ch = toAnswer ? "answer" : "guide";
+  loadTrack(qid, ch, autoPlay, 0);
   highlightSpeakingCard(qid, false);
 }
 
@@ -3757,26 +3751,25 @@ function initPodcastPlayer() {
   const rateSel = document.getElementById("audioRateSelect");
   rateSel.value = String(podcastState.rate);
 
-  const initEp = getEpisodeById(podcastState.epId);
-  const initPos = Number(podcastState.positions[initEp.id]) || 0;
-  audio.src = initEp.file;
+  const initTrack = getTrackByQid(podcastState.currentQid);
+  const initPos = Number(podcastState.positions[`${podcastState.channel}:${initTrack.id}`]) || 0;
+  audio.src = getTrackFile(initTrack, podcastState.channel, 0);
   audio.playbackRate = podcastState.rate;
   podcastState.pendingSeek = initPos > 0 ? initPos : null;
-  updateSeekSliderUI(initPos, initEp.duration);
-  updatePodcastNowLabel(initEp, initPos);
+  updateSeekSliderUI(initPos, getTrackDur(initTrack, podcastState.channel));
+  updatePodcastHeaderUI();
   renderPodcastDrawer();
 
   audio.addEventListener("loadedmetadata", () => {
-    const ep = getEpisodeById(podcastState.epId);
-    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const track = getTrackByQid(podcastState.currentQid);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getTrackDur(track, podcastState.channel);
     audio.playbackRate = podcastState.rate;
     if (podcastState.pendingSeek !== null) {
       const target = Math.max(0, Math.min(dur, podcastState.pendingSeek));
       podcastState.pendingSeek = null;
-      podcastState.seekLockUntil = Date.now() + 300;
+      podcastState.seekLockUntil = Date.now() + 280;
       audio.currentTime = target;
       updateSeekSliderUI(target, dur);
-      updatePodcastNowLabel(ep, target);
     } else {
       updateSeekSliderUI(audio.currentTime || 0, dur);
     }
@@ -3784,12 +3777,11 @@ function initPodcastPlayer() {
 
   audio.addEventListener("timeupdate", () => {
     if (podcastState.isSeeking || Date.now() < podcastState.seekLockUntil) return;
-    const ep = getEpisodeById(podcastState.epId);
-    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const track = getTrackByQid(podcastState.currentQid);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getTrackDur(track, podcastState.channel);
     const cur = audio.currentTime || 0;
-    podcastState.positions[ep.id] = cur;
+    podcastState.positions[`${podcastState.channel}:${track.id}`] = cur;
     updateSeekSliderUI(cur, dur);
-    updatePodcastNowLabel(ep, cur);
     savePodcastState(false);
   });
 
@@ -3797,42 +3789,44 @@ function initPodcastPlayer() {
     podcastState.playing = true;
     podcastState.wantAutoPlay = false;
     audio.playbackRate = podcastState.rate;
-    const ep = getEpisodeById(podcastState.epId);
-    updatePodcastNowLabel(ep, audio.currentTime || 0);
+    updatePodcastHeaderUI();
     highlightSpeakingCard(podcastState.currentQid, false);
   });
 
   audio.addEventListener("pause", () => {
     podcastState.playing = false;
     podcastState.wantAutoPlay = false;
-    const ep = getEpisodeById(podcastState.epId);
-    updatePodcastNowLabel(ep, audio.currentTime || 0);
+    updatePodcastHeaderUI();
     savePodcastState(true);
   });
 
   audio.addEventListener("ended", () => {
-    podcastState.playing = false;
-    const idx = PODCAST_EPISODES.findIndex(e => e.id === podcastState.epId);
-    if (idx >= 0 && idx < PODCAST_EPISODES.length - 1) {
-      const nextEp = PODCAST_EPISODES[idx + 1];
-      showToast(`🎉 本期播完，自动切到 ${nextEp.title}`);
-      loadEpisode(nextEp.id, 0, true);
+    if (podcastState.loopOne) {
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+      return;
+    }
+    const list = getActivePlaylist();
+    const idx = list.findIndex(t => t.id === podcastState.currentQid);
+    if (idx >= 0 && idx < list.length - 1) {
+      const nextTrack = list[idx + 1];
+      setTimeout(() => {
+        loadTrack(nextTrack.id, podcastState.channel, true, 0);
+      }, 550);
     } else {
-      showToast("🎉 全部 5 期分子生物学播客已听完！");
+      podcastState.playing = false;
+      updatePodcastHeaderUI();
+      showToast(`🎉 本轮「${podcastState.channel === "answer" ? "简明答案" : "讲解骨架"}」已全部连播完毕！`);
     }
   });
 
   audio.addEventListener("error", () => {
-    const ep = getEpisodeById(podcastState.epId);
-    // If audio/epX.mp3 is not found (e.g. uploaded directly to repo root), silently fall back to root epX.mp3
-    if (!podcastState.triedRootFallback && ep.file.startsWith("audio/")) {
-      podcastState.triedRootFallback = true;
+    const track = getTrackByQid(podcastState.currentQid);
+    if (podcastState.fallbackTier < 2) {
+      podcastState.fallbackTier++;
       const shouldPlay = podcastState.playing || podcastState.wantAutoPlay;
-      const fallbackSrc = ep.file.replace(/^audio\//, "");
-      if (podcastState.pendingSeek === null && Number(podcastState.positions[ep.id]) > 0) {
-        podcastState.pendingSeek = Number(podcastState.positions[ep.id]);
-      }
-      audio.src = fallbackSrc;
+      audio.src = getTrackFile(track, podcastState.channel, podcastState.fallbackTier);
       audio.load();
       if (shouldPlay) {
         const p = audio.play();
@@ -3841,27 +3835,24 @@ function initPodcastPlayer() {
       return;
     }
     podcastState.playing = false;
-    document.getElementById("btnAudioPlay").textContent = "▶ 播放";
-    showToast("⚠️ 音频加载失败，请确认 5 个 MP3 文件已上传至仓库");
+    updatePodcastHeaderUI();
+    showToast("⚠️ 音频加载失败，请确认 74 个单题 MP3 已上传至仓库");
   });
 
   // Anti-jitter drag seeking (mouse + touch + pointer)
   const startSeek = () => { podcastState.isSeeking = true; };
   const commitSeek = () => {
     if (!podcastState.isSeeking) return;
-    const ep = getEpisodeById(podcastState.epId);
-    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const track = getTrackByQid(podcastState.currentQid);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getTrackDur(track, podcastState.channel);
     const target = Math.max(0, Math.min(dur, Number(seekEl.value) || 0));
     podcastState.isSeeking = false;
-    podcastState.seekLockUntil = Date.now() + 300;
-    if (audio.readyState >= 1) {
-      audio.currentTime = target;
-    } else {
-      podcastState.pendingSeek = target;
-    }
-    podcastState.positions[ep.id] = target;
+    podcastState.seekLockUntil = Date.now() + 280;
+    if (audio.readyState >= 1) audio.currentTime = target;
+    else podcastState.pendingSeek = target;
+    podcastState.positions[`${podcastState.channel}:${track.id}`] = target;
     updateSeekSliderUI(target, dur);
-    updatePodcastNowLabel(ep, target);
+    updatePodcastHeaderUI();
     savePodcastState(true);
   };
 
@@ -3870,14 +3861,11 @@ function initPodcastPlayer() {
   seekEl.addEventListener("mousedown", startSeek);
   seekEl.addEventListener("input", () => {
     podcastState.isSeeking = true;
-    const ep = getEpisodeById(podcastState.epId);
-    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : ep.duration;
+    const track = getTrackByQid(podcastState.currentQid);
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : getTrackDur(track, podcastState.channel);
     const previewSec = Math.max(0, Math.min(dur, Number(seekEl.value) || 0));
     updateSeekSliderUI(previewSec, dur);
-    const ch = getChapterAtTime(ep, previewSec);
-    document.getElementById("audioNow").textContent = ch
-      ? `⏩ 松手跳转至 ${formatClock(previewSec)} · ${ch.id} ${ch.title}`
-      : `⏩ 松手跳转至 ${formatClock(previewSec)} · ${ep.title}`;
+    document.getElementById("audioNow").textContent = `⏩ 松手跳转至 ${formatClock(previewSec)} · ${track.id} ${track.title}`;
   });
   seekEl.addEventListener("change", commitSeek);
   seekEl.addEventListener("pointerup", commitSeek);
@@ -3886,7 +3874,7 @@ function initPodcastPlayer() {
   // Playback buttons
   document.getElementById("btnAudioPlay").addEventListener("click", () => {
     if (!audio.getAttribute("src")) {
-      loadEpisode(podcastState.epId, null, true);
+      loadTrack(podcastState.currentQid, podcastState.channel, true, 0);
       return;
     }
     if (audio.paused) {
@@ -3897,10 +3885,16 @@ function initPodcastPlayer() {
       audio.pause();
     }
   });
-  document.getElementById("btnSeekBack15").addEventListener("click", () => seekBy(-15));
+  document.getElementById("btnTrackPrev").addEventListener("click", () => playStepTrack(-1));
+  document.getElementById("btnTrackNext").addEventListener("click", () => playStepTrack(1));
   document.getElementById("btnSeekBack5").addEventListener("click", () => seekBy(-5));
   document.getElementById("btnSeekFwd5").addEventListener("click", () => seekBy(5));
-  document.getElementById("btnSeekFwd15").addEventListener("click", () => seekBy(15));
+  document.getElementById("btnLoopOne").addEventListener("click", () => {
+    podcastState.loopOne = !podcastState.loopOne;
+    updatePodcastHeaderUI();
+    savePodcastState(true);
+    showToast(podcastState.loopOne ? "🔂 已开启单题循环" : "🔁 已切回顺序连播");
+  });
   rateSel.addEventListener("change", () => {
     podcastState.rate = Number(rateSel.value) || 1.0;
     audio.playbackRate = podcastState.rate;
@@ -3908,7 +3902,7 @@ function initPodcastPlayer() {
     showToast(`🎚️ 播放倍速已切换为 ${podcastState.rate}x`);
   });
 
-  // Drawer open/close & chapter jump
+  // Drawer open/close & channel/track selection
   const toggleDrawer = () => {
     const drawer = document.getElementById("podcastDrawer");
     drawer.classList.toggle("hidden");
@@ -3920,18 +3914,24 @@ function initPodcastPlayer() {
     document.getElementById("podcastDrawer").classList.add("hidden");
   });
   document.getElementById("podcastEpTabs").addEventListener("click", e => {
-    const tab = e.target.closest("[data-ep-tab]");
+    if (e.target.id === "btnDrawerWeakToggle") {
+      podcastState.weakOnly = !podcastState.weakOnly;
+      savePodcastState(true);
+      updatePodcastHeaderUI();
+      renderPodcastDrawer();
+      return;
+    }
+    const tab = e.target.closest("[data-ch-tab]");
     if (!tab) return;
-    podcastState.drawerEpId = tab.dataset.epTab;
+    podcastState.drawerChannel = tab.dataset.chTab;
     renderPodcastDrawer();
   });
   document.getElementById("podcastChList").addEventListener("click", e => {
-    const item = e.target.closest("[data-jump-ep]");
-    if (!item) return;
-    const epId = item.dataset.jumpEp;
-    const sec = Number(item.dataset.jumpSec) || 0;
-    const qid = item.dataset.jumpQid;
-    loadEpisode(epId, sec, true);
+    const btn = e.target.closest("[data-play-qid]");
+    if (!btn) return;
+    const qid = btn.dataset.playQid;
+    const ch = btn.dataset.playCh;
+    loadTrack(qid, ch, true, 0);
     highlightSpeakingCard(qid, true);
     document.getElementById("podcastDrawer").classList.add("hidden");
   });
@@ -4245,20 +4245,24 @@ function bindEvents() {
 
   // Podcast launch buttons
   document.getElementById("btnPodcastCurrent").addEventListener("click", () => {
-    const drawer = document.getElementById("podcastDrawer");
-    drawer.classList.remove("hidden");
-    renderPodcastDrawer();
+    const list = getFilteredQuestions();
+    const firstId = list.length ? list[0].id : "Q01";
+    podcastState.weakOnly = false;
+    loadTrack(firstId, "answer", true, 0);
+    showToast(`📝 已开启「简明答案连播」，从 ${firstId} 开始连续播放`);
   });
   document.getElementById("btnPodcastWeak").addEventListener("click", () => {
     const weak = QUESTIONS.filter(q => state.statuses[q.id] === "fuzzy").map(q => q.id);
     if (weak.length) {
-      jumpToQuestionAudio(weak[0], true);
-      showToast(`🔥 已定位到薄弱题 ${weak[0]} 精讲`);
+      podcastState.weakOnly = true;
+      loadTrack(weak[0], "answer", true, 0);
+      showToast(`🔥 已开启薄弱题「简明答案连播」（共 ${weak.length} 题）`);
     } else {
       const todo = QUESTIONS.filter(q => state.statuses[q.id] !== "mastered").map(q => q.id);
       if (!todo.length) return showToast("太强了！所有题目均已掌握 🎉");
-      jumpToQuestionAudio(todo[0], true);
-      showToast(`🎧 暂无模糊题，已定位到未掌握题 ${todo[0]}`);
+      podcastState.weakOnly = true;
+      loadTrack(todo[0], "answer", true, 0);
+      showToast(`🎧 暂无模糊题，已连播未掌握题简明答案（从 ${todo[0]} 开始）`);
     }
   });
 
